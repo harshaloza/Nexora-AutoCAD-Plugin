@@ -1,0 +1,78 @@
+# Nexora Plugin user guide
+
+[Setup and toolbar overview](../README.md)
+
+## WireCut geometry preview
+
+1. For loose segments first click **E** to run PEDIT. Use Join or Close as needed and finish the command. Keep the two profiles separate. Click **W** to open the preview settings.
+2. Choose a mode and enter the vertical separation of the profile planes in mm. Use XY geometry drawn in mm. The preview uses the entered separation instead of entity elevations.
+3. Choose **Select and simulate** and pick a curve near the desired start. For an open curve this chooses the nearest endpoint.
+4. In the local browser viewer, pause, scrub, switch views, rotate by dragging and zoom with the wheel. Playback time is illustrative.
+
+| Mode | Geometry |
+| --- | --- |
+| Straight | One joined profile, identical XY on both planes. |
+| Fixed taper | One closed bottom profile and an angle from vertical. The top expands unless inward is checked. Sampled offsets use mitered corners and may self-intersect. |
+| Complex | Pick bottom first and then top. Use two open or two closed profiles. The preview starts paused so you can inspect the direction arrows. |
+
+### Cut side in W
+
+Choose **On profile** for zero offset. Otherwise enter a positive total XY offset per side in mm. No wire radius or spark gap is added automatically. Dashed lines show the original outlines. This setting is separate from the inward taper setting.
+
+| Choice | Counterclockwise travel | Clockwise travel |
+| --- | --- | --- |
+| Cavity (inside) | Left | Right |
+| Punch (outside) | Right | Left |
+
+Cavity and Punch require simple closed profiles. Reversing travel preserves the selected inside or outside. Manual **Left** and **Right** work on open curves too and are relative to travel, so reversing travel changes the physical side. Arrows indicate travel in the XY top view. Both planes receive the same nominal XY offset. This sampled, mitered preview may self-intersect and is not a machine compensation calculation.
+
+### Manual synchronization in Complex mode
+
+1. Enable **Manual sync points** before selecting the profiles. Use object snaps for precise picks.
+2. Click a point on bottom, then the corresponding point on top. Picks project to the respective curve. On closed loops the first pair defines the common start. Open curves use automatic endpoints, so pick only interior pairs.
+3. Repeat for all important transitions. Type **U** at the bottom prompt to undo a pair. Press Enter at that prompt to finish. Do not repeat the start.
+4. Check numbered links, direction arrows and starts before pressing Play. Crossed path order or repeated points block the preview. Run W again to re-pick. Within each interval, the two profiles follow equal fractions of their respective section lengths. Manual pairs replace automatic corner detection.
+
+W checks the two selected colours before manual pairing. If one is yellow and one magenta, yellow goes to the top plane and magenta to the bottom regardless of click order. Other combinations follow pick order. Use Front view to check the planes. **Swap top / bottom** exchanges the two profiles and their sync points without reversing travel. **Restore planes** undoes that swap.
+
+Closed curves use matching winding. Open curves use endpoint directions as a heuristic. **Reverse both** changes travel direction together. For automatic mode, turns over 5 degrees are paired in order when counts match. When counts differ or no interior corners are detected, only start and finish are linked. Matching direction alone does not prove correct feature pairing. Regenerate older previews with W.
+
+The preview writes an offline HTML file with sampled XY coordinates to the AutoCAD temporary folder. Its location is printed on the command line. Open that file in a current browser if it does not launch automatically. Delete it when no longer needed.
+
+This is a visual geometry check only. It does not operate AutoCut, calculate compensated machine paths, check guide travel or clearances, generate NC files or send data to a machine. Use the actual machine software to verify the job.
+
+## Profile arrows
+
+Click **A** and pick a curve where the arrow should point. Click beside the profile to position the bend in the leader. The horizontal label extends left or right automatically. For a different size, enter **H** at the placement prompt, specify the height and then place the label. The default is 3.5 drawing units.
+
+Yellow (2) gives **TOP**, magenta (6) gives **BOTTOM**, and red (1) gives **STRAIGHT CUTTING**. Direct colours, ByLayer and exact matching RGB colours are supported. Other colours are left unlabelled. Use individual curves in a top view. The leader and text are separate objects on the current layer and do not track later changes to the profile. Undo reverses the placement.
+
+## Taper annotation
+
+Click **T**. Enter the taper angle in degrees (0 to below 90), top height and thickness in mm, and body text height in drawing units. The starting values are 7, 65, 25 and 3.5. Check these for each job. Click **Place**, then pick the center of the note. Cancel or Esc before placement creates nothing.
+
+Check **Include red straight cutting** only when needed. It starts unchecked each time. T creates five or six centered text objects and a cyan rectangular polyline on the current layer. The title is 30% taller. Yellow identifies the top profile, magenta the bottom profile and red straight cutting. Border size is calculated at placement using the current text style. Later manual text edits do not resize it. Undo removes the complete placement. The note records your inputs and does not measure or change cutting geometry.
+
+## Separate joined curves
+
+Select one or more polylines and click the red **X**. Alternatively, click X, select objects and press Enter. X runs AutoCAD's native EXPLODE command. A regular 2D boundary becomes separate lines and arcs, including any straight gap segments added by B. It does not restore previous layer assignments or deleted source objects. Use Undo to reverse the last operation. Select only the objects you want to explode, since this command also works on blocks and other compound objects.
+
+## Pick a boundary
+
+Click the purple **B**, then click inside an outline made from connected LINE and ARC entities. The new closed polyline appears on the current layer, selected over the original curves. The command line reports how many straight gap segments were added. After verifying the closed polyline, B removes only the lines and arcs used for that boundary. Other geometry stays in place. Locked source or current layers prevent replacement. Use Undo immediately to restore the originals.
+
+B follows endpoints in the current space, skipping off and globally frozen layers. It chooses the smallest enclosing loop it finds. The default gap limit is 0.05 drawing units (0.05 mm for millimetre drawings). Inspect the result near closely spaced ends. Use simple horizontal outlines. Intersections without endpoints, branching networks, block contents, existing polylines and splines are outside this tool's scope.
+
+## Convert to arcs
+
+Save a copy first. S and P remove each original after its replacement arcs pass checks. They scan model space, layouts and ordinary named blocks. Changing a block affects all its instances. Locked layers, external references, anonymous blocks and dynamic blocks are skipped. Check the command line for results.
+
+If S finds no splines in an imported DXF, check Properties. P handles 2D polylines with at least 100 parameter intervals. Both buttons approximate geometry using a sampled fit with a default tolerance of 0.01 drawing units. Inspect the curves before saving.
+
+## Export a DXF
+
+1. Select the desired curves and click **D**. If you click D first, select curves and press Enter.
+2. Choose a folder, replace the suggested name with your filename and click **Save**. Cancel exits without exporting.
+3. Check the command line for the saved path. Use a different name from the open drawing.
+
+D exports lines, arcs, circles, ellipses, splines, helices and ordinary polylines. Blocks, text and meshes are excluded. D leaves the source geometry unchanged. To export converted arcs, convert first and then select the new arcs.

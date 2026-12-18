@@ -6,12 +6,12 @@ header,nav,footer,.strip{display:flex;align-items:center;gap:12px;flex-wrap:wrap
 </style>
 <main><header><div><b>NEXORA / WIRE</b><h1 id="title">Profile preview</h1><small id="info"></small></div>
 <nav><button class="on">3D</button><button>Top</button><button>Front</button><button>Side</button><button id="fit">Fit</button></nav></header>
-<p id="err"></p><section><div class="strip"><span style="color:#ffdb55" id="topLabel">Top</span><span style="color:#ff77c4">Bottom Z = 0</span><span style="color:#6aeadb">Wire</span><output id="read"></output></div>
+<p id="sideInfo" style="color:#68e1cf"></p><p id="err"></p><section><div class="strip"><span style="color:#ffdb55" id="topLabel">Top</span><span style="color:#ff77c4">Bottom Z = 0</span><span style="color:#6aeadb">Wire</span><output id="read"></output></div>
 <canvas></canvas>
 <footer><button id="play">Pause</button><button id="reset">Restart</button><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Progress"><output id="pct"></output><select id="speed" aria-label="Speed"><option>0.25</option><option>0.5</option><option selected>1</option><option>2</option><option>4</option></select> x
-<button id="swap" hidden>Swap top / bottom</button><label id="reverseBox"><input type="checkbox" id="reverse">Reverse both</label></footer></section>
+<button id="swap" hidden>Swap top / bottom</button><label id="reverseBox"><input type="checkbox" id="reverse">Reverse travel</label></footer></section>
 <p id="warn"></p><p>Drag to rotate. Scroll to zoom. Scrub to inspect the wire. Playback speed is illustrative.</p>
-<small>Geometry only &middot; No guide travel, spark gap, wire compensation, collision or machine-limit checks. No NC output.</small></main>
+<small>Geometry only &middot; Sampled XY offsets only. No guide travel, spark-gap model, collision or machine-limit checks. No NC output.</small></main>
 <script>
 "use strict";
 //NXDATA
@@ -113,15 +113,42 @@ function synchronize(a,b,ids){
  }
  return {sa:remap(x,A),sb:remap(y,B),matched,A,B,clock:clock.map(z=>z/end)}
 }
+// Positive signed offset lies to the left of the forward tangent in XY.
+function cutPath(path,closed,choice,d){
+ if(!choice)return path;
+ if(!(d>0))throw Error("Enter a positive offset in W.");
+ if(!closed&&choice<3)throw Error("Cavity and punch require closed curves.");
+ const side=choice===3?1:choice===4?-1:(choice===1?1:-1)*winding(path);
+ if(closed)return taper(path,-side*winding(path)*d);
+ const normals=path.slice(1).map((p,i)=>{
+  const [x,y]=sub(p,path[i]);return mul([-y,x],side/Math.hypot(x,y))
+ });
+ const shifted=path.map((p,i)=>{
+  const a=normals[i-1]||normals[0],b=normals[i]||normals.at(-1),den=1+dot(a,b);
+  if(den<0.02)throw Error("Sharp reversal in open profile.");
+  return add(p,mul(add(a,b),d/den))
+ });
+ for(let i=1;i<path.length;i++)if(dot(sub(path[i],path[i-1]),sub(shifted[i],shifted[i-1]))<=0)throw Error("Offset collapses an edge.");
+ return shifted
+}
 function run(){
  let a=profile(bottom),off=H*Math.tan(angle*Math.PI/180),original=mode===2?profile(upper):mode===1?taper(a,off):a,b,sa=track(a),sb;
  $('title').textContent=['Straight cutting','Fixed taper','Complex profiles'][mode];
  $('info').textContent='Plane spacing '+H+' mm'+(mode===1?'   /   '+Math.abs(angle)+' degrees   /   Top offset '+off.toFixed(3)+' mm':'');
- $('reverseBox').hidden=mode!==2;if(mode!==2)$('reverseBox').style.display='none';
+ const base=a;let nominalA,nominalB;
  $('reverse').checked=flip;
  $('topLabel').textContent='Top Z = '+H+' mm';
  $('swap').hidden=mode!==2;
  let sync,alignment,swapped=false;
+ function applySide(){
+  nominalA=a;nominalB=b;
+  const closed=bottom.closed,dir=closed?winding(a):0;
+  const left=cutSide===3||(cutSide===1&&dir>0)||(cutSide===2&&dir<0);
+  const name=['On profile','Cavity / inside','Punch / outside','Manual','Manual'][cutSide];
+  $('sideInfo').textContent=name+(cutSide?'  |  '+(left?'LEFT':'RIGHT')+'  |  '+cutOffset+' mm per side  |  Dashed = original profiles':'  |  No compensation')+(closed?(dir>0?'  |  CCW':'  |  CW'):'  |  Open');
+  a=cutPath(a,closed,cutSide,cutOffset);
+  b=cutPath(b,closed,cutSide,cutOffset);
+ }
  function pair(){
   b=original;
   if(mode===2){
@@ -131,6 +158,7 @@ function run(){
     [a,b]=[b,a];
     if(alignment.ids)alignment.ids=alignment.ids.map(([i,j,label])=>[j,i,label]);
    }
+   applySide();
    sync=synchronize(a,b,alignment.ids);sa=sync.sa;sb=sync.sb;
    $('info').textContent='Plane spacing '+H+' mm  /  '+alignment.dir+(alignment.corrected?'  /  Direction corrected':'')+(swapped?'  /  Planes swapped':'');
    $('warn').textContent=alignment.ids?'Manual sync: '+anchors.length+' pairs. Check the numbered links before playing. Only selected points and endpoints are locked.':!sync.matched?
@@ -138,7 +166,9 @@ function run(){
     sync.A.length===2?'Start and finish synchronized. No intermediate corners detected.':
     'Synchronized across '+(sync.A.length-1)+' sections. Verify that the dotted guides connect corresponding features.';
   }else{
-   sb=sa;
+   a=base;
+   if($('reverse').checked){a=[...a].reverse();b=[...b].reverse()}
+   applySide();sa=track(a);sb=sa;
    $('warn').textContent=mode===0?'Matching XY profiles. Top and bottom coincide in Top view.':'Approximate mitered offset from sampled geometry. Inspect corners and self-intersections.'
   }
  }
@@ -157,7 +187,10 @@ function run(){
  $('reset').onclick=()=>{t=0;play(true)};
  $('seek').oninput=e=>{t=e.target.value/1000;play(false)};
  $('swap').onclick=()=>{swapped=!swapped;pair();play(false);view(2);$('swap').textContent=swapped?'Restore planes':'Swap top / bottom'};
- $('reverse').onchange=()=>{pair();t=0;play(false)};
+ $('reverse').onchange=()=>{
+  play(false);t=0;
+  try{pair();$('err').textContent=''}catch(e){$('reverse').checked=!$('reverse').checked;pair();$('err').textContent=e.message}
+ };
  let stride=Math.max(1,Math.ceil(Math.max(a.length,b.length)/3000));
  function frame(now){
  if(playing){t=Math.min(1,t+Math.min(now-last,100)*Number($('speed').value)/18000);if(t>=1)play(false)}last=now;
@@ -167,12 +200,20 @@ function run(){
  let c=Math.cos(yaw),s=Math.sin(yaw),u=Math.sin(pitch),v=Math.cos(pitch);
  const project=([x,y],z)=>[x*c-y*s,-(x*s+y*c)*u-z*v];
  let x0=Infinity,y0=Infinity,x1=-Infinity,y1=-Infinity;
- for(let [arr,z] of [[a,0],[b,H]])for(let i=0;i<arr.length;i+=stride){let [x,y]=project(arr[i],z);x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}
+ for(let [arr,z] of [[a,0],[b,H],[nominalA,0],[nominalB,H]])for(let i=0;i<arr.length;i+=stride){let [x,y]=project(arr[i],z);x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}
  let scale=zoom*.78*Math.min(W/Math.max(1e-6,x1-x0),D/Math.max(1e-6,y1-y0));
  function xy(p,z){let [x,y]=project(p,z);return [W/2+(x-(x0+x1)/2)*scale,D/2+(y-(y0+y1)/2)*scale]}
  function line(p,q,color,w=1){ctx.strokeStyle=color;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(...p);ctx.lineTo(...q);ctx.stroke()}
  for(let i=0;i<W;i+=40)line([i,0],[i,D],'#16293b');
  for(let i=0;i<D;i+=40)line([0,i],[W,i],'#16293b');
+ if(cutSide){
+  ctx.setLineDash([6,5]);ctx.lineWidth=1.5;ctx.strokeStyle='#95a5bb';
+  for(const [arr,z] of [[nominalA,0],[nominalB,H]]){
+   ctx.beginPath();for(let i=0;i<arr.length;i+=stride)ctx.lineTo(...xy(arr[i],z));
+   ctx.lineTo(...xy(arr.at(-1),z));ctx.stroke()
+  }
+  ctx.setLineDash([])
+ }
  for(let i=0;i<=24;i++)line(xy(at(a,sa,i/24),0),xy(at(b,sb,i/24),H),'#395069');
  if(alignment?.ids){
   ctx.font='bold 12px Segoe UI';ctx.textAlign='center';ctx.textBaseline='middle';
@@ -193,7 +234,7 @@ function run(){
  }
  function path(arr,z,f,col){ctx.strokeStyle=col;ctx.lineWidth=2;ctx.beginPath();for(let i=0;i<arr.length;i+=stride)ctx.lineTo(...xy(arr[i],z));ctx.lineTo(...xy(arr.at(-1),z));ctx.stroke();let cur=at(arr,f,t);ctx.strokeStyle='#ffffff';ctx.beginPath();for(let i=0;i<arr.length&&f[i]<=t;i+=stride)ctx.lineTo(...xy(arr[i],z));ctx.lineTo(...xy(cur,z));ctx.stroke();return cur}
  let p=path(a,0,sa,'#ff77c4'),q=path(b,H,sb,'#ffdb55'),m=xy(p,0),n=xy(q,H);
- if(sync){
+ {
   for(const [arr,f,z,color] of [[a,sa,0,'#ff77c4'],[b,sb,H,'#ffdb55']]){
    const p0=xy(at(arr,f,.04),z),p1=xy(at(arr,f,.041),z),theta=Math.atan2(p1[1]-p0[1],p1[0]-p0[0]);
    if(dist(p0,p1)>1e-6)for(const s of [-.48,.48])line(p0,[p0[0]-13*Math.cos(theta+s),p0[1]-13*Math.sin(theta+s)],color,3)
