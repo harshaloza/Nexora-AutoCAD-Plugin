@@ -80,3 +80,9 @@ D exports lines, arcs, circles, ellipses, splines, helices and ordinary polyline
 ## Split circle at 45 degrees
 
 Preselect any number of circles and click the split-circle icon after E. Alternatively, click C first, select circles and press Enter. Other object types are ignored. Locked and tilted circles are skipped. The command NXC45 replaces each eligible circle on its original layer, keeping its radius and center. Breaks at 45, 135, 225 and 315 degrees from world +X form four quarter arcs. All four arcs are yellow. A blue line runs from the center to the 45-degree break. One Undo restores the whole batch.
+
+## J - Circle PEDIT
+
+Preselect circles and click J, or click J first, select circles and press Enter. Each eligible circle becomes one continuous polyline. It starts at the center, follows a straight radius to 45 degrees, then travels clockwise through 315, 225 and 135 degrees back to 45 degrees in world top view. The path stays open to prevent a return cut to the center. It retains the source colour throughout, including the radius. No separate line is created. Undo restores the batch.
+
+Use C for separate yellow arcs and a blue radius. E still runs native PEDIT. Exporting the J polyline includes the radial segment.
