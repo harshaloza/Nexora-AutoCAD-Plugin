@@ -24,7 +24,7 @@ Repeat setup after moving the folder or changing AutoCAD profiles. Keep the fold
 | Blue A | Add a profile arrow and label | Click a curve and place the leader elbow. |
 | W | Animated WireCut preview | Pick one profile or a bottom/top pair. |
 | E | Native PEDIT | Select the profile to edit, join or close. |
-| Split circle (C) | Replace one circle with four arcs and a 45-degree radius | Pick a circle parallel to XY. |
+| Split circle (C) | Split each circle into four arcs and a 45-degree radius | Preselect one or more circles parallel to XY. |
 
 [Open the user guide](Docs/UserGuide.md) for detailed instructions, WireCut preview settings and manual sync points.
 

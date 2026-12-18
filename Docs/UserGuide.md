@@ -79,4 +79,4 @@ D exports lines, arcs, circles, ellipses, splines, helices and ordinary polyline
 
 ## Split circle at 45 degrees
 
-Click the split-circle icon after E and select one circle, or preselect the circle first. The command NXC45 replaces the circle on its original layer, keeping its radius and center. Breaks at 45, 135, 225 and 315 degrees from world +X form four quarter arcs. All four arcs are yellow. A blue line runs from the center to the 45-degree break. One Undo restores the circle.
+Preselect any number of circles and click the split-circle icon after E. Alternatively, click C first, select circles and press Enter. Other object types are ignored. Locked and tilted circles are skipped. The command NXC45 replaces each eligible circle on its original layer, keeping its radius and center. Breaks at 45, 135, 225 and 315 degrees from world +X form four quarter arcs. All four arcs are yellow. A blue line runs from the center to the 45-degree break. One Undo restores the whole batch.
