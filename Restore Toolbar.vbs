@@ -9,7 +9,7 @@ End If
 On Error GoTo 0
 Set fs = CreateObject("Scripting.FileSystemObject")
 root = fs.GetParentFolderName(WScript.ScriptFullName)
-For Each name In Array("Nexora.lsp","SPLARC.lsp","NXDXF.lsp","S.bmp","P.bmp","D.bmp","NXBOUND.lsp","B.bmp","X.bmp","NXPROFILE.lsp","A.bmp")
+For Each name In Array("Nexora.lsp","SPLARC.lsp","NXDXF.lsp","S.bmp","P.bmp","D.bmp","NXBOUND.lsp","B.bmp","X.bmp","NXPROFILE.lsp","A.bmp","W.bmp","NXWIRE.dcl","NXWIRE.lsp","WireView.html")
  If Not fs.FileExists(fs.BuildPath(root,name)) Then
   MsgBox "Missing " & name & ". Keep the plugin files together."
   WScript.Quit 1

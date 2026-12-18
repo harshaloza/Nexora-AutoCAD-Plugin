@@ -1,0 +1,209 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nexora | Wire preview</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#09131e;color:#eff7ff;font:15px Segoe UI,Arial,sans-serif}main{max-width:1380px;margin:auto;padding:20px}
+header,nav,footer,.strip{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between}b{color:#68e1cf;letter-spacing:2px}h1{font-size:25px;margin:7px 0}small,p{color:#b0c5d8}button,select{font:inherit;color:inherit;background:#17283b;border:1px solid #355067;border-radius:6px;padding:8px 14px;cursor:pointer}button:hover,button.on,#play{background:#68e1cf;color:#092324}canvas{display:block;width:100%;height:56vh;min-height:260px;cursor:grab;touch-action:none}section{border:1px solid #2d465c;border-radius:12px;overflow:hidden;margin:14px 0;background:#0b1928}.strip,footer{padding:13px;background:#102235}footer input{flex:1;min-width:100px;accent-color:#68e1cf}output{font:14px Consolas,monospace}#read{margin-left:auto}#warn{color:#ffbd74}#err{color:#ff9687;font-size:20px}label{display:flex;gap:5px;align-items:center}p{margin:9px 0;line-height:1.45}
+</style>
+<main><header><div><b>NEXORA / WIRE</b><h1 id="title">Profile preview</h1><small id="info"></small></div>
+<nav><button class="on">3D</button><button>Top</button><button>Front</button><button>Side</button><button id="fit">Fit</button></nav></header>
+<p id="err"></p><section><div class="strip"><span style="color:#ffdb55" id="topLabel">Top</span><span style="color:#ff77c4">Bottom Z = 0</span><span style="color:#6aeadb">Wire</span><output id="read"></output></div>
+<canvas></canvas>
+<footer><button id="play">Pause</button><button id="reset">Restart</button><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Progress"><output id="pct"></output><select id="speed" aria-label="Speed"><option>0.25</option><option>0.5</option><option selected>1</option><option>2</option><option>4</option></select> x
+<button id="swap" hidden>Swap top / bottom</button><label id="reverseBox"><input type="checkbox" id="reverse">Reverse both</label></footer></section>
+<p id="warn"></p><p>Drag to rotate. Scroll to zoom. Scrub to inspect the wire. Playback speed is illustrative.</p>
+<small>Geometry only &middot; No guide travel, spark gap, wire compensation, collision or machine-limit checks. No NC output.</small></main>
+<script>
+"use strict";
+//NXDATA
+const $=id=>document.getElementById(id),cv=document.querySelector("canvas"),ctx=cv.getContext("2d"),dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]),add=(p,q)=>p.map((x,i)=>x+q[i]),sub=(p,q)=>p.map((x,i)=>x-q[i]),mul=(p,k)=>p.map(x=>x*k),dot=(a,b)=>a[0]*b[0]+a[1]*b[1],cross=(a,b)=>a[0]*b[1]-a[1]*b[0];
+function profile(raw){
+ let a=raw.pts.filter((p,i,t)=>!i||dist(p,t[i-1])>1e-8);
+ if(a.length<2)throw Error("Zero-length curve.");
+ if(!raw.closed)return dist(a[0],raw.pick)<=dist(a.at(-1),raw.pick)?a:a.reverse();
+ a.pop();let best=Infinity,k=0,q;
+ a.forEach((p,i)=>{let v=sub(a[(i+1)%a.length],p),f=Math.max(0,Math.min(1,dot(sub(raw.pick,p),v)/dot(v,v))),s=add(p,mul(v,f)),d=dist(raw.pick,s);if(d<best){best=d;k=i;q=s}});
+ return [q,...a.slice(k+1),...a.slice(0,k+1),q].filter((p,i,t)=>!i||dist(p,t[i-1])>1e-8)
+}
+function taper(a,d){
+ let p=a.slice(0,-1),n=p.length,area=0;
+ for(let i=0;i<n;i++)area+=cross(sub(p[i],p[0]),sub(p[(i+1)%n],p[0]));
+ if(n<3||Math.abs(area)<1e-9)throw Error("Fixed taper requires a simple closed outline with area.");
+ let normals=p.map((u,i)=>{let v=sub(p[(i+1)%n],u);return mul([v[1],-v[0]],Math.sign(area)/Math.hypot(...v))});
+ let b=p.map((u,i)=>{let v=normals[(i+n-1)%n],w=normals[i],den=1+dot(v,w);if(den<0.02)throw Error("Sharp reversal. Use measured top and bottom profiles.");return add(u,mul(add(v,w),d/den))});
+ b.push(b[0]);for(let i=0;i<n;i++)if(dot(sub(a[i+1],a[i]),sub(b[i+1],b[i]))<=0)throw Error("Offset collapses an edge. Choose Complex with two actual profiles.");
+ return b
+}
+function track(a){let s=[0];for(let i=1;i<a.length;i++)s.push(s[i-1]+dist(a[i],a[i-1]));let L=s.at(-1);if(!(L>0))throw Error("Invalid profile length.");return s.map(x=>x/L)}
+function at(a,s,t){let l=0,r=a.length-1;while(r-l>1){let j=(l+r)>>1;if(s[j]>t)r=j;else l=j}return add(a[l],mul(sub(a[r],a[l]),(t-s[l])/(s[r]-s[l])))}
+// Anchor sharp changes of direction, ignoring intermediate arc samples.
+function corners(path){
+ let ids=[0];
+ for(let i=1;i<path.length-1;i++){
+  const u=sub(path[i],path[i-1]),v=sub(path[i+1],path[i]);
+  if(Math.abs(Math.atan2(cross(u,v),dot(u,v)))>Math.PI/36)ids.push(i)
+ }
+ ids.push(path.length-1);return ids
+}
+function winding(p){
+ let sum=0,L=0;
+ for(let i=1;i<p.length;i++){sum+=cross(sub(p[i-1],p[0]),sub(p[i],p[0]));L+=dist(p[i-1],p[i])}
+ if(Math.abs(sum)<1e-12*L*L)throw Error("Direction ambiguous. Check for crossed or zero-area loops.");
+ return Math.sign(sum)
+}
+function insertAnchors(path,points){
+ const entries=path.map((p,i)=>({p,i}));
+ for(const [id,pt] of points.entries()){
+  let best=Infinity,hit;
+  for(let j=0;j<path.length-1;j++){
+   const v=sub(path[j+1],path[j]),len=dot(v,v);
+   if(!len)continue;
+   const f=Math.max(0,Math.min(1,dot(sub(pt,path[j]),v)/len)),p=add(path[j],mul(v,f)),d=dist(p,pt);
+   if(d<best){best=d;hit={p,i:j+f,id}}
+  }
+  if(!hit)throw Error("Cannot locate sync point.");
+  entries.push(hit)
+ }
+ entries.sort((u,v)=>u.i-v.i);
+ const pts=[],ids=[];
+ for(const e of entries){
+  if(!pts.length||dist(pts.at(-1),e.p)>1e-7)pts.push(e.p);
+  if(e.id!==undefined)ids[e.id]=pts.length-1
+ }
+ if(new Set(ids).size!==ids.length||ids.some(i=>!i||i===pts.length-1))throw Error("Repeated sync point or endpoint. Re-pick distinct pairs in W.");
+ return {pts,ids}
+}
+function align(lower,upper,pairs,reverse){
+ if(lower.closed!==upper.closed)throw Error("Profile types differ.");
+ const loop=lower.closed,manual=pairs.length>0;
+ let a=profile(loop&&manual?{...lower,pick:pairs[0][0]}:lower);
+ let b=profile(loop&&manual?{...upper,pick:pairs[0][1]}:upper);
+ const corrected=loop?winding(a)!==winding(b):dot(sub(a.at(-1),a[0]),sub(b.at(-1),b[0]))<0;
+ if(corrected)b.reverse();
+ if(reverse){a.reverse();b.reverse()}
+ const rest=loop?pairs.slice(1):pairs;
+ let ids=null;
+ if(manual){
+  const x=insertAnchors(a,rest.map(r=>r[0])),y=insertAnchors(b,rest.map(r=>r[1]));
+  a=x.pts;b=y.pts;
+  const sorted=x.ids.map((i,k)=>[i,y.ids[k],k+(loop?2:1)]).sort((r,s)=>r[0]-s[0]);
+  if(sorted.some((r,i)=>i&&r[1]<=sorted[i-1][1]))throw Error("Sync pairs cross in path order. Re-pick the corresponding points in W. Playback blocked.");
+  ids=[[0,0,loop?1:'S'],...sorted,[a.length-1,b.length-1,'E']]
+ }
+ return {a,b,ids,corrected,dir:loop?(winding(a)>0?'Both counterclockwise':'Both clockwise'):'Open profiles: verify endpoint pairing'}
+}
+function synchronize(a,b,ids){
+ let A=ids?ids.map(r=>r[0]):corners(a),B=ids?ids.map(r=>r[1]):corners(b),matched=A.length===B.length;
+ if(!matched){A=[0,a.length-1];B=[0,b.length-1]}
+ function lengths(p){let s=[0];for(let i=1;i<p.length;i++)s.push(s[i-1]+dist(p[i-1],p[i]));return s}
+ const x=lengths(a),y=lengths(b),clock=[0];
+ for(let i=1;i<A.length;i++){
+  const dx=x[A[i]]-x[A[i-1]],dy=y[B[i]]-y[B[i-1]];
+  if(!(dx>0&&dy>0))throw Error('Zero-length section. Check profile points.');
+  clock.push(clock.at(-1)+Math.max(dx,dy))
+ }
+ const end=clock.at(-1);
+ function remap(s,ids){
+  const out=[0];
+  for(let k=1;k<ids.length;k++){
+   const lo=ids[k-1],hi=ids[k];
+   for(let j=lo+1;j<hi;j++)out.push((clock[k-1]+(clock[k]-clock[k-1])*(s[j]-s[lo])/(s[hi]-s[lo]))/end);
+   out.push(clock[k]/end)
+  }
+  return out
+ }
+ return {sa:remap(x,A),sb:remap(y,B),matched,A,B,clock:clock.map(z=>z/end)}
+}
+function run(){
+ let a=profile(bottom),off=H*Math.tan(angle*Math.PI/180),original=mode===2?profile(upper):mode===1?taper(a,off):a,b,sa=track(a),sb;
+ $('title').textContent=['Straight cutting','Fixed taper','Complex profiles'][mode];
+ $('info').textContent='Plane spacing '+H+' mm'+(mode===1?'   /   '+Math.abs(angle)+' degrees   /   Top offset '+off.toFixed(3)+' mm':'');
+ $('reverseBox').hidden=mode!==2;if(mode!==2)$('reverseBox').style.display='none';
+ $('reverse').checked=flip;
+ $('topLabel').textContent='Top Z = '+H+' mm';
+ $('swap').hidden=mode!==2;
+ let sync,alignment,swapped=false;
+ function pair(){
+  b=original;
+  if(mode===2){
+   alignment=align(bottom,upper,anchors,$('reverse').checked);
+   a=alignment.a;b=alignment.b;
+   if(swapped){
+    [a,b]=[b,a];
+    if(alignment.ids)alignment.ids=alignment.ids.map(([i,j,label])=>[j,i,label]);
+   }
+   sync=synchronize(a,b,alignment.ids);sa=sync.sa;sb=sync.sb;
+   $('info').textContent='Plane spacing '+H+' mm  /  '+alignment.dir+(alignment.corrected?'  /  Direction corrected':'')+(swapped?'  /  Planes swapped':'');
+   $('warn').textContent=alignment.ids?'Manual sync: '+anchors.length+' pairs. Check the numbered links before playing. Only selected points and endpoints are locked.':!sync.matched?
+    'Corner counts differ. Only start and finish are synchronized. Use W > Manual sync points to add matching pairs.':
+    sync.A.length===2?'Start and finish synchronized. No intermediate corners detected.':
+    'Synchronized across '+(sync.A.length-1)+' sections. Verify that the dotted guides connect corresponding features.';
+  }else{
+   sb=sa;
+   $('warn').textContent=mode===0?'Matching XY profiles. Top and bottom coincide in Top view.':'Approximate mitered offset from sampled geometry. Inspect corners and self-intersections.'
+  }
+ }
+ pair();
+ let t=0,playing=!sync,last=performance.now(),yaw=-0.55,pitch=0.56,zoom=1,drag=null;
+ const views=[[-0.55,0.56],[0,Math.PI/2],[0,0],[-Math.PI/2,0]],buttons=[...document.querySelectorAll('nav button')];
+ function view(i){buttons.forEach((el,j)=>el.classList.toggle('on',j===i));if(i<4)[yaw,pitch]=views[i];zoom=1}
+ buttons.forEach((el,i)=>el.onclick=()=>view(i));
+ cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY]};
+ cv.onpointermove=e=>{if(!drag)return;yaw+=(e.clientX-drag[0])/150;pitch=Math.max(-1.57,Math.min(1.57,pitch+(e.clientY-drag[1])/150));drag=[e.clientX,e.clientY];buttons.forEach(el=>el.classList.remove('on'))};
+ cv.onpointerup=cv.onpointercancel=()=>drag=null;
+ cv.onwheel=e=>{e.preventDefault();zoom=Math.max(.3,Math.min(8,zoom*Math.exp(-e.deltaY*.001)))};
+ function play(on){playing=on;$('play').textContent=on?'Pause':'Play'}
+ play(playing);
+ $('play').onclick=()=>{if(t>=1)t=0;play(!playing)};
+ $('reset').onclick=()=>{t=0;play(true)};
+ $('seek').oninput=e=>{t=e.target.value/1000;play(false)};
+ $('swap').onclick=()=>{swapped=!swapped;pair();play(false);view(2);$('swap').textContent=swapped?'Restore planes':'Swap top / bottom'};
+ $('reverse').onchange=()=>{pair();t=0;play(false)};
+ let stride=Math.max(1,Math.ceil(Math.max(a.length,b.length)/3000));
+ function frame(now){
+ if(playing){t=Math.min(1,t+Math.min(now-last,100)*Number($('speed').value)/18000);if(t>=1)play(false)}last=now;
+ let W=cv.clientWidth,D=cv.clientHeight,r=devicePixelRatio||1;
+ if(cv.width!==Math.round(W*r)||cv.height!==Math.round(D*r)){cv.width=Math.round(W*r);cv.height=Math.round(D*r)}
+ ctx.setTransform(r,0,0,r,0,0);ctx.clearRect(0,0,W,D);
+ let c=Math.cos(yaw),s=Math.sin(yaw),u=Math.sin(pitch),v=Math.cos(pitch);
+ const project=([x,y],z)=>[x*c-y*s,-(x*s+y*c)*u-z*v];
+ let x0=Infinity,y0=Infinity,x1=-Infinity,y1=-Infinity;
+ for(let [arr,z] of [[a,0],[b,H]])for(let i=0;i<arr.length;i+=stride){let [x,y]=project(arr[i],z);x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}
+ let scale=zoom*.78*Math.min(W/Math.max(1e-6,x1-x0),D/Math.max(1e-6,y1-y0));
+ function xy(p,z){let [x,y]=project(p,z);return [W/2+(x-(x0+x1)/2)*scale,D/2+(y-(y0+y1)/2)*scale]}
+ function line(p,q,color,w=1){ctx.strokeStyle=color;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(...p);ctx.lineTo(...q);ctx.stroke()}
+ for(let i=0;i<W;i+=40)line([i,0],[i,D],'#16293b');
+ for(let i=0;i<D;i+=40)line([0,i],[W,i],'#16293b');
+ for(let i=0;i<=24;i++)line(xy(at(a,sa,i/24),0),xy(at(b,sb,i/24),H),'#395069');
+ if(alignment?.ids){
+  ctx.font='bold 12px Segoe UI';ctx.textAlign='center';ctx.textBaseline='middle';
+  for(const [i,j,label] of alignment.ids){
+   if(label==='E'&&bottom.closed)continue;
+   const lo=xy(a[i],0),hi=xy(b[j],H);
+   line(lo,hi,'#9bded7',1.5);
+   for(const [pos,color,offset] of [[lo,'#ff77c4',15],[hi,'#ffdb55',-15]]){
+    ctx.fillStyle=color;ctx.beginPath();ctx.arc(pos[0],pos[1]+offset,10,0,2*Math.PI);ctx.fill();
+    ctx.fillStyle='#08141e';ctx.fillText(label,pos[0],pos[1]+offset)
+   }
+  }
+ }
+ if(sync && !alignment.ids && sync.matched && sync.A.length<=102){
+  ctx.setLineDash([4,5]);
+  for(let k=1;k<sync.A.length-1;k++)line(xy(a[sync.A[k]],0),xy(b[sync.B[k]],H),'#97afb9',1.5);
+  ctx.setLineDash([])
+ }
+ function path(arr,z,f,col){ctx.strokeStyle=col;ctx.lineWidth=2;ctx.beginPath();for(let i=0;i<arr.length;i+=stride)ctx.lineTo(...xy(arr[i],z));ctx.lineTo(...xy(arr.at(-1),z));ctx.stroke();let cur=at(arr,f,t);ctx.strokeStyle='#ffffff';ctx.beginPath();for(let i=0;i<arr.length&&f[i]<=t;i+=stride)ctx.lineTo(...xy(arr[i],z));ctx.lineTo(...xy(cur,z));ctx.stroke();return cur}
+ let p=path(a,0,sa,'#ff77c4'),q=path(b,H,sb,'#ffdb55'),m=xy(p,0),n=xy(q,H);
+ if(sync){
+  for(const [arr,f,z,color] of [[a,sa,0,'#ff77c4'],[b,sb,H,'#ffdb55']]){
+   const p0=xy(at(arr,f,.04),z),p1=xy(at(arr,f,.041),z),theta=Math.atan2(p1[1]-p0[1],p1[0]-p0[0]);
+   if(dist(p0,p1)>1e-6)for(const s of [-.48,.48])line(p0,[p0[0]-13*Math.cos(theta+s),p0[1]-13*Math.sin(theta+s)],color,3)
+  }
+ }
+ line(m,n,'#6aeadb',3);for(let [pos,col] of [[m,'#ff77c4'],[n,'#ffdb55']]){ctx.fillStyle=col;ctx.beginPath();ctx.arc(...pos,5,0,Math.PI*2);ctx.fill()}
+ $('seek').value=t*1000;$('pct').textContent=(t*100).toFixed(1)+'%';
+ $('read').textContent='Bottom '+p.map(x=>x.toFixed(2)).join(', ')+'   /   Top '+q.map(x=>x.toFixed(2)).join(', ')+' mm';
+ requestAnimationFrame(frame)}
+ frame(last)
+}
+try{run()}catch(e){$('err').textContent=e.message;document.querySelector('section').hidden=true}
+</script></html>

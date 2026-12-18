@@ -1,13 +1,13 @@
 # Nexora Plugin
 
-AutoCAD 2007 for Windows. The **Nexora Plugin** toolbar appears at the top of AutoCAD with six buttons.
+AutoCAD 2007 for Windows. The **Nexora Plugin** toolbar appears at the top of AutoCAD with seven buttons.
 
 ## First-time setup or repair
 
 1. Keep all plugin files in one folder. On this PC the folder is **D:\MY PROJECT\Nexora Plugin**.
 2. Open AutoCAD 2007 and wait until a drawing is open. Press Esc twice to finish any active command.
 3. In File Explorer, double-click **Restore Toolbar.vbs** once.
-4. Look for **S**, **P**, **D**, **B**, **X** and **A** at the top. The toolbar loads automatically on future starts. No APPLOAD or typing is needed.
+4. Look for **S**, **P**, **D**, **B**, **X**, **A** and **W** at the top. The toolbar loads automatically on future starts. No APPLOAD or typing is needed.
 
 Repeat setup after moving the folder or changing AutoCAD profiles. Keep the folder available when AutoCAD starts.
 
@@ -21,6 +21,35 @@ Repeat setup after moving the folder or changing AutoCAD profiles. Keep the fold
 | Orange D | Save selected curves as an AutoCAD 2007 DXF | Select just the curves to export. |
 | Red X | Explode joined curves into separate segments | Select the polylines to separate. |
 | Blue A | Add a profile arrow and label | Click a curve and place the leader elbow. |
+| W | PEDIT or animated WireCut preview | Pick one profile or a bottom/top pair. |
+
+### WireCut geometry preview
+
+1. Click **W**. For loose segments choose **PEDIT profile**, use native Join or Close as needed, finish PEDIT, then click W again. PEDIT edits your drawing. Keep the two profiles separate.
+2. Choose a mode and enter the vertical separation of the profile planes in mm. Use XY geometry drawn in mm. The preview uses the entered separation instead of entity elevations.
+3. Choose **Select and simulate** and pick a curve near the desired start. For an open curve this chooses the nearest endpoint.
+4. In the local browser viewer, pause, scrub, switch views, rotate by dragging and zoom with the wheel. Playback time is illustrative.
+
+| Mode | Geometry |
+| --- | --- |
+| Straight | One joined profile, identical XY on both planes. |
+| Fixed taper | One closed bottom profile and an angle from vertical. The top expands unless inward is checked. Sampled offsets use mitered corners and may self-intersect. |
+| Complex | Pick bottom first and then top. Use two open or two closed profiles. The preview starts paused so you can inspect the direction arrows. |
+
+#### Manual synchronization in Complex mode
+
+1. Enable **Manual sync points** before selecting the profiles. Use object snaps for precise picks.
+2. Click a point on bottom, then the corresponding point on top. Picks project to the respective curve. On closed loops the first pair defines the common start. Open curves use automatic endpoints, so pick only interior pairs.
+3. Repeat for all important transitions. Type **U** at the bottom prompt to undo a pair. Press Enter at that prompt to finish. Do not repeat the start.
+4. Check numbered links, direction arrows and starts before pressing Play. Crossed path order or repeated points block the preview. Run W again to re-pick. Within each interval, the two profiles follow equal fractions of their respective section lengths. Manual pairs replace automatic corner detection.
+
+W checks the two selected colours before manual pairing. If one is yellow and one magenta, yellow goes to the top plane and magenta to the bottom regardless of click order. Other combinations follow pick order. Use Front view to check the planes. **Swap top / bottom** exchanges the two profiles and their sync points without reversing travel. **Restore planes** undoes that swap.
+
+Closed curves use matching winding. Open curves use endpoint directions as a heuristic. **Reverse both** changes travel direction together. For automatic mode, turns over 5 degrees are paired in order when counts match. When counts differ or no interior corners are detected, only start and finish are linked. Matching direction alone does not prove correct feature pairing. Regenerate older previews with W.
+
+The preview writes an offline HTML file with sampled XY coordinates to the AutoCAD temporary folder. Its location is printed on the command line. Open that file in a current browser if it does not launch automatically. Delete it when no longer needed.
+
+This is a visual geometry check only. It does not operate AutoCut, calculate compensated machine paths, check guide travel or clearances, generate NC files or send data to a machine. Use the actual machine software to verify the job.
 
 ### Profile arrows
 
