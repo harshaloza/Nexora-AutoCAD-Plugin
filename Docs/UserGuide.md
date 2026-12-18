@@ -83,10 +83,14 @@ Preselect any number of circles and click the split-circle icon after E. Alterna
 
 ## J - Circle PEDIT
 
-Preselect circles and click J, or click J first, select circles and press Enter. Each eligible circle becomes one continuous polyline. It starts at the center, follows a straight radius to 45 degrees, then travels clockwise through 315, 225 and 135 degrees back to 45 degrees in world top view. The path stays open to prevent a return cut to the center. It retains the source colour throughout, including the radius. No separate line is created. Undo restores the batch.
+Preselect circles and click J, or click J first, select circles and press Enter. Each eligible circle becomes one continuous polyline. It starts at the center, follows a straight radius to 45 degrees, then travels clockwise through 315, 225 and 135 degrees back to 45 degrees in world top view. The path stays open to prevent a return cut to the center. The whole polyline is yellow, including the radius. No separate line is created. Undo restores the batch.
 
 Use C for separate yellow arcs and a blue radius. E still runs native PEDIT. Exporting the J polyline includes the radial segment.
 
 ## R - Red clockwise tab
 
 Select circles and click R, or click R first and finish selection with Enter. Use millimetre drawings. Each eligible circle is replaced by one red polyline on its layer. The tab is 0.5 drawing units wide and extends 0.5 beyond the radius at 45 degrees from world +X. The path starts at the center, runs to the midpoint of the flat tip, follows the outline clockwise and ends at that same midpoint. The tip is split into two equal halves. The centerline is included once and shares the red colour. The path stays open to avoid retracing it. Circles of diameter 0.5 or smaller, tilted circles and locked layers are skipped. Undo restores the batch.
+
+## K - Custom clockwise tab
+
+Select circles and click K. Enter the flat tip width, radial extension beyond the rim and orientation in degrees. Use millimetre drawings. Angles run counterclockwise from world +X. The red path always travels clockwise. The dialog remembers accepted settings in this drawing session. R stays fixed at 0.5 mm width, 0.5 mm extension and 45 degrees. Circles with diameter less than or equal to the width are skipped. Cancel leaves geometry unchanged. One Undo reverses the batch.
