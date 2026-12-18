@@ -12,3 +12,9 @@ Both actions scan model space, layouts and ordinary named blocks. Editing a bloc
 ## Development notes
 
 SPLARC.lsp contains both commands. S.bmp and P.bmp are toolbar icons. In AutoCAD 2007 tests, a sample spline produced 26 arcs and a DXF with 10 dense polylines produced 63 arcs while preserving two lines. The legacy run-on-load script is kept locally in Archive and is excluded from Git.
+
+## D - Selected curves to DXF 2007
+
+Select curves, then click the orange D button. With no preselection, select curves and press Enter. AutoCAD 2007 writes an ASCII DXF beside the drawing using the first free name such as Model1_DXF2007_1.dxf. Untitled drawings use the Windows profile Documents folder. The command line reports the output path.
+
+Exports lines, arcs, circles, ellipses, splines, helices and ordinary polylines. Blocks, text and meshes are excluded. Export preserves the source geometry and does not run curve conversion.

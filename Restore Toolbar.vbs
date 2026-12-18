@@ -16,8 +16,10 @@ If Err.Number <> 0 Then
 End If
 On Error GoTo 0
 Sub InstallButton(title, cmd, icon)
- Dim btn, item, macro, pic
- macro = "(progn (load """ & Replace(root,"\","/") & "/SPLARC.lsp"") (c:" & cmd & "))" & vbCr
+ Dim btn, item, macro, pic, sourceFile
+ sourceFile = "SPLARC.lsp"
+ If cmd = "NXDXF" Then sourceFile = "NXDXF.lsp"
+ macro = "(progn (load """ & Replace(root,"\","/") & "/" & sourceFile & """) (c:" & cmd & "))" & vbCr
  Set btn = Nothing
  For Each item In bar
   If item.Name = title Then Set btn = item
@@ -29,4 +31,6 @@ Sub InstallButton(title, cmd, icon)
 End Sub
 InstallButton "Splines to Arcs","SPLARC","S"
 InstallButton "Dense Polylines to Arcs","DENSEARCS","P"
+InstallButton "Selected curves to DXF 2007","NXDXF","D"
 bar.Visible = True
+
