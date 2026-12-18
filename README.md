@@ -13,21 +13,23 @@ Repeat setup after moving the folder or changing AutoCAD profiles. Keep the fold
 
 ## Which button should I use?
 
+![Nexora toolbar guide](Docs/Toolbar.png)
+
 | Button | Action | What to select |
 | --- | --- | --- |
-| Blue S | Replace splines with circular arcs | Nothing. Processes the drawing. |
-| Green P | Replace dense 2D polylines with arcs | Nothing. Processes the drawing. |
-| Purple B | Replace lines and arcs with a closed polyline | Click inside the loop. |
-| Orange D | Save selected curves as an AutoCAD 2007 DXF | Select just the curves to export. |
-| Red X | Explode joined curves into separate segments | Select the polylines to separate. |
-| Teal T | Add a framed taper note | Enter the values and pick the center. |
-| Blue A | Add a profile arrow and label | Click a curve and place the leader elbow. |
-| W | Animated WireCut preview | Pick one profile or a bottom/top pair. |
-| E | Native PEDIT | Select the profile to edit, join or close. |
-| Split circle (C) | Split each circle into four arcs and a 45-degree radius | Preselect one or more circles parallel to XY. |
-| J | Yellow circle PEDIT, one center-start clockwise polyline per circle | Preselect circles or click J and select them. |
-| R | Red clockwise circle with 45-degree tab | Preselect one or more circles in a millimetre drawing. |
-| K | Custom red clockwise tab | Select circles and specify width, length and angle. |
+| **S** - Spline to Arcs | Replace splines with circular arcs | Nothing. Processes the drawing. |
+| **P** - Polyline to Arcs | Replace dense 2D polylines with arcs | Nothing. Processes the drawing. |
+| **B** - Create Boundary | Replace lines and arcs with a closed polyline | Click inside the loop. |
+| **D** - Export DXF 2007 | Save selected curves as an AutoCAD 2007 DXF | Select just the curves to export. |
+| **X** - Explode | Explode joined curves into separate segments | Select the polylines to separate. |
+| **T** - Taper Note | Add a framed taper note | Enter the values and pick the center. |
+| **A** - Profile Arrow | Add a profile arrow and label | Click a curve and place the leader elbow. |
+| **W** - WireCut Preview | Animated WireCut preview | Pick one profile or a bottom/top pair. |
+| **E** - Edit Polyline | Native PEDIT | Select the profile to edit, join or close. |
+| **C** - Split Circle | Split each circle into four arcs and a 45-degree radius | Preselect one or more circles parallel to XY. |
+| **J** - Clockwise Circle | Yellow circle PEDIT, one center-start clockwise polyline per circle | Preselect circles or click J and select them. |
+| **R** - Fixed Tab | Red clockwise circle with 45-degree tab | Preselect one or more circles in a millimetre drawing. |
+| **K** - Custom Tab | Custom red clockwise tab | Select circles and specify width, length and angle. |
 
 [Open the user guide](Docs/UserGuide.md) for detailed instructions, WireCut preview settings and manual sync points.
 
@@ -38,9 +40,10 @@ Repeat setup after moving the folder or changing AutoCAD profiles. Keep the fold
 | Nexora.lsp | Startup and toolbar registration. Keep this file beside Restore Toolbar.vbs. |
 | Commands/ | AutoLISP commands for conversion, boundaries, export, annotations and WireCut |
 | Dialogs/ | Taper annotation and WireCut dialog layouts |
-| Icons/ | Toolbar bitmaps named after each button |
+| Icons/ | 24 px toolbar icons and 16 px versions in Small/ |
 | Preview/ | Offline WireCut viewer template |
-| Docs/ | User guide |
+| Docs/ | User guide and illustrated toolbar reference |
+| Tools/ | BuildIcons.ps1 regenerates the icons and guide using Windows PowerShell |
 | Archive/ | Local legacy files excluded from Git. Do not load these at startup. |
 
 ## If the toolbar is missing

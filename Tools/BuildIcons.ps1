@@ -1,0 +1,105 @@
+# Run in Windows PowerShell to regenerate the toolbar bitmaps and guide.
+Set-Location (Split-Path $PSScriptRoot -Parent)
+Add-Type -AssemblyName System.Drawing
+Add-Type -ReferencedAssemblies System.Drawing -TypeDefinition @"
+using System;
+using System.Drawing;
+using System.Drawing.Drawing2D;
+using System.Drawing.Imaging;
+using System.Drawing.Text;
+public class NexoraIcons {
+ static Color C(string s){return ColorTranslator.FromHtml("#"+s);}
+ static string navy="102338",white="F4FAFF",blue="60BCFF",mint="43E3BC",gold="FFDC59",red="FF6973",violet="C0A1FF",pink="FF85C7",orange="FFA85C";
+ static Graphics g;
+ static Pen Ink(string col,float w){return new Pen(C(col),w){StartCap=LineCap.Round,EndCap=LineCap.Round,LineJoin=LineJoin.Round};}
+ static void L(string col,float w,params float[] xy){
+  PointF[] pts=new PointF[xy.Length/2];for(int i=0;i<pts.Length;i++)pts[i]=new PointF(xy[2*i],xy[2*i+1]);using(Pen p=Ink(col,w))g.DrawLines(p,pts);
+ }
+ static void Dot(string col,float x,float y,float r){using(Brush b=new SolidBrush(C(col)))g.FillEllipse(b,x-r,y-r,r*2,r*2);}
+ static void Arc(string col,float x,float y,float r,float a,float sweep){using(Pen p=Ink(col,1.9f))g.DrawArc(p,x-r,y-r,2*r,2*r,a,sweep);}
+ static void Text(string s,string col,float x,float y,float size,bool bold){
+  using(Font font=new Font("Segoe UI",size,bold?FontStyle.Bold:FontStyle.Regular,GraphicsUnit.Pixel))
+  using(Brush b=new SolidBrush(C(col)))g.DrawString(s,font,b,x,y,StringFormat.GenericTypographic);
+ }
+ static Bitmap Icon(char id,int size){
+  Bitmap img=new Bitmap(size,size,PixelFormat.Format24bppRgb);
+  using(g=Graphics.FromImage(img)){
+   g.Clear(C(navy));g.SmoothingMode=SmoothingMode.AntiAlias;g.TextRenderingHint=TextRenderingHint.AntiAliasGridFit;
+   g.ScaleTransform(size/24f,size/24f);
+   string a=blue;
+   switch(id){
+    case 'S':
+     using(Pen p=Ink(a,2.2f))g.DrawBezier(p,3,9,9,-10,15,29,21,6);
+     Dot(white,3,9,1.6f);Dot(white,21,6,1.6f);Dot(white,12,9,1.4f);break;
+    case 'P':a=mint;
+     L(white,1.5f,3,9,7,3,14,3,21,10);Arc(a,13,6,9,40,60);
+     Dot(a,7,3,1.8f);Dot(a,14,3,1.8f);break;
+    case 'D':a=orange;
+     L(white,1.7f,6,10,6,3,15,3,19,7,19,9);L(a,2,11,14,21,14);L(a,2,17,10,21,14,17,18);break;
+    case 'B':a=violet;
+     L(a,2,6,10,6,4,20,4,20,17,13,17);L(white,1.8f,10,8,16,10,12,13,10,8);break;
+    case 'X':a=red;
+     L(a,2,3,8,3,3,8,3);L(a,2,16,3,21,3,21,8);L(a,2,21,14,21,19,16,19);
+     L(white,1.7f,8,6,16,14);L(white,1.7f,16,6,8,14);break;
+    case 'T':a=mint;
+     L(a,2,4,10,7,4,17,4,22,17,13,17);L(white,1.6f,10,8,15,8);L(white,1.6f,12,12,17,12);break;
+    case 'A':
+     L(a,2,5,9,13,9,20,16);L(white,2,15,15,20,16,19,11);L(white,1.7f,5,4,13,4);break;
+    case 'W':a=gold;
+     L(a,2,3,5,17,5);L(pink,2,11,17,21,17);L(white,1.8f,10,2,18,20);Dot(mint,14,11,2);break;
+    case 'E':a=violet;
+     L(a,2,3,5,10,5,18,16,21,16);Dot(white,10,5,2);
+     L(white,2.8f,11,13,20,4);Dot(a,20,4,1.7f);break;
+    case 'C':a=gold;
+     for(int k=0;k<4;k++)Arc(a,14,10,7.5f,-30+90*k,60);L(blue,2,14,10,20,4);break;
+    case 'J':a=gold;
+     Arc(a,14,10,7.5f,-45,303);L(a,2,14,10,19,5);L(white,1.7f,17,12,20,14,22,10);break;
+    case 'R':a=red;
+     Arc(a,13,11,7,-22,314);L(a,2,16,4.6f,19,1.8f,22,5,19.5f,8.4f);L(white,1.6f,13,11,20,4);break;
+    case 'K':a=red;
+     for(int k=0;k<3;k++){float y=4+6*k;float x=k==1?18:12;
+      L(white,1.5f,k==2?11:5,y,21,y);Dot(a,x,y,2.6f);Dot(navy,x,y,1);}
+     break;
+   }
+   using(Brush back=new SolidBrush(C(navy)))g.FillRectangle(back,0,11,10,13);
+   Text(id.ToString(),white,0.8f,9.3f,id=='W'?10:12,true);
+  }
+  return img;
+ }
+ public static void Make(string root,string[] labels){
+  string keys="SPDBXTAWECJRK";
+  Bitmap sheet=new Bitmap(970,490);
+  using(Graphics board=Graphics.FromImage(sheet)){
+   board.Clear(C("F3F6FA"));g=board;g.TextRenderingHint=TextRenderingHint.AntiAliasGridFit;
+   Text("NEXORA   /   AUTOCAD 2007", "246A83",24,14,15,true);
+   Text("Toolbar guide",navy,24,35,30,true);
+   for(int i=0;i<keys.Length;i++){
+    char key=keys[i];
+    using(Bitmap sm=Icon(key,16))sm.Save(root+"/Icons/Small/"+key+".bmp",ImageFormat.Bmp);
+    using(Bitmap lg=Icon(key,24)){lg.Save(root+"/Icons/"+key+".bmp",ImageFormat.Bmp);board.DrawImageUnscaled(lg,545+i*30,36);}
+    int x=24+(i/5)*316,y=94+(i%5)*78;
+    using(Bitmap pic=Icon(key,52))board.DrawImageUnscaled(pic,x,y);
+    g=board;Text(labels[i].Split('|')[0],navy,x+64,y+2,17,true);
+    Text(labels[i].Split('|')[1],"415B71",x+64,y+28,14,false);
+   }
+  }
+  sheet.Save(root+"/Docs/Toolbar.png",ImageFormat.Png);sheet.Dispose();
+ }
+}
+"@
+$labels = @(
+'Spline to Arcs|Convert drawing splines'
+'Polyline to Arcs|Convert dense polylines'
+'Export DXF 2007|Save selected curves'
+'Create Boundary|Pick inside a closed area'
+'Explode|Separate joined segments'
+'Taper Note|Place a framed cutting note'
+'Profile Arrow|Label a cutting profile'
+'WireCut Preview|Simulate wire movement'
+'Edit Polyline|Run native PEDIT'
+'Split Circle|Four arcs and a blue radius'
+'Clockwise Circle|Joined path from the center'
+'Fixed Tab|0.5 x 0.5 mm at 45 degrees'
+'Custom Tab|Set width, length and angle'
+)
+[NexoraIcons]::Make((Get-Location).Path,$labels)
