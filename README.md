@@ -17,12 +17,12 @@ Repeat setup after moving the folder or changing AutoCAD profiles. Keep the fold
 | --- | --- | --- |
 | Blue S | Replace splines with circular arcs | Nothing. Processes the drawing. |
 | Green P | Replace dense 2D polylines with arcs | Nothing. Processes the drawing. |
-| Purple B | Create a closed polyline from lines and arcs | Click inside the loop. |
+| Purple B | Replace lines and arcs with a closed polyline | Click inside the loop. |
 | Orange D | Save selected curves as an AutoCAD 2007 DXF | Select just the curves to export. |
 
 ### Pick a boundary
 
-Click the purple **B**, then click inside an outline made from connected LINE and ARC entities. The new closed polyline appears on the current layer, selected over the original curves. The command line reports how many straight gap segments were added. Originals stay in place. Avoid selecting both sets when exporting.
+Click the purple **B**, then click inside an outline made from connected LINE and ARC entities. The new closed polyline appears on the current layer, selected over the original curves. The command line reports how many straight gap segments were added. After verifying the closed polyline, B removes only the lines and arcs used for that boundary. Other geometry stays in place. Locked source or current layers prevent replacement. Use Undo immediately to restore the originals.
 
 B follows endpoints in the current space, skipping off and globally frozen layers. It chooses the smallest enclosing loop it finds. The default gap limit is 0.05 drawing units (0.05 mm for millimetre drawings). Inspect the result near closely spaced ends. Use simple horizontal outlines. Intersections without endpoints, branching networks, block contents, existing polylines and splines are outside this tool's scope.
 

@@ -50,6 +50,48 @@
   (if (/= s 0.0)
    (setq total (+ total (* (expt (cdr (assoc 40 (entget (cadddr r)))) 2) (- s (sin s)))))))
  (abs total))
+(defun nb:locked (layer)
+ (/= 0 (logand 4 (cdr (assoc 70 (tblsearch "LAYER" layer))))))
+(defun nb:replace (chain verts elev bridges / *error* doc layer ids r id old out data erased ok active)
+ (defun *error* (msg)
+  (if active
+   (progn
+    (foreach id erased (if (not (entget id)) (entdel id)))
+    (if (and out (entget out)) (entdel out))
+    (vla-EndUndoMark doc)))
+  (prompt (strcat "\nBoundary stopped - " msg)) (princ))
+ (setq layer (getvar "CLAYER") doc (vla-get-ActiveDocument (vlax-get-acad-object)))
+ (foreach r chain (if (setq id (cadddr r)) (setq ids (cons id ids))))
+ (if (or (nb:locked layer)
+         (vl-some '(lambda (e) (nb:locked (cdr (assoc 8 (entget e))))) ids))
+  (prompt "\nBoundary unchanged. Unlock the source and current layers first.")
+  (progn
+   (setq old (entlast))
+   (vla-StartUndoMark doc)
+   (setq active T)
+   (setq ok
+    (and (entmake (append (list '(0 . "LWPOLYLINE") '(100 . "AcDbEntity")
+           (cons 8 layer) '(100 . "AcDbPolyline") (cons 90 (length chain))
+           '(70 . 1) (cons 38 elev)) verts))
+         (not (eq old (entlast)))
+         (setq out (entlast) data (entget out))
+         (= "LWPOLYLINE" (cdr (assoc 0 data)))
+         (= (length chain) (cdr (assoc 90 data)))
+         (vlax-curve-isClosed out)
+         (> (vlax-curve-getArea out) 0.0)))
+   (foreach id ids
+    (if ok
+     (if (and (entget id) (entdel id))
+      (setq erased (cons id erased))
+      (setq ok nil))))
+   (if ok
+    (progn
+     (vla-EndUndoMark doc)
+     (setq active nil)
+     (sssetfirst nil (ssadd out))
+     (prompt (strcat "\nClosed polyline created. Source curves removed: "
+                     (itoa (length erased)) ". Gaps bridged: " (itoa bridges))))
+    (*error* "Could not replace the source curves.")))))
 (defun nb:trace (p / ss i r pool start lastpt chain next closed best area size verts a h bridges)
  (setq ss (ssget "_X" (list '(0 . "ARC,LINE") (cons 410 (if (= 1 (getvar "CVPORT")) (getvar "CTAB") "Model")))))
  (if ss
@@ -82,12 +124,7 @@
     (setq a (car r) h (/ (caddr r) 4.0)
           verts (cons (list 10 (car a) (cadr a)) (cons (cons 42 (/ (sin h) (cos h))) verts)))
     (if (not (cadddr r)) (setq bridges (1+ bridges))))
-   (if (entmake (append (list '(0 . "LWPOLYLINE") '(100 . "AcDbEntity")
-       (cons 8 (getvar "CLAYER")) '(100 . "AcDbPolyline") (cons 90 (length best))
-       '(70 . 1) (cons 38 (caddr a))) verts))
-    (progn (sssetfirst nil (ssadd (entlast)))
-     (prompt (strcat "\nClosed boundary created. Gaps bridged: " (itoa bridges))))
-    (prompt "\nCould not create polyline. Check the current layer.")))
+   (nb:replace best verts (caddr a) bridges))
   (prompt "\nNo enclosing line/arc loop found. Check gaps and branches."))
  (princ))
 (defun c:NXBOUND (/ p)
