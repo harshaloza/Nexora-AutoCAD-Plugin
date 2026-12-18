@@ -50,8 +50,6 @@ public class NexoraIcons {
     case 'E':a=violet;
      L(a,2,3,5,10,5,18,16,21,16);Dot(white,10,5,2);
      L(white,2.8f,11,13,20,4);Dot(a,20,4,1.7f);break;
-    case 'C':a=gold;
-     for(int k=0;k<4;k++)Arc(a,14,10,7.5f,-30+90*k,60);L(blue,2,14,10,20,4);break;
     case 'J':a=gold;
      Arc(a,14,10,7.5f,-45,303);L(a,2,14,10,19,5);L(white,1.7f,17,12,20,14,22,10);break;
     case 'R':a=red;
@@ -67,8 +65,8 @@ public class NexoraIcons {
   return img;
  }
  public static void Make(string root,string[] labels){
-  string keys="SPDBXTAWECJRK";
-  Bitmap sheet=new Bitmap(970,490);
+  string keys="SPDBXTAWEJRK";
+  Bitmap sheet=new Bitmap(970,412);
   using(Graphics board=Graphics.FromImage(sheet)){
    board.Clear(C("F3F6FA"));g=board;g.TextRenderingHint=TextRenderingHint.AntiAliasGridFit;
    Text("NEXORA   /   AUTOCAD 2007", "246A83",24,14,15,true);
@@ -77,7 +75,7 @@ public class NexoraIcons {
     char key=keys[i];
     using(Bitmap sm=Icon(key,16))sm.Save(root+"/Icons/Small/"+key+".bmp",ImageFormat.Bmp);
     using(Bitmap lg=Icon(key,24)){lg.Save(root+"/Icons/"+key+".bmp",ImageFormat.Bmp);board.DrawImageUnscaled(lg,545+i*30,36);}
-    int x=24+(i/5)*316,y=94+(i%5)*78;
+    int x=24+(i/4)*316,y=94+(i%4)*78;
     using(Bitmap pic=Icon(key,52))board.DrawImageUnscaled(pic,x,y);
     g=board;Text(labels[i].Split('|')[0],navy,x+64,y+2,17,true);
     Text(labels[i].Split('|')[1],"415B71",x+64,y+28,14,false);
@@ -97,7 +95,6 @@ $labels = @(
 'Profile Arrow|Label a cutting profile'
 'WireCut Preview|Simulate wire movement'
 'Edit Polyline|Run native PEDIT'
-'Split Circle|Four arcs and a blue radius'
 'Clockwise Circle|Joined path from the center'
 'Fixed Tab|0.5 x 0.5 mm at 45 degrees'
 'Custom Tab|Set width, length and angle'

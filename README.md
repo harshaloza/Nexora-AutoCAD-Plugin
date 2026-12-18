@@ -1,13 +1,13 @@
 # Nexora Plugin
 
-AutoCAD 2007 for Windows. The **Nexora Plugin** toolbar appears at the top of AutoCAD with thirteen buttons.
+AutoCAD 2007 for Windows. The **Nexora Plugin** toolbar appears at the top of AutoCAD with twelve buttons.
 
 ## First-time setup or repair
 
 1. Keep the complete project folder and its subfolders together. On this PC the folder is **D:\MY PROJECT\Nexora Plugin**.
 2. Open AutoCAD 2007 and wait until a drawing is open. Press Esc twice to finish any active command.
 3. In File Explorer, double-click **Restore Toolbar.vbs** once.
-4. Look for **S**, **P**, **D**, **B**, **X**, **T**, **A**, **W**, **E**, **C**, **J**, **R** and **K** at the top. The toolbar loads automatically on future starts. No APPLOAD or typing is needed.
+4. Look for **S**, **P**, **D**, **B**, **X**, **T**, **A**, **W**, **E**, **J**, **R** and **K** at the top. The toolbar loads automatically on future starts. No APPLOAD or typing is needed.
 
 Repeat setup after moving the folder or changing AutoCAD profiles. Keep the folder available when AutoCAD starts.
 
@@ -26,7 +26,6 @@ Repeat setup after moving the folder or changing AutoCAD profiles. Keep the fold
 | **A** - Profile Arrow | Add a profile arrow and label | Click a curve and place the leader elbow. |
 | **W** - WireCut Preview | Animated WireCut preview | Pick one profile or a bottom/top pair. |
 | **E** - Edit Polyline | Native PEDIT | Select the profile to edit, join or close. |
-| **C** - Split Circle | Split each circle into four arcs and a 45-degree radius | Preselect one or more circles parallel to XY. |
 | **J** - Clockwise Circle | Yellow circle PEDIT, one center-start clockwise polyline per circle | Preselect circles or click J and select them. |
 | **R** - Fixed Tab | Red clockwise circle with 45-degree tab | Preselect one or more circles in a millimetre drawing. |
 | **K** - Custom Tab | Custom red clockwise tab | Select circles and specify width, length and angle. |
