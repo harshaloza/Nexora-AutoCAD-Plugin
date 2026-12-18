@@ -52,12 +52,8 @@ public class NexoraIcons {
      L(white,2.8f,11,13,20,4);Dot(a,20,4,1.7f);break;
     case 'J':a=gold;
      Arc(a,14,10,7.5f,-45,303);L(a,2,14,10,19,5);L(white,1.7f,17,12,20,14,22,10);break;
-    case 'R':a=red;
-     Arc(a,13,11,7,-22,314);L(a,2,16,4.6f,19,1.8f,22,5,19.5f,8.4f);L(white,1.6f,13,11,20,4);break;
     case 'K':a=red;
-     for(int k=0;k<3;k++){float y=4+6*k;float x=k==1?18:12;
-      L(white,1.5f,k==2?11:5,y,21,y);Dot(a,x,y,2.6f);Dot(navy,x,y,1);}
-     break;
+     Arc(a,13,11,7,-22,314);L(a,2,16,4.6f,19,1.8f,22,5,19.5f,8.4f);L(white,1.6f,13,11,20,4);break;
    }
    using(Brush back=new SolidBrush(C(navy)))g.FillRectangle(back,0,11,10,13);
    Text(id.ToString(),white,0.8f,9.3f,id=='W'?10:12,true);
@@ -65,7 +61,7 @@ public class NexoraIcons {
   return img;
  }
  public static void Make(string root,string[] labels){
-  string keys="SPDBXTAWEJRK";
+  string keys="SPDBXTAWEJK";
   Bitmap sheet=new Bitmap(970,412);
   using(Graphics board=Graphics.FromImage(sheet)){
    board.Clear(C("F3F6FA"));g=board;g.TextRenderingHint=TextRenderingHint.AntiAliasGridFit;
@@ -96,7 +92,6 @@ $labels = @(
 'WireCut Preview|Simulate wire movement'
 'Edit Polyline|Run native PEDIT'
 'Clockwise Circle|Joined path from the center'
-'Fixed Tab|0.5 x 0.5 mm at 45 degrees'
 'Custom Tab|Set width, length and angle'
 )
 [NexoraIcons]::Make((Get-Location).Path,$labels)

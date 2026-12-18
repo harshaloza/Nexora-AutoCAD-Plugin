@@ -83,10 +83,8 @@ Preselect circles and click J, or click J first, select circles and press Enter.
 
 E still runs native PEDIT. Exporting the J polyline includes the radial segment.
 
-## R - Red clockwise tab
-
-Select circles and click R, or click R first and finish selection with Enter. Use millimetre drawings. Each eligible circle is replaced by one red polyline on its layer. The tab is 0.5 drawing units wide and extends 0.5 beyond the radius at 45 degrees from world +X. The path starts at the center, runs to the midpoint of the flat tip, follows the outline clockwise and ends at that same midpoint. The tip is split into two equal halves. The centerline is included once and shares the red colour. The path stays open to avoid retracing it. Circles of diameter 0.5 or smaller, tilted circles and locked layers are skipped. Undo restores the batch.
-
 ## K - Custom clockwise tab
 
-Select circles and click K. Enter the flat tip width, radial extension beyond the rim and orientation in degrees. Use millimetre drawings. Angles run counterclockwise from world +X. The red path always travels clockwise. The dialog remembers accepted settings in this drawing session. R stays fixed at 0.5 mm width, 0.5 mm extension and 45 degrees. Circles with diameter less than or equal to the width are skipped. Cancel leaves geometry unchanged. One Undo reverses the batch.
+Select one or more circles and click the red tab icon marked K. Enter the flat tip width, length beyond the rim and angle in degrees. Use millimetre drawings. The initial values are 0.5 mm wide, 0.5 mm long and 45 degrees. K remembers the last accepted values in this drawing session.
+
+Angles increase counterclockwise from world +X. Each circle becomes a red polyline starting at the center, going to the flat tip midpoint and following the outline clockwise back to that midpoint. The path stays open to avoid retracing the radius. Locked layers, tilted circles and circles no wider than the tab are skipped. Cancel leaves geometry unchanged. One Undo restores the batch.

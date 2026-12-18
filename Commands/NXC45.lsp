@@ -22,7 +22,7 @@
         (equal (vlax-curve-getPointAtParam obj 2.0) (polar center (* 7 q) radius) 1e-7)
         (equal (vlax-curve-getDistAtParam obj 5.0) (* (+ 1.0 (* 2.0 pi)) radius)
                (max 1e-7 (* radius 1e-8)))))))
- ; R and K: split the flat tip at its midpoint; finish there without retracing.
+ ; K: split the flat tip at its midpoint; finish there without retracing.
 (defun nx45:tab (layer center radius q width extension / half reach mid delta part full path obj expected)
  (setq half (* 0.5 width) reach (+ radius extension) mid (polar center q reach))
  (if (<= radius half)
@@ -107,7 +107,6 @@
             (progn (prompt "\nSelect circles, then press Enter: ")
                    (ssget '((0 . "CIRCLE"))))))
  (nx45:batch ss joined))
-(defun c:NXR45 () (nx45:select (list 0.5 0.5 (/ pi 4.0))))
 (defun c:NXJ45 () (nx45:select T))
 (princ)
 
