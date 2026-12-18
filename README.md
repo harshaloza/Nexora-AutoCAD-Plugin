@@ -1,13 +1,13 @@
 # Nexora Plugin
 
-AutoCAD 2007 for Windows. The **Nexora Plugin** toolbar appears at the top of AutoCAD with four buttons.
+AutoCAD 2007 for Windows. The **Nexora Plugin** toolbar appears at the top of AutoCAD with five buttons.
 
 ## First-time setup or repair
 
 1. Keep all plugin files in one folder. On this PC the folder is **D:\MY PROJECT\Nexora Plugin**.
 2. Open AutoCAD 2007 and wait until a drawing is open. Press Esc twice to finish any active command.
 3. In File Explorer, double-click **Restore Toolbar.vbs** once.
-4. Look for **S**, **P**, **D** and **B** at the top. The toolbar loads automatically on future starts. No APPLOAD or typing is needed.
+4. Look for **S**, **P**, **D**, **B** and **X** at the top. The toolbar loads automatically on future starts. No APPLOAD or typing is needed.
 
 Repeat setup after moving the folder or changing AutoCAD profiles. Keep the folder available when AutoCAD starts.
 
@@ -19,6 +19,11 @@ Repeat setup after moving the folder or changing AutoCAD profiles. Keep the fold
 | Green P | Replace dense 2D polylines with arcs | Nothing. Processes the drawing. |
 | Purple B | Replace lines and arcs with a closed polyline | Click inside the loop. |
 | Orange D | Save selected curves as an AutoCAD 2007 DXF | Select just the curves to export. |
+| Red X | Explode joined curves into separate segments | Select the polylines to separate. |
+
+### Separate joined curves
+
+Select one or more polylines and click the red **X**. Alternatively, click X, select objects and press Enter. X runs AutoCAD's native EXPLODE command. A regular 2D boundary becomes separate lines and arcs, including any straight gap segments added by B. It does not restore previous layer assignments or deleted source objects. Use Undo to reverse the last operation. Select only the objects you want to explode, since this command also works on blocks and other compound objects.
 
 ### Pick a boundary
 
