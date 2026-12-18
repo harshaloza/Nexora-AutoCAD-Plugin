@@ -15,6 +15,6 @@ SPLARC.lsp contains both commands. S.bmp and P.bmp are toolbar icons. In AutoCAD
 
 ## D - Selected curves to DXF 2007
 
-Select curves, then click the orange D button. With no preselection, select curves and press Enter. AutoCAD 2007 writes an ASCII DXF beside the drawing using the first free name such as Model1_DXF2007_1.dxf. Untitled drawings use the Windows profile Documents folder. The command line reports the output path.
+Select curves, then click the orange D button. With no preselection, select curves and press Enter. In the Save dialog, choose a folder, enter your filename and click Save. The numbered filename is an editable suggestion. Cancel exits without exporting. Confirm replacement only if you intend to overwrite an existing DXF.
 
 Exports lines, arcs, circles, ellipses, splines, helices and ordinary polylines. Blocks, text and meshes are excluded. Export preserves the source geometry and does not run curve conversion.
