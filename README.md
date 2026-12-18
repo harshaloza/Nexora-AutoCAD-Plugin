@@ -1,13 +1,13 @@
 # Nexora Plugin
 
-AutoCAD 2007 for Windows. The **Nexora Plugin** toolbar appears at the top of AutoCAD with nine buttons.
+AutoCAD 2007 for Windows. The **Nexora Plugin** toolbar appears at the top of AutoCAD with ten buttons.
 
 ## First-time setup or repair
 
 1. Keep the complete project folder and its subfolders together. On this PC the folder is **D:\MY PROJECT\Nexora Plugin**.
 2. Open AutoCAD 2007 and wait until a drawing is open. Press Esc twice to finish any active command.
 3. In File Explorer, double-click **Restore Toolbar.vbs** once.
-4. Look for **S**, **P**, **D**, **B**, **X**, **T**, **A**, **W** and **E** at the top. The toolbar loads automatically on future starts. No APPLOAD or typing is needed.
+4. Look for **S**, **P**, **D**, **B**, **X**, **T**, **A**, **W**, **E** and **C** at the top. The toolbar loads automatically on future starts. No APPLOAD or typing is needed.
 
 Repeat setup after moving the folder or changing AutoCAD profiles. Keep the folder available when AutoCAD starts.
 
@@ -24,6 +24,7 @@ Repeat setup after moving the folder or changing AutoCAD profiles. Keep the fold
 | Blue A | Add a profile arrow and label | Click a curve and place the leader elbow. |
 | W | Animated WireCut preview | Pick one profile or a bottom/top pair. |
 | E | Native PEDIT | Select the profile to edit, join or close. |
+| Split circle (C) | Replace one circle with four arcs and a 45-degree radius | Pick a circle parallel to XY. |
 
 [Open the user guide](Docs/UserGuide.md) for detailed instructions, WireCut preview settings and manual sync points.
 

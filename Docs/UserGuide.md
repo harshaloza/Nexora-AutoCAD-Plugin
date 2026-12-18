@@ -76,3 +76,7 @@ If S finds no splines in an imported DXF, check Properties. P handles 2D polylin
 3. Check the command line for the saved path. Use a different name from the open drawing.
 
 D exports lines, arcs, circles, ellipses, splines, helices and ordinary polylines. Blocks, text and meshes are excluded. D leaves the source geometry unchanged. To export converted arcs, convert first and then select the new arcs.
+
+## Split circle at 45 degrees
+
+Click the split-circle icon after E and select one circle, or preselect the circle first. The command NXC45 replaces the circle on its original layer, keeping its radius and center. Breaks at 45, 135, 225 and 315 degrees from world +X form four quarter arcs. All four arcs are yellow. A blue line runs from the center to the 45-degree break. One Undo restores the circle.
