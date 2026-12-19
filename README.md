@@ -42,7 +42,6 @@ Repeat setup after moving the folder or changing AutoCAD profiles. Keep the fold
 | Preview/ | Offline WireCut viewer template |
 | Docs/ | User guide and illustrated toolbar reference |
 | Tools/ | BuildIcons.ps1 regenerates the icons and guide using Windows PowerShell |
-| Archive/ | Local legacy files excluded from Git. Do not load these at startup. |
 
 ## If the toolbar is missing
 
