@@ -9,7 +9,7 @@ End If
 On Error GoTo 0
 Set fs = CreateObject("Scripting.FileSystemObject")
 root = fs.GetParentFolderName(WScript.ScriptFullName)
-For Each name In Array("Nexora.lsp","Commands\SPLARC.lsp","Commands\NXDXF.lsp","Icons\S.bmp","Icons\P.bmp","Icons\D.bmp","Commands\NXBOUND.lsp","Icons\B.bmp","Icons\X.bmp","Icons\T.bmp","Commands\NXTAPER.lsp","Dialogs\NXTAPER.dcl","Commands\NXPROFILE.lsp","Icons\A.bmp","Icons\W.bmp","Dialogs\NXWIRE.dcl","Commands\NXWIRE.lsp","Preview\WireView.html","Icons\E.bmp","Commands\NXC45.lsp","Icons\J.bmp","Icons\K.bmp","Dialogs\NXKTAB.dcl")
+For Each name In Array("Nexora.lsp","Commands\SPLARC.lsp","Commands\NXDXF.lsp","Icons\S.bmp","Icons\P.bmp","Icons\D.bmp","Commands\NXBOUND.lsp","Icons\B.bmp","Icons\X.bmp","Icons\T.bmp","Commands\NXTAPER.lsp","Dialogs\NXTAPER.dcl","Commands\NXPROFILE.lsp","Icons\A.bmp","Icons\W.bmp","Dialogs\NXWIRE.dcl","Commands\NXWIRE.lsp","Preview\WireView.html","Icons\E.bmp","Commands\CircleTools.lsp","Icons\J.bmp","Icons\K.bmp","Dialogs\NXKTAB.dcl")
  If Not fs.FileExists(fs.BuildPath(root,name)) Then
   MsgBox "Missing " & name & ". Keep the original subfolders intact."
   WScript.Quit 1
