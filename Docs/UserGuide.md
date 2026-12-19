@@ -85,7 +85,7 @@ E still runs native PEDIT. Exporting the J polyline includes the radial segment.
 
 ## K - Custom clockwise tab
 
-Select one or more circles and click the red tab icon marked K. Choose Flat or Round (semicircle). Enter the tab width, length beyond the rim and angle in degrees. Use millimetre drawings. The initial values are 0.5 mm wide, 0.5 mm long and 45 degrees. K remembers the last accepted values in this drawing session.
+Select one or more circles and click the red tab icon marked K. Choose Square (flat) or Round (semicircle). Drag the sliders for a live preview or type a value and press Tab. The left view uses the first selected circle or a sample if none is selected. The right view magnifies the tip. Cyan marks the lead in the preview only. The width and length sliders cover 0.01 to 10 mm. Type larger values directly. Enter the tab width, length beyond the rim and angle in degrees. Use millimetre drawings. The initial values are 0.5 mm wide, 0.5 mm long and 45 degrees. K remembers the last accepted values in this drawing session.
 
 Angles increase counterclockwise from world +X. Each circle becomes a red polyline starting at the center, going to the outer midpoint of the tip and following the outline clockwise back to that midpoint. The path stays open to avoid retracing the radius. Locked layers, tilted circles and circles no wider than the tab are skipped. Cancel leaves geometry unchanged. One Undo restores the batch.
 

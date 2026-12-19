@@ -27,7 +27,7 @@ Repeat setup after moving the folder or changing AutoCAD profiles. Keep the fold
 | **W** - WireCut Preview | Animated WireCut preview | Pick one profile or a bottom/top pair. |
 | **E** - Edit Polyline | Native PEDIT | Select the profile to edit, join or close. |
 | **J** - Clockwise Circle | Yellow circle PEDIT, one center-start clockwise polyline per circle | Preselect circles or click J and select them. |
-| **K** - Custom Tab | Flat or round red clockwise tab | Select circles and set tip shape, width, length and angle. |
+| **K** - Custom Tab | Flat or round red clockwise tab | Select circles and preview square or round tabs as you adjust width, length and angle. |
 
 [Open the user guide](Docs/UserGuide.md) for detailed instructions, WireCut preview settings and manual sync points.
 
