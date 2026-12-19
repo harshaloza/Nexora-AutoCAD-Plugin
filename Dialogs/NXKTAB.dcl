@@ -1,10 +1,15 @@
 nxktab : dialog {
  label = "Nexora  |  Circle and tab";
  : boxed_radio_row {
-  label="Clockwise profile";
+  label="Profile";
   : radio_button { key="plain"; label="Normal (yellow)"; }
   : radio_button { key="flattip"; label="Square tab (red)"; value="1"; }
   : radio_button { key="roundtip"; label="Round tab (red)"; }
+ }
+ : boxed_radio_row {
+  label="Cut direction";
+  : radio_button { key="cw"; label="Clockwise"; value="1"; }
+  : radio_button { key="ccw"; label="Anticlockwise"; }
  }
  : row {
   : boxed_column {
@@ -29,7 +34,7 @@ nxktab : dialog {
      : text { label="Entry detail"; alignment=centered; }
     }
    }
-   : text { label="Cyan shows the centerline. Output is one joined polyline."; }
+   : text { label="Cyan = centerline. Green arrows = cut direction."; }
   }
  }
  : text { label="Length includes the tip. Round radius is half the width. Use mm drawings."; }

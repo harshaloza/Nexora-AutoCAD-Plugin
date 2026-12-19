@@ -79,11 +79,13 @@ D exports lines, arcs, circles, ellipses, splines, helices and ordinary polyline
 
 ## K - Circle and Tab
 
+Choose **Clockwise** or **Anticlockwise** for Normal, Square or Round. Both previews show green travel arrows. The cyan line marks the lead from the center. Neither preview color adds geometry. Changing direction keeps the same entry angle and reverses only the outline. Clockwise is the default. K remembers the last accepted direction in this drawing session.
+
 ### Normal
 
 Select circles, open **K** and choose **Normal**. Set the entry angle with the slider or type a value from 0 to 360 degrees and press Tab. The default is 45 degrees. Check the full circle and entry detail, then click **Create Profile**. If no circles were preselected, select them and press Enter. K remembers the last mode and angle in this drawing session.
 
-Normal keeps the original radius. Tab width and length are disabled in this mode. Each yellow polyline runs from the center to the chosen angle, follows four clockwise quarter arcs and stops at the entry point without retracing the lead. Undo restores the batch.
+Normal keeps the original radius. Tab width and length are disabled in this mode. Each yellow polyline runs from the center to the chosen angle, follows four quarter arcs in the selected direction and stops at the entry point without retracing the lead. Undo restores the batch.
 
 E still runs native PEDIT. Exporting the yellow polyline includes the radial segment.
 
@@ -91,6 +93,6 @@ E still runs native PEDIT. Exporting the yellow polyline includes the radial seg
 
 Select one or more circles and click the red tab icon marked K. Choose Square (flat) or Round (semicircle). Drag the sliders for a live preview or type a value and press Tab. The left view uses the first selected circle or a sample if none is selected. The right view magnifies the tip. Cyan marks the lead in the preview only. The width and length sliders cover 0.01 to 10 mm. Type larger values directly. Enter the tab width, length beyond the rim and angle in degrees. Use millimetre drawings. The initial values are 0.5 mm wide, 0.5 mm long and 45 degrees. Click **Create Profile** to apply. K remembers the last accepted values in this drawing session.
 
-Angles increase counterclockwise from world +X. Each circle becomes a red polyline starting at the center, going to the outer midpoint of the tip and following the outline clockwise back to that midpoint. The path stays open to avoid retracing the radius. Locked layers, tilted circles and circles no wider than the tab are skipped. Cancel leaves geometry unchanged. One Undo restores the batch.
+Angles increase counterclockwise from world +X. Each circle becomes a red polyline starting at the center, going to the outer midpoint of the tip and following the outline in the selected direction back to that midpoint. The path stays open to avoid retracing the radius. Locked layers, tilted circles and circles no wider than the tab are skipped. Cancel leaves geometry unchanged. One Undo restores the batch.
 
-The default tip is flat. Round creates an outward semicircle with radius equal to half the width. Length includes the rounded end and must be at least half the width. For example, 2 mm width and 1.5 mm length give a 1 mm tip radius and 1.5 mm total extension. Both shapes retain the single clockwise path from the center.
+The default tip is flat. Round creates an outward semicircle with radius equal to half the width. Length includes the rounded end and must be at least half the width. For example, 2 mm width and 1.5 mm length give a 1 mm tip radius and 1.5 mm total extension. Both shapes retain the single joined path from the center.

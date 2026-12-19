@@ -26,7 +26,7 @@ Repeat setup after moving the folder or changing AutoCAD profiles. Keep the fold
 | **A** - Profile Arrow | Add a profile arrow and label | Click a curve and place the leader elbow. |
 | **W** - WireCut Preview | Animated WireCut preview | Pick one profile or a bottom/top pair. |
 | **E** - Edit Polyline | Native PEDIT | Select the profile to edit, join or close. |
-| **K** - Circle and Tab | Yellow circle or red tab | Choose Normal, Square or Round, preview the entry angle and click **Create Profile**. Width and length apply to tabs. |
+| **K** - Circle and Tab | Yellow circle or red tab | Choose Normal, Square or Round, select Clockwise or Anticlockwise, check the green preview arrows and click **Create Profile**. Width and length apply to tabs. |
 
 [Open the user guide](Docs/UserGuide.md) for detailed instructions, WireCut preview settings and manual sync points.
 
