@@ -1,13 +1,13 @@
 # Nexora Plugin
 
-AutoCAD 2007 for Windows. The **Nexora Plugin** toolbar appears at the top of AutoCAD with eleven buttons.
+AutoCAD 2007 for Windows. The **Nexora Plugin** toolbar appears at the top of AutoCAD with ten buttons.
 
 ## First-time setup or repair
 
 1. Keep the complete project folder and its subfolders together. On this PC the folder is **D:\MY PROJECT\Nexora Plugin**.
 2. Open AutoCAD 2007 and wait until a drawing is open. Press Esc twice to finish any active command.
 3. In File Explorer, double-click **Restore Toolbar.vbs** once.
-4. Look for **S**, **P**, **D**, **B**, **X**, **T**, **A**, **W**, **E**, **J** and **K** at the top. The toolbar loads automatically on future starts. No APPLOAD or typing is needed.
+4. Look for **S**, **P**, **D**, **B**, **X**, **T**, **A**, **W**, **E** and **K** at the top. The toolbar loads automatically on future starts. No APPLOAD or typing is needed.
 
 Repeat setup after moving the folder or changing AutoCAD profiles. Keep the folder available when AutoCAD starts.
 
@@ -26,8 +26,7 @@ Repeat setup after moving the folder or changing AutoCAD profiles. Keep the fold
 | **A** - Profile Arrow | Add a profile arrow and label | Click a curve and place the leader elbow. |
 | **W** - WireCut Preview | Animated WireCut preview | Pick one profile or a bottom/top pair. |
 | **E** - Edit Polyline | Native PEDIT | Select the profile to edit, join or close. |
-| **J** - Clockwise Circle | Yellow circle PEDIT, one center-start clockwise polyline per circle | Preselect circles or click J and select them. |
-| **K** - Custom Tab | Flat or round red clockwise tab | Select circles and preview square or round tabs as you adjust width, length and angle. |
+| **K** - Circle and Tab | Yellow circle or red tab | Choose Normal, Square or Round, preview the entry angle and click **Create Profile**. Width and length apply to tabs. |
 
 [Open the user guide](Docs/UserGuide.md) for detailed instructions, WireCut preview settings and manual sync points.
 
@@ -56,4 +55,4 @@ Repeat setup after moving the folder or changing AutoCAD profiles. Keep the fold
 
 To disable automatic loading, close AutoCAD and remove only the Nexora startup lines from custom.mnl. If the file contains only the Nexora Plugin startup marker and launcher, you can rename it to custom.mnl.disabled.
 
-J and K share the AutoLISP file `Commands/CircleTools.lsp`.
+K uses the AutoLISP file `Commands/CircleTools.lsp`.
