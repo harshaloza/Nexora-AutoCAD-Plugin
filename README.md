@@ -1,10 +1,24 @@
 # Nexora Plugin
 
+Created by **HARSHAL OZA**
+
 AutoCAD 2007 for Windows. The **Nexora Plugin** toolbar appears at the top of AutoCAD with fifteen buttons.
 
-## First-time setup or repair
+## Windows installer
 
-1. Keep the complete project folder and its subfolders together. On this PC the folder is **D:\MY PROJECT\Nexora Plugin**.
+1. Copy **Nexora Setup.exe** from the Installer folder to the target PC. Only the EXE is needed. Use Windows with full AutoCAD 2007, Visual LISP, the CUSTOM menu and .NET Framework 4.5 or later.
+2. Double-click **Nexora Setup.exe** and choose **Install or repair**. Use the same Windows account and privilege level as AutoCAD. Setup starts AutoCAD if needed. If startup fails, open AutoCAD yourself, wait for a drawing, press Esc twice and retry.
+3. Look for the 15-button **Nexora Plugin** toolbar at the top. Restart AutoCAD to check automatic loading. Keep the EXE for updates, repairs and removal.
+
+Setup installs to %LOCALAPPDATA%\Nexora\AutoCAD2007 for the current AutoCAD profile. Keep your drawings and custom files outside this managed folder. Running setup again replaces the installed copy. Run the latest installer after changing the source code. The EXE is unsigned.
+
+Choose **Remove** in setup to remove this copy and restore any previous Nexora startup. If you had a manual setup, the old toolbar can return. Setup leaves unrelated custom.mnl code alone. Use manual setup below if your profile has its own startup file.
+
+To rebuild the EXE from the project, run `powershell.exe -NoProfile -File .\Installer\Build.ps1` from the repository root with the .NET Framework compiler installed.
+
+## Manual setup or repair from the source folder
+
+1. Keep the complete project folder and its subfolders together. Use a short local path.
 2. Open AutoCAD 2007 and wait until a drawing is open. Press Esc twice to finish any active command.
 3. In File Explorer, double-click **Restore Toolbar.vbs** once.
 4. Look for **S**, **P**, **D**, **B**, **X**, **T**, **A**, **W**, **E**, **K**, **L**, **F**, **N**, **G** and **R** at the top. The toolbar loads automatically on future starts. No APPLOAD or typing is needed.
