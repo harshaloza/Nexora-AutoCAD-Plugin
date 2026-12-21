@@ -97,9 +97,13 @@ Select curves and click **L**, or click **L** first, select curves and press Ent
 
 Explicit cutting colors will be replaced. If you use colors to identify top, bottom or straight cuts, check the layer colors before applying L.
 
+## C - Circle Lead
+
+Click **C**, select the start hole, then select the outer circle. Check the cyan preview of the shortest horizontal or vertical lead. Choose Clockwise or Anticlockwise and optional 0.5 mm overlap. C preserves the start hole and replaces the outer circle with one red polyline consisting of the lead and four circular arcs. The overlap extends the last arc. Use Undo to restore the circle. Both circles must lie in the same XY plane.
+
 ## G - Auto Lead
 
-Use G for one profile made from separate lines and arcs. Select the start circle, then the line or arc where you want to enter. The cyan preview shows the shortest lead from the circle center to the selected edge. G follows the connected outline automatically. Pick Clockwise or Anticlockwise, then choose whether to extend the final segment by 0.5 mm. Press Enter twice for clockwise travel without overlap.
+Select the start hole circle, then a line or arc in a connected outline. G previews the shortest horizontal or vertical lead from the hole center to that edge. If neither axis intersects the edge, no geometry changes. For a full circle use C. G follows the connected outline automatically. Pick Clockwise or Anticlockwise, then choose whether to extend the final segment by 0.5 mm. Press Enter twice for clockwise travel without overlap.
 
 G accepts any input color and leaves the hole unchanged. It replaces the outline with one red (ACI 1) open polyline on the selected edge's layer with ByLayer linetype and lineweight. For imported DXFs, endpoints within 0.00001 drawing units can join. Use millimetre drawings. If the lead crosses another edge of the same outline before entry, choose a nearer edge. Undo restores the source curves. Run G separately for each hole. Use N for a custom lead direction.
 
@@ -107,7 +111,7 @@ G accepts any input color and leaves the hole unchanged. It replaces the outline
 
 ### Auto Profile
 
-Click **N**, select the hole circle, then select the target line or arc. You can also preselect one circle before clicking **N**. Choose travel direction and optional 0.5 mm overlap. N runs horizontally or vertically from the hole center to the selected edge and joins its outline. If several intersections are possible, the one nearest your click wins. You can select the far side even when the lead crosses a nearer edge. Check the cyan lead before accepting. A crossing does not split the nearer edge. If neither axis reaches the interior of the edge, use Manual. It keeps the hole intact and uses the selected edge's original color and layer with ByLayer linetype and lineweight. For the shortest lead and red output use G.
+Click **N**, select the hole circle, then select the target line or arc. You can also preselect one circle before clicking **N**. Choose travel direction and optional 0.5 mm overlap. N runs horizontally or vertically from the hole center to the selected edge and joins its outline. If several intersections are possible, the one nearest your click wins. You can select the far side even when the lead crosses a nearer edge. Check the cyan lead before accepting. A crossing does not split the nearer edge. If neither axis reaches the interior of the edge, use Manual. It keeps the hole intact and uses the selected edge's original color and layer with ByLayer linetype and lineweight. For the shortest horizontal or vertical lead and red output use G.
 
 ### Manual direction
 

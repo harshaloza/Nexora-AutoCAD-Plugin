@@ -134,9 +134,9 @@
    (initget "Manual")
    (setq pick (entsel "\nAuto Profile: select start hole circle or [Manual]: "))))
  (cond
-  (hole (ng:run T hole))
+  (hole (ng:run 'picked hole))
   ((not pick) (prompt "\nNo hole selected."))
-  ((listp pick) (ng:run T (car pick)))
+  ((listp pick) (ng:run 'picked (car pick)))
   ((not (setq p (getpoint "\nManual: pick lead start: "))))
   ((not (setq v (getpoint p "\nPoint toward the entry edge: "))))
   ((progn (setq p (trans p 1 0) v (trans v 1 0) v (list (car v) (cadr v) (caddr p)))
@@ -173,7 +173,28 @@
    (setq best q)))
  best)
 
-; G uses the shortest distance to the selected finite edge, not its extension.
+ ; Generate four clockwise quarter arcs from the actual entry. The
+ ; existing builder can reverse them and extend the final arc as usual.
+(defun ng:circle (p edge / data center radius hit angle step path a b i)
+ (setq data (entget edge) center (trans (cdr (assoc 10 data)) edge 0)
+       radius (cdr (assoc 40 data)))
+ (cond
+  ((or (nb:locked (cdr (assoc 8 data)))
+       (not (equal (caddr center) (caddr p) 1e-8))
+       (not (equal (abs (caddr (cdr (assoc 210 data)))) 1.0 1e-10)))
+   (prompt "\nSelect an unlocked circle on the hole plane.") nil)
+  ((equal (distance p center) radius 1e-7)
+   (prompt "\nHole center lies on the profile. Select another circle.") nil)
+  ((not (setq hit (nn:ortho p (list nil nil nil edge) p)))
+   (prompt "\nNo horizontal or vertical lead reaches this circle.") nil)
+  (T
+   (setq angle (atan (- (cadr hit) (cadr center)) (- (car hit) (car center)))
+         step (* -0.5 pi) i 0 a hit)
+   (repeat 4
+    (setq i (1+ i) b (if (= i 4) hit (polar center (+ angle (* i step)) radius))
+          path (cons (list a b step edge) path) a b))
+   (reverse path))))
+
 (defun ng:crosses (p hit path / lengthToHit)
  (setq lengthToHit (distance p hit))
  (vl-some
@@ -183,11 +204,11 @@
         (and (< (distance p v) (- lengthToHit 1e-5))
              (equal (+ (distance p v) (distance v hit)) lengthToHit 1e-9))))
   path))
-(defun ng:plan (p edge target ortho / first hit ss path)
+(defun ng:plan (p edge target allowCrossing / first hit ss path)
  (cond
   ((not (setq first (nn:edge edge p)))
    (prompt "\nSelect an unlocked LINE or ARC on the hole plane.") nil)
-  ((not (setq hit (if ortho (nn:ortho p first target) (vlax-curve-getClosestPointTo edge p))))
+  ((not (setq hit (nn:ortho p first target)))
    (prompt "\nNo horizontal or vertical intersection inside this edge. Choose another edge.") nil)
   ((equal p hit 1e-7)
    (prompt "\nThe lead must have a nonzero length.") nil)
@@ -195,30 +216,34 @@
              (setq path (nn:trace p first hit ss nil T))))
    (prompt "\nNo unique closed loop. Check for branches, gaps or locked edges.") nil)
   ((ng:crosses p hit path)
-   (if ortho
+   (if allowCrossing
     (progn (prompt "\nWarning: lead crosses this outline before reaching your selected edge. Check the cyan preview.") path)
     (progn (prompt "\nLead crosses the outline before reaching that edge. Pick a nearer edge.") nil)))
   (T path)))
 
-(defun ng:pick-edge (manual / pick msg)
- (setq msg (if manual "\nSelect a line or arc for a horizontal or vertical lead: "
-                      "\nSelect one line or arc on the cutting profile: "))
+(defun ng:pick-edge (circleMode hole / pick msg kinds)
+ (setq msg (if circleMode "\nSelect the outer profile circle: "
+                          "\nSelect a line or arc for a horizontal or vertical lead: ")
+       kinds (if circleMode '("CIRCLE") '("LINE" "ARC")))
  (while (and (setq pick (entsel msg))
-             (not (member (cdr (assoc 0 (entget (car pick)))) '("LINE" "ARC"))))
-  (prompt "\nSelect a line or arc. Zoom in if it overlaps the hole."))
+             (or (eq (car pick) hole)
+                 (not (member (cdr (assoc 0 (entget (car pick)))) kinds))))
+  (prompt "\nSelect a separate profile edge. Zoom in if it overlaps the hole."))
  pick)
 
-; G projects the center. N Auto uses a horizontal or vertical lead.
-(defun ng:run (manual selected / *error* pick hole p edge edgePick path extra valid)
+; G ranks axis intersections by lead length. N ranks them by pick distance.
+(defun ng:run (mode selected / manual circleMode *error* pick hole p edge edgePick path extra valid)
+ (setq manual (eq mode 'picked) circleMode (eq mode 'circle))
  (defun *error* (msg) (redraw) (princ (strcat "\nAuto Lead: " msg)) (princ))
  (cond
   ((not (setq pick (if selected (list selected) (entsel "\nSelect start hole circle: ")))))
   ((/= "CIRCLE" (cdr (assoc 0 (setq hole (entget (car pick)))))) (prompt "\nSelect a circle."))
   ((not (equal 1.0 (abs (caddr (cdr (assoc 210 hole)))) 1e-10))
    (prompt "\nSelect a hole parallel to the XY plane."))
-  ((not (setq edgePick (ng:pick-edge manual))))
+  ((not (setq edgePick (ng:pick-edge circleMode (car pick)))))
   ((setq p (trans (cdr (assoc 10 hole)) (car pick) 0) edge (car edgePick)
-         path (ng:plan p edge (if manual (trans (cadr edgePick) 1 0) p) manual))
+         path (if circleMode (ng:circle p edge)
+                (ng:plan p edge (if manual (trans (cadr edgePick) 1 0) p) manual)))
    (grdraw (trans p 0 1) (trans (caar path) 0 1) 4)
    (initget "Clockwise Anticlockwise")
    (if (equal "Anticlockwise" (getkword "\nTravel [Clockwise/Anticlockwise] <Clockwise>: "))
@@ -231,5 +256,6 @@
    (if valid (nn:build p path extra edge 1e-5 (if manual nil 1)))))
  (redraw) (princ))
 (princ)
-(defun c:NXAUTOLEAD () (ng:run nil nil))
+(defun c:NXAUTOLEAD () (ng:run 'shortest nil))
+(defun c:NXCIRCLELEAD () (ng:run 'circle nil))
 (princ)
