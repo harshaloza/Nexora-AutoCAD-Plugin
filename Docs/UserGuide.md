@@ -97,6 +97,12 @@ Select curves and click **L**, or click **L** first, select curves and press Ent
 
 Explicit cutting colors will be replaced. If you use colors to identify top, bottom or straight cuts, check the layer colors before applying L.
 
+## G - Auto Lead
+
+Use G for one profile made from separate lines and arcs. Select the start circle, then the line or arc where you want to enter. The cyan preview shows the shortest lead from the circle center to the selected edge. G follows the connected outline automatically. Pick Clockwise or Anticlockwise, then choose whether to extend the final segment by 0.5 mm. Press Enter twice for clockwise travel without overlap.
+
+G keeps the hole and replaces the outline with one open polyline on the selected edge's layer, with its color and ByLayer linetype and lineweight. For imported DXFs, endpoints within 0.00001 drawing units can join. Use millimetre drawings. If the lead crosses another edge of the same outline before entry, choose a nearer edge. Undo restores the source curves. Run G separately for each hole. Use N for a custom lead direction.
+
 ## N - Lead In
 
 1. Click **N**. Pick the start point using Center snap for a hole.
