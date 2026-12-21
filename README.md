@@ -1,13 +1,13 @@
 # Nexora Plugin
 
-AutoCAD 2007 for Windows. The **Nexora Plugin** toolbar appears at the top of AutoCAD with twelve buttons.
+AutoCAD 2007 for Windows. The **Nexora Plugin** toolbar appears at the top of AutoCAD with thirteen buttons.
 
 ## First-time setup or repair
 
 1. Keep the complete project folder and its subfolders together. On this PC the folder is **D:\MY PROJECT\Nexora Plugin**.
 2. Open AutoCAD 2007 and wait until a drawing is open. Press Esc twice to finish any active command.
 3. In File Explorer, double-click **Restore Toolbar.vbs** once.
-4. Look for **S**, **P**, **D**, **B**, **X**, **T**, **A**, **W**, **E**, **K**, **L** and **F** at the top. The toolbar loads automatically on future starts. No APPLOAD or typing is needed.
+4. Look for **S**, **P**, **D**, **B**, **X**, **T**, **A**, **W**, **E**, **K**, **L**, **F** and **N** at the top. The toolbar loads automatically on future starts. No APPLOAD or typing is needed.
 
 Repeat setup after moving the folder or changing AutoCAD profiles. Keep the folder available when AutoCAD starts.
 
@@ -29,6 +29,7 @@ Repeat setup after moving the folder or changing AutoCAD profiles. Keep the fold
 | **K** - Circle and Tab | Yellow circle or red tab | Choose Normal, Square or Round, select Clockwise or Anticlockwise, check the green preview arrows and click **Create Profile**. Width and length apply to tabs. |
 | **L** - Set ByLayer | Color, linetype and lineweight | Select curves and click L to inherit all three from their existing layers. |
 | **F** - ByLayer Defaults | Current drawing defaults | Click once to set color, linetype and lineweight to ByLayer for new objects only. |
+| **N** - Lead In | Join a lead and one profile | Pick the start, direction and first edge. Select the remaining lines and arcs, then choose travel direction. |
 
 [Open the user guide](Docs/UserGuide.md) for detailed instructions, WireCut preview settings and manual sync points.
 

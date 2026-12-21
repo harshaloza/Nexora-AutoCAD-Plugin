@@ -50,6 +50,9 @@ public class NexoraIcons {
     case 'E':a=violet;
      L(a,2,3,5,10,5,18,16,21,16);Dot(white,10,5,2);
      L(white,2.8f,11,13,20,4);Dot(a,20,4,1.7f);break;
+    case 'N':
+     L(gold,2,7,3,21,3,21,20,12,20); L(white,2,5,10,21,10);
+     Dot(mint,5,10,2.4f);Dot(red,21,10,2.2f);break;
     case 'F':
      L(blue,1.8f,5,10,5,2,16,2,21,7,21,21,12,21);
      L(blue,1.5f,16,2,16,7,21,7);L(mint,2.4f,10,12,13,15,18,10);break;
@@ -65,8 +68,8 @@ public class NexoraIcons {
   return img;
  }
  public static void Make(string root,string[] labels){
-  string keys="SPDBXTAWEKLF";
-  Bitmap sheet=new Bitmap(970,412);
+  string keys="SPDBXTAWEKLFN";
+  Bitmap sheet=new Bitmap(970,490);
   using(Graphics board=Graphics.FromImage(sheet)){
    board.Clear(C("F3F6FA"));g=board;g.TextRenderingHint=TextRenderingHint.AntiAliasGridFit;
    Text("NEXORA   /   AUTOCAD 2007", "246A83",24,14,15,true);
@@ -75,7 +78,7 @@ public class NexoraIcons {
     char key=keys[i];
     using(Bitmap sm=Icon(key,16))sm.Save(root+"/Icons/Small/"+key+".bmp",ImageFormat.Bmp);
     using(Bitmap lg=Icon(key,24)){lg.Save(root+"/Icons/"+key+".bmp",ImageFormat.Bmp);board.DrawImageUnscaled(lg,545+i*30,36);}
-    int x=24+(i/4)*316,y=94+(i%4)*78;
+    int x=24+(i/5)*316,y=94+(i%5)*78;
     using(Bitmap pic=Icon(key,52))board.DrawImageUnscaled(pic,x,y);
     g=board;Text(labels[i].Split('|')[0],navy,x+64,y+2,17,true);
     Text(labels[i].Split('|')[1],"415B71",x+64,y+28,14,false);
@@ -98,5 +101,6 @@ $labels = @(
 'Circle and Tab|Yellow circle PEDIT or red tab'
 'Set ByLayer|Reset curve display properties'
 'ByLayer Defaults|Set defaults for new objects'
+'Lead In|Join a lead and one profile'
 )
 [NexoraIcons]::Make((Get-Location).Path,$labels)

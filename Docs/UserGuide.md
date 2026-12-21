@@ -95,6 +95,18 @@ Select curves and click **L**, or click **L** first, select curves and press Ent
 
 Explicit cutting colors will be replaced. If you use colors to identify top, bottom or straight cuts, check the layer colors before applying L.
 
+## N - Lead In
+
+1. Click **N**. Pick the start point using Center snap for a hole.
+2. Pick a second point to set the direction. The ray extends beyond this point.
+3. Select the first LINE or ARC. The cyan preview ends where the ray hits the edge.
+4. Select the remaining LINE and ARC segments of one closed profile in any order and press Enter. Including the first edge again is fine.
+5. Press Enter for Clockwise or choose Anticlockwise.
+
+N splits the entry edge and joins the lead and outline into one open polyline. The path returns to the entry without retracing the lead. It uses the first edge's color and layer with ByLayer linetype and lineweight. One Undo restores the original segments. Run N separately for each profile.
+
+Use connected edges in the same XY plane. For a joined polyline, use X first. A missed ray, endpoint hit, gap, branch or locked edge leaves the profile unchanged.
+
 ## K - Circle and Tab
 
 All K profiles use ByLayer linetype and lineweight on the original circle layer. Normal produces yellow profiles. Square and Round produce red profiles.
