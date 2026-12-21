@@ -1,79 +1,120 @@
-# Nexora Plugin
+<p align="center">
+  <img src="Installer/Logo.png" width="64" height="64" alt="Nexora logo">
+</p>
 
-Created by **HARSHAL OZA**
+<h1 align="center">Nexora Plugin</h1>
 
-[![Download Nexora Plugin v1.0 Setup.exe](https://img.shields.io/badge/Download-Nexora%20Plugin%20v1.0%20Setup.exe-00796B?style=for-the-badge&logo=github&logoColor=white)](https://github.com/harshaloza/Nexora-AutoCAD-Plugin/releases/download/v1.0/Nexora-Setup.exe)
+<p align="center">
+  <strong>Wire EDM drawing tools for AutoCAD 2007</strong><br>
+  Created by <strong>HARSHAL OZA</strong>
+</p>
 
-AutoCAD 2007 for Windows. The **Nexora Plugin** toolbar appears at the top of AutoCAD with fifteen buttons.
+<p align="center">
+  <a href="https://github.com/harshaloza/Nexora-AutoCAD-Plugin/releases/download/v1.0/Nexora-Setup.exe"><img src="https://img.shields.io/badge/Download-Nexora%20Plugin%20v1.0%20Setup.exe-00796B?style=for-the-badge&amp;logo=github&amp;logoColor=white" alt="Download Nexora Plugin v1.0 for Windows"></a>
+</p>
 
-## Windows installer
+<p align="center">
+  <a href="#installation">Installation</a> ·
+  <a href="#toolbar">15 tools</a> ·
+  <a href="Docs/UserGuide.md">User guide</a> ·
+  <a href="https://github.com/harshaloza/Nexora-AutoCAD-Plugin/releases/tag/v1.0">Release notes</a>
+</p>
 
-1. Click the download button above to save **Nexora-Setup.exe**. Only the EXE is needed. Use Windows with full AutoCAD 2007, Visual LISP, the CUSTOM menu and .NET Framework 4.5 or later.
-2. Double-click **Nexora-Setup.exe** and choose **Install or repair**. Use the same Windows account and privilege level as AutoCAD. Setup starts AutoCAD if needed. If startup fails, open AutoCAD yourself, wait for a drawing, press Esc twice and retry.
-3. Look for the 15-button **Nexora Plugin** toolbar at the top. Restart AutoCAD to check automatic loading. Keep the EXE for updates, repairs and removal.
+Prepare imported curves, add lead-ins, check synchronized wire travel and export annotated DXF files from one AutoCAD toolbar.
 
-Setup installs to %LOCALAPPDATA%\Nexora\AutoCAD2007 for the current AutoCAD profile. Keep your drawings and custom files outside this managed folder. Running setup again replaces the installed copy. Run the latest installer after changing the source code. The EXE is unsigned.
+## Installation
 
-Choose **Remove** in setup to remove this copy and restore any previous Nexora startup. If you had a manual setup, the old toolbar can return. Setup leaves unrelated custom.mnl code alone. Use manual setup below if your profile has its own startup file.
+**Requirements** — Windows, full AutoCAD 2007 with Visual LISP and the CUSTOM menu, and .NET Framework 4.5 or later.
 
-To rebuild the EXE from the project, run `powershell.exe -NoProfile -File .\Installer\Build.ps1` from the repository root with the .NET Framework compiler installed.
+1. [Download Nexora-Setup.exe](https://github.com/harshaloza/Nexora-AutoCAD-Plugin/releases/download/v1.0/Nexora-Setup.exe). The installer includes all 15 tools.
+2. Open a drawing in AutoCAD and finish any active command. Run the installer under the same Windows account and privilege level as AutoCAD.
+3. Choose **Install or repair**. Look for **Nexora Plugin** at the top of AutoCAD. The toolbar loads automatically on future starts.
 
-## Manual setup or repair from the source folder
+The installer is unsigned. Windows may display a publisher warning. The [release page](https://github.com/harshaloza/Nexora-AutoCAD-Plugin/releases/tag/v1.0) includes the SHA-256 checksum.
 
-1. Keep the complete project folder and its subfolders together. Use a short local path.
-2. Open AutoCAD 2007 and wait until a drawing is open. Press Esc twice to finish any active command.
-3. In File Explorer, double-click **Restore Toolbar.vbs** once.
-4. Look for **S**, **P**, **D**, **B**, **X**, **T**, **A**, **W**, **E**, **K**, **L**, **F**, **N**, **G** and **R** at the top. The toolbar loads automatically on future starts. No APPLOAD or typing is needed.
+## Toolbar
 
-Repeat setup after moving the folder or changing AutoCAD profiles. Keep the folder available when AutoCAD starts.
+The buttons appear in toolbar order. Select a tool name for detailed instructions.
 
-## Which button should I use?
+| Icon | Tool | Function |
+| :---: | :--- | :--- |
+| <img src="Docs/Buttons/S.png" width="36" height="36" alt="S"> | **S** · [Spline to Arcs](Docs/UserGuide.md#convert-to-arcs) | Scan the drawing and replace eligible splines with fitted circular arcs. Keep the source color and layer. |
+| <img src="Docs/Buttons/P.png" width="36" height="36" alt="P"> | **P** · [Polyline to Arcs](Docs/UserGuide.md#convert-to-arcs) | Convert dense 2D polylines with at least 100 parameter intervals into arcs. Use this for segmented imports. |
+| <img src="Docs/Buttons/D.png" width="36" height="36" alt="D"> | **D** · [Export DXF 2007](Docs/UserGuide.md#export-a-dxf) | Select curves and annotations, then choose a folder and file name for an AutoCAD 2007 DXF. |
+| <img src="Docs/Buttons/B.png" width="36" height="36" alt="B"> | **B** · [Create Boundary](Docs/UserGuide.md#pick-a-boundary) | Click inside a loop to bridge small gaps and replace the contributing lines and arcs with a closed ByLayer polyline. |
+| <img src="Docs/Buttons/X.png" width="36" height="36" alt="X"> | **X** · [Explode](Docs/UserGuide.md#separate-joined-curves) | Separate a joined polyline into individual lines and arcs with AutoCAD’s EXPLODE command. |
+| <img src="Docs/Buttons/T.png" width="36" height="36" alt="T"> | **T** · [Taper Note](Docs/UserGuide.md#taper-annotation) | Place a framed taper note with angle, height and optional straight-cut details, or choose **Thickness Only**. |
+| <img src="Docs/Buttons/A.png" width="36" height="36" alt="A"> | **A** · [Profile Arrow](Docs/UserGuide.md#profile-arrows) | Pick a curve and place a leader. Yellow identifies **Top**, magenta **Bottom** and red **Straight Cutting**. |
+| <img src="Docs/Buttons/W.png" width="36" height="36" alt="W"> | **W** · [WireCut Preview](Docs/UserGuide.md#wirecut-geometry-preview) | Animate straight, taper or complex cuts. Pair top and bottom profiles and set manual sync points to check wire travel. |
+| <img src="Docs/Buttons/E.png" width="36" height="36" alt="E"> | **E** · [Edit Polyline](Docs/UserGuide.md#e---edit-polyline) | Use PEDIT to join, close or edit profiles. Keep the resulting color and set linetype and lineweight to ByLayer. |
+| <img src="Docs/Buttons/K.png" width="36" height="36" alt="K"> | **K** · [Circle and Tab](Docs/UserGuide.md#k---circle-and-tab) | Select circles and preview a normal profile, square tab or round tab. Set the entry angle and travel direction. |
+| <img src="Docs/Buttons/L.png" width="36" height="36" alt="L"> | **L** · [Set ByLayer](Docs/UserGuide.md#l---set-bylayer) | Make selected curves inherit color, linetype and lineweight from their existing layers. |
+| <img src="Docs/Buttons/F.png" width="36" height="36" alt="F"> | **F** · [ByLayer Defaults](Docs/UserGuide.md#f---bylayer-defaults) | Set drawing defaults and green dimensions with 5 mm text and 10 mm arrows. Choose whether to update existing dimensions. |
+| <img src="Docs/Buttons/N.png" width="36" height="36" alt="N"> | **N** · [Lead In](Docs/UserGuide.md#n---lead-in) | Pick a hole and target edge. Join a horizontal or vertical lead to the profile and preserve its color, or choose a manual direction. |
+| <img src="Docs/Buttons/G.png" width="36" height="36" alt="G"> | **G** · [Auto Lead](Docs/UserGuide.md#g---auto-lead) | Pick a hole and a circle, line or arc. Create the shortest valid horizontal or vertical lead and join the loop into a red polyline. |
+| <img src="Docs/Buttons/R.png" width="36" height="36" alt="R"> | **R** · [Resize](Docs/UserGuide.md#r---resize) | Resize multiple circles, squares and rectangles while keeping their centers and rotation. Set rectangle width and height independently. |
 
-![Nexora toolbar guide](Docs/Toolbar.png)
+> **Before converting a drawing**, save a copy. S and P scan model space, layouts and eligible named blocks. Both replace original geometry after checking the fitted arcs. Editing a block affects all its instances.
 
-| Button | Action | What to select |
-| --- | --- | --- |
-| **S** - Spline to Arcs | Replace splines with circular arcs | Nothing. Processes the drawing. |
-| **P** - Polyline to Arcs | Replace dense 2D polylines with arcs | Nothing. Processes the drawing. |
-| **B** - Create Boundary | Replace lines and arcs with a closed ByLayer polyline | Click inside the loop. |
-| **D** - Export DXF 2007 | Save an AutoCAD 2007 DXF | Select curves and any annotations to include. |
-| **X** - Explode | Explode joined curves into separate segments | Select the polylines to separate. |
-| **T** - Taper Note | Choose Full Taper Note or Thickness Only | Enter the values and pick the center. |
-| **A** - Profile Arrow | Add a profile arrow and label | Click a curve and place the leader elbow. |
-| **W** - WireCut Preview | Animated WireCut preview | Pick one profile or a bottom/top pair. |
-| **E** - Edit Polyline | Native PEDIT | Edit, join or close profiles. E sets linetype and lineweight to ByLayer and keeps the resulting color. |
-| **K** - Circle and Tab | Yellow circle or red tab | Choose Normal, Square or Round, select Clockwise or Anticlockwise, check the green preview arrows and click **Create Profile**. Width and length apply to tabs. |
-| **L** - Set ByLayer | Color, linetype and lineweight | Select curves and click L to inherit all three from their existing layers. |
-| **F** - ByLayer Defaults | Current drawing defaults | Set ByLayer defaults and green dimensions. Enter text height and arrow size, then choose whether to update existing dimensions. |
-| **N** - Lead In | Join a lead and one profile | Click N, select a hole, then select the target edge. Auto Profile creates a horizontal or vertical lead and joins the loop and preserves the edge color. Choose Manual for a custom direction. |
-| **G** - Auto Lead | Shortest horizontal or vertical lead | Select a start hole and a circle, line or arc. G traces the connected loop automatically. |
-| **R** - Resize | Set circle diameter, square side or rectangle width and height | Select multiple profiles and enter the new sizes. Each center stays fixed. |
+## Example workflow for a taper profile
 
-[Open the user guide](Docs/UserGuide.md) for detailed instructions, WireCut preview settings and manual sync points.
+1. **Prepare both profiles.** Use **S** for splines or **P** for dense polylines. Use **E** to join loose segments, keeping the top and bottom profiles separate.
+2. **Check travel.** Use **W** to pair the profiles, check direction and adjust synchronization at matching corners. The preview shows geometry only.
+3. **Label the drawing.** Use **A** for color-based profile labels and **T** for the taper note.
+4. **Export the DXF.** With **D**, select both profiles and every annotation component you want to include, including leader lines, text and borders.
 
-## Project folders
+## Setup and support
 
-| Location | Contents |
-| --- | --- |
-| Nexora.lsp | Startup and toolbar registration. Keep this file beside Restore Toolbar.vbs. |
-| Commands/ | AutoLISP commands for conversion, boundaries, export, annotations and WireCut |
-| Dialogs/ | Taper annotation and WireCut dialog layouts |
-| Icons/ | 24 px toolbar icons and 16 px versions in Small/ |
-| Preview/ | Offline WireCut viewer template |
-| Docs/ | User guide and illustrated toolbar reference |
-| Tools/ | BuildIcons.ps1 regenerates the icons and guide using Windows PowerShell |
+<details>
+<summary><strong>Repair, update or remove the installer copy</strong></summary>
 
-## If the toolbar is missing
+Setup manages `%LOCALAPPDATA%\Nexora\AutoCAD2007` for the current AutoCAD profile. Keep drawings and personal files outside that folder. **Install or repair** replaces the installed copy. Run the newer installer to update it.
 
-- Right-click an empty toolbar area and look under **CUSTOM** for **Nexora Plugin**. Enable it if hidden.
-- Close extra AutoCAD sessions after saving your work. Run **Restore Toolbar.vbs** again with one AutoCAD 2007 drawing open.
-- The installer uses the CUSTOM menu group and writes **custom.mnl** beside custom.cui. If you already have a different custom.mnl, preserve it. For manual setup, append the following two lines to that file using your actual plugin path, then restart AutoCAD.
+Choose **Remove** to uninstall and restore any previous Nexora startup. A toolbar from an earlier manual installation may reappear.
+
+</details>
+
+<details>
+<summary><strong>Install manually from the source folder</strong></summary>
+
+Keep the complete project together in a short local path. Open one AutoCAD 2007 drawing, press Esc twice and double-click **Restore Toolbar.vbs**. Keep that folder available and repeat setup after moving it or changing profiles.
+
+</details>
+
+<details>
+<summary><strong>Troubleshoot a missing toolbar or custom startup file</strong></summary>
+
+Right-click an empty toolbar area and enable **CUSTOM → Nexora Plugin**. If it is missing, save your work, close extra AutoCAD sessions and retry setup with a drawing open.
+
+Setup uses `custom.mnl` beside `custom.cui`. If the file contains unrelated startup code, setup leaves it alone. Back it up before manually appending these lines. Substitute your actual source folder and restart AutoCAD.
 
 ~~~lisp
 (load "D:/MY PROJECT/Nexora Plugin/Nexora.lsp")
 (nx:toolbar "D:/MY PROJECT/Nexora Plugin")
 ~~~
 
-To disable automatic loading, close AutoCAD and remove only the Nexora startup lines from custom.mnl. If the file contains only the Nexora Plugin startup marker and launcher, you can rename it to custom.mnl.disabled.
+To disable manual startup, close AutoCAD and remove only the Nexora lines from `custom.mnl`.
 
-K uses the AutoLISP file `Commands/CircleTools.lsp`.
+</details>
+
+<details>
+<summary><strong>Project files and rebuilding the installer</strong></summary>
+
+| Location | Contents |
+| --- | --- |
+| `Nexora.lsp` | Startup and toolbar registration |
+| `Commands/` | AutoLISP commands, including `CircleTools.lsp` for K |
+| `Dialogs/` | Dialog layouts for T, W, K and R |
+| `Icons/` | Standard and small toolbar bitmaps |
+| `Preview/` | Offline WireCut viewer |
+| `Docs/` | [User guide](Docs/UserGuide.md), [toolbar chart](Docs/Toolbar.png) and README icons |
+| `Tools/` | Toolbar icon and chart generator |
+| `Installer/` | Windows setup source, artwork and build scripts |
+
+Run this command from the repository root with the .NET Framework compiler installed.
+
+~~~powershell
+powershell.exe -NoProfile -File .\Installer\Build.ps1
+~~~
+
+</details>
