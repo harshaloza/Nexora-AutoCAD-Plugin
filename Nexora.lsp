@@ -34,7 +34,7 @@
                 ("F - ByLayer Defaults" "NXDEFAULTS" "F" "NXBYLAYER" "Set drawing defaults for new objects only" "ByLayer defaults")
                 ("N - Lead In" "NXLEAD" "N" "NXLEAD" "Auto Profile: pick hole then entry on edge, or choose Manual" "Nexora lead in")
                 ("G - Auto Lead" "NXAUTOLEAD" "G" "NXLEAD" "Pick a start hole and one profile edge" "Auto lead profile")
-                ("R - Resize" "NXRESIZE" "R" "NXRESIZE" "Resize square sides and circle diameters" "Resize selected profiles"))
+                ("R - Resize" "NXRESIZE" "R" "NXRESIZE" "Resize rectangles, squares and circles" "Resize selected profiles"))
   (setq label (car row)
         macro (if (nth 3 row)
                 (strcat "(progn " (if (member (cadr row) '("NXTAPER" "NXWIRE" "NXKTAB" "NXLEAD" "NXAUTOLEAD" "NXRESIZE")) (strcat "(setq nx:root \"" root "\") ") "") "(load \"" root "/Commands/" (nth 3 row) ".lsp\") (c:" (cadr row) "))" (chr 13))

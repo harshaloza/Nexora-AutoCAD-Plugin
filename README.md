@@ -31,7 +31,7 @@ Repeat setup after moving the folder or changing AutoCAD profiles. Keep the fold
 | **F** - ByLayer Defaults | Current drawing defaults | Click once to set color, linetype and lineweight to ByLayer for new objects only. |
 | **N** - Lead In | Join a lead and one profile | Click N, select a hole, then select the target edge. Auto Profile creates a horizontal or vertical lead and joins the loop and preserves the edge color. Choose Manual for a custom direction. |
 | **G** - Auto Lead | Shortest horizontal or vertical lead | Select a start hole and a circle, line or arc. G traces the connected loop automatically. |
-| **R** - Resize | Set exact circle diameter and square side | Select multiple profiles and enter the new sizes. Each center stays fixed. |
+| **R** - Resize | Set circle diameter, square side or rectangle width and height | Select multiple profiles and enter the new sizes. Each center stays fixed. |
 
 [Open the user guide](Docs/UserGuide.md) for detailed instructions, WireCut preview settings and manual sync points.
 

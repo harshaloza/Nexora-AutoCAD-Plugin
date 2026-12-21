@@ -109,6 +109,6 @@ $labels = @(
 'ByLayer Defaults|Set defaults for new objects'
 'Lead In|Join a lead and one profile'
 'Auto Lead|Pick a hole and one edge'
-'Resize|Square side or circle diameter'
+'Resize|Circles, squares and rectangles'
 )
 [NexoraIcons]::Make((Get-Location).Path,$labels)
