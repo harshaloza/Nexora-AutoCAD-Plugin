@@ -81,8 +81,8 @@
           sweep e)))))
 
 (defun nn:replace (p path extra)
- (nn:build p path extra (cadddr (car path)) 1e-6))
-(defun nn:build (p path extra source tolerance / finish *error* doc active out erased id data row h verts ids len old)
+ (nn:build p path extra (cadddr (car path)) 1e-6 nil))
+(defun nn:build (p path extra source tolerance outputColor / finish *error* doc active out erased id data row h verts ids len old)
  (defun *error* (msg)
   (if active
    (progn
@@ -104,7 +104,9 @@
  (vla-StartUndoMark doc)
  (setq active T old (entlast))
  (if (and (entmake (append '((0 . "LWPOLYLINE") (100 . "AcDbEntity"))
-                 (vl-remove-if-not '(lambda (x) (member (car x) '(8 62 420 430))) data)
+                 (if outputColor
+                  (list (assoc 8 data) (cons 62 outputColor))
+                  (vl-remove-if-not '(lambda (x) (member (car x) '(8 62 420 430))) data))
                  '((6 . "BYLAYER") (370 . -1) (100 . "AcDbPolyline"))
                  (list (cons 90 (+ 2 (length path))) '(70 . 0) (cons 38 (caddr p))
                        (list 10 (car p) (cadr p)) '(42 . 0.0)) verts))
@@ -191,6 +193,6 @@
    (if (equal "Yes" (getkword "\nExtend final segment by 0.5 mm [Yes/No] <No>: "))
     (if (not (setq extra (nn:overlap path 0.5)))
      (progn (setq valid nil) (prompt "\nCannot extend arc to a full circle."))))
-   (if valid (nn:build p path extra edge 1e-5))))
+   (if valid (nn:build p path extra edge 1e-5 1))))
  (redraw) (princ))
 (princ)
