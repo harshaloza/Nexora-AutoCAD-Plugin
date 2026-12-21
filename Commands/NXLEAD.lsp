@@ -248,12 +248,9 @@
   (T path)))
 
 (defun ng:pick-edge (mode hole / pick msg kinds)
- (setq msg (cond ((eq mode 'circle) "\nSelect the outer profile circle: ")
-                 ((eq mode 'shortest) "\nSelect a profile circle, line or arc: ")
-                 (T "\nSelect a line or arc for a horizontal or vertical lead: "))
-       kinds (cond ((eq mode 'circle) '("CIRCLE"))
-                   ((eq mode 'shortest) '("CIRCLE" "LINE" "ARC"))
-                   (T '("LINE" "ARC"))))
+ (setq msg (if (eq mode 'shortest) "\nSelect a profile circle, line or arc: "
+                                  "\nSelect a line or arc for a horizontal or vertical lead: ")
+       kinds (if (eq mode 'shortest) '("CIRCLE" "LINE" "ARC") '("LINE" "ARC")))
  (while (and (setq pick (entsel msg))
              (or (eq (car pick) hole)
                  (not (member (cdr (assoc 0 (entget (car pick)))) kinds))))
@@ -286,5 +283,4 @@
  (redraw) (princ))
 (princ)
 (defun c:NXAUTOLEAD () (ng:run 'shortest nil))
-(defun c:NXCIRCLELEAD () (ng:run 'circle nil))
 (princ)
