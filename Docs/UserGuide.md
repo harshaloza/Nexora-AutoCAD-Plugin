@@ -69,7 +69,7 @@ B follows endpoints in the current space, skipping off and globally frozen layer
 
 ## Convert to arcs
 
-Save a copy first. S and P remove each original after its replacement arcs pass checks. They scan model space, layouts and ordinary named blocks. Changing a block affects all its instances. Locked layers, external references, anonymous blocks and dynamic blocks are skipped. Check the command line for results.
+Save a copy first. S and P keep each source curve’s layer and color and set the new arcs’ linetype and lineweight to ByLayer. They remove each original after its replacement arcs pass checks. They scan model space, layouts and ordinary named blocks. Changing a block affects all its instances. Locked layers, external references, anonymous blocks and dynamic blocks are skipped. Check the command line for results.
 
 If S finds no splines in an imported DXF, check Properties. P handles 2D polylines with at least 100 parameter intervals. Both buttons approximate geometry using a sampled fit with a default tolerance of 0.01 drawing units. Inspect the curves before saving.
 
