@@ -28,7 +28,7 @@ Repeat setup after moving the folder or changing AutoCAD profiles. Keep the fold
 | **E** - Edit Polyline | Native PEDIT | Edit, join or close profiles. E sets linetype and lineweight to ByLayer and keeps the resulting color. |
 | **K** - Circle and Tab | Yellow circle or red tab | Choose Normal, Square or Round, select Clockwise or Anticlockwise, check the green preview arrows and click **Create Profile**. Width and length apply to tabs. |
 | **L** - Set ByLayer | Color, linetype and lineweight | Select curves and click L to inherit all three from their existing layers. |
-| **F** - ByLayer Defaults | Current drawing defaults | Click once to set color, linetype and lineweight to ByLayer for new objects only. |
+| **F** - ByLayer Defaults | Current drawing defaults | Set ByLayer defaults and green dimensions. Enter text height and arrow size, then choose whether to update existing dimensions. |
 | **N** - Lead In | Join a lead and one profile | Click N, select a hole, then select the target edge. Auto Profile creates a horizontal or vertical lead and joins the loop and preserves the edge color. Choose Manual for a custom direction. |
 | **G** - Auto Lead | Shortest horizontal or vertical lead | Select a start hole and a circle, line or arc. G traces the connected loop automatically. |
 | **R** - Resize | Set circle diameter, square side or rectangle width and height | Select multiple profiles and enter the new sizes. Each center stays fixed. |

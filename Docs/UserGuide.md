@@ -89,7 +89,7 @@ Click **E** and use native PEDIT. Press Enter to finish. E sets the edited polyl
 
 ## F - ByLayer Defaults
 
-Click **F** once in the active drawing. No selection is needed. New objects use ByLayer color, linetype and lineweight unless a command explicitly assigns its own properties. Existing objects, layer definitions and polyline width are unchanged. Save the drawing to keep these defaults. Use **L** to update selected existing curves.
+Click **F** once in the active drawing. No selection is needed. New objects use ByLayer color, linetype and lineweight unless a command explicitly assigns its own properties. Enter dimension text height and arrow size at the command line. Press Enter for 5 mm text and 10 mm arrows. F uses centered horizontal Standard text at scale 1, a 5 mm text gap, zero extension offset and 5 mm extension beyond the dimension line. Linear dimensions show up to two decimal places with trailing zeros hidden. F sets green text, dimension lines, extension lines and closed filled arrows as current dimension overrides. Choose Yes to also update unlocked dimensions in model space and paper layouts, or press Enter to keep existing objects unchanged. Blocks and ordinary text are unchanged. Dimension scale and fixed-height text styles can affect displayed sizes. Save the drawing to keep these defaults. Use **L** to update selected existing curves.
 
 ## L - Set ByLayer
 

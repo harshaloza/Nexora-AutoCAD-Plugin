@@ -31,7 +31,7 @@
                 ("E - Edit Polyline" "NXPEDIT" "E" "NXBYLAYER" "PEDIT: ByLayer linetype and lineweight, keep color" "PEDIT - edit or join profiles")
                 ("K - Circle and Tab" "NXKTAB" "K" "CircleTools" "Yellow circle PEDIT or red tab" "Custom clockwise tab")
                 ("L - Set ByLayer" "NXBYLAYER" "L" "NXBYLAYER" "Curve color, linetype and lineweight by layer" "Set curves ByLayer")
-                ("F - ByLayer Defaults" "NXDEFAULTS" "F" "NXBYLAYER" "Set drawing defaults for new objects only" "ByLayer defaults")
+                ("F - ByLayer Defaults" "NXDEFAULTS" "F" "NXBYLAYER" "Set ByLayer defaults and green dimension text and arrows" "ByLayer defaults")
                 ("N - Lead In" "NXLEAD" "N" "NXLEAD" "Auto Profile: pick hole then entry on edge, or choose Manual" "Nexora lead in")
                 ("G - Auto Lead" "NXAUTOLEAD" "G" "NXLEAD" "Pick a start hole and one profile edge" "Auto lead profile")
                 ("R - Resize" "NXRESIZE" "R" "NXRESIZE" "Resize rectangles, squares and circles" "Resize selected profiles"))

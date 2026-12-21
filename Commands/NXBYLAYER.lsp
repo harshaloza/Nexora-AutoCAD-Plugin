@@ -71,21 +71,55 @@
  (prompt (strcat "\nByLayer linetype and lineweight, color preserved: " (itoa count) "  Skipped: " (itoa skipped)))
  (princ))
 
-; F changes only the active drawing's defaults for new entities.
-(defun c:NXDEFAULTS (/ *error* doc active vars previous)
+; Update supported properties without replacing dimension text or measurements.
+(defun nxf:apply (obj ht sz / pair)
+ (foreach pair (list (cons 'TextHeight ht) (cons 'ArrowheadSize sz)
+                     '(TextStyle . "Standard") '(ScaleFactor . 1.0)
+                     '(TextGap . 5.0) '(VerticalTextPosition . 0) '(HorizontalTextPosition . 0)
+                     '(TextInsideAlign . -1) '(TextOutsideAlign . -1)
+                     '(ExtensionLineOffset . 0.0) '(ExtensionLineExtend . 5.0)
+                     '(PrimaryUnitsPrecision . 2) '(SuppressTrailingZeros . -1)
+                     '(SuppressLeadingZeros . 0)
+                     '(TextColor . 3) '(DimensionLineColor . 3) '(ExtensionLineColor . 3)
+                     '(Arrowhead1Type . 0) '(Arrowhead2Type . 0) '(ArrowheadType . 0))
+  (if (vlax-property-available-p obj (car pair) T)
+   (vlax-put-property obj (car pair) (cdr pair))))
+ (vla-Update obj))
+
+(defun c:NXDEFAULTS (/ *error* doc active vars previous ht sz existing ss i obj count skipped)
  (defun *error* (msg)
   (if active
    (progn
     (mapcar 'setvar vars previous)
     (vla-EndUndoMark doc)))
-  (princ (strcat "\nByLayer defaults: " msg)) (princ))
- (setq vars '("CECOLOR" "CELTYPE" "CELWEIGHT")
+  (princ (strcat "\nDrawing defaults: " msg)) (princ))
+ (initget 6)
+ (setq ht (cond ((getreal "\nDimension text height in mm <5>: ")) (5.0)))
+ (initget 6)
+ (setq sz (cond ((getreal "\nArrow size in mm <10>: ")) (10.0)))
+ (initget "Yes No")
+ (setq existing (equal "Yes" (getkword "\nUpdate existing dimensions in all layouts [Yes/No] <No>: "))
+       vars '("CECOLOR" "CELTYPE" "CELWEIGHT" "DIMTXT" "DIMASZ" "DIMCLRT" "DIMCLRD" "DIMCLRE" "DIMSAH" "DIMBLK" "DIMTSZ"
+              "DIMTXSTY" "DIMSCALE" "DIMGAP" "DIMTAD" "DIMJUST" "DIMTIH" "DIMTOH"
+              "DIMEXO" "DIMEXE" "DIMDEC" "DIMZIN")
        previous (mapcar 'getvar vars)
-       doc (vla-get-ActiveDocument (vlax-get-acad-object)))
+       doc (vla-get-ActiveDocument (vlax-get-acad-object)) count 0 skipped 0)
  (vla-StartUndoMark doc)
  (setq active T)
- (mapcar 'setvar vars '("BYLAYER" "BYLAYER" -1))
+ (mapcar 'setvar vars (list "BYLAYER" "BYLAYER" -1 ht sz 3 3 3 0 "" 0.0
+                             "Standard" 1.0 5.0 0 0 1 1 0.0 5.0 2 8))
+ (if (and existing (setq ss (ssget "_X" '((0 . "DIMENSION")))))
+  (progn
+   (setq i (sslength ss))
+   (repeat i
+    (setq obj (vlax-ename->vla-object (ssname ss (setq i (1- i)))))
+    (if (or (= :vlax-true (vla-get-Lock (vla-Item (vla-get-Layers doc) (vla-get-Layer obj))))
+            (vl-catch-all-error-p (vl-catch-all-apply 'nxf:apply (list obj ht sz))))
+     (setq skipped (1+ skipped))
+     (setq count (1+ count))))))
  (vla-EndUndoMark doc)
  (setq active nil)
- (prompt "\nNew objects: color, linetype and lineweight set to ByLayer. Existing objects unchanged.")
+ (prompt "\nByLayer defaults set. Green dimensions with closed filled arrows.")
+ (if existing (prompt (strcat "\nDimensions updated: " (itoa count) "  Locked or failed: " (itoa skipped))))
  (princ))
+(princ)
