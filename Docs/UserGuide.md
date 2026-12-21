@@ -103,9 +103,9 @@ Click **C**, select the start hole, then select the outer circle. Check the cyan
 
 ## G - Auto Lead
 
-Select the start hole circle, then a line or arc in a connected outline. G previews the shortest horizontal or vertical lead from the hole center to that edge. If neither axis intersects the edge, no geometry changes. For a full circle use C. G follows the connected outline automatically. Pick Clockwise or Anticlockwise, then choose whether to extend the final segment by 0.5 mm. Press Enter twice for clockwise travel without overlap.
+Select the start hole circle, then a different full circle or a line or arc in a connected outline. G previews the shortest horizontal or vertical lead from the hole center to that edge. If neither axis intersects the edge, no geometry changes. Full circles follow the same workflow as C. G follows the connected outline automatically. Pick Clockwise or Anticlockwise, then choose whether to extend the final segment by 0.5 mm. Press Enter twice for clockwise travel without overlap.
 
-G accepts any input color and leaves the hole unchanged. It replaces the outline with one red (ACI 1) open polyline on the selected edge's layer with ByLayer linetype and lineweight. For imported DXFs, endpoints within 0.00001 drawing units can join. Use millimetre drawings. If the lead crosses another edge of the same outline before entry, choose a nearer edge. Undo restores the source curves. Run G separately for each hole. Use N for a custom lead direction.
+G accepts any input color and leaves the hole unchanged. It replaces the outline with one red (ACI 1) open polyline on the selected edge's layer with ByLayer linetype and lineweight. For imported DXFs, endpoints within 0.00001 drawing units can join. Use millimetre drawings. If a line overruns an arc endpoint by up to 0.01 mm, G can trim the line to the endpoint when it lies on the line. If the lead crosses another edge of the same outline before entry, choose a nearer edge. Undo restores the source curves. Run G separately for each hole. Use N for a custom lead direction.
 
 ## N - Lead In
 
