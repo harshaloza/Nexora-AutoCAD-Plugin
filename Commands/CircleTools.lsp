@@ -10,7 +10,7 @@
  (setq pt (polar center q radius)
        pts (append pts (list (list 10 (car pt) (cadr pt)) '(42 . 0.0))))
  (if (entmake (append (list '(0 . "LWPOLYLINE") '(100 . "AcDbEntity") (cons 8 layer))
-                      '((62 . 2))
+                      '((62 . 2) (6 . "BYLAYER") (370 . -1))
                       (list '(100 . "AcDbPolyline") '(90 . 6) '(70 . 0)
                             '(43 . 0.0) (cons 38 (caddr center))) pts))
   (progn
@@ -72,7 +72,8 @@
                              (sqrt (- (* radius radius) (* half half)))))
                      (* radius (- (* 2 pi) (* 2 delta)))))
    (if (entmake (append (list '(0 . "LWPOLYLINE") '(100 . "AcDbEntity") (cons 8 layer)
-                             '(62 . 1) '(100 . "AcDbPolyline") '(90 . 10) '(70 . 0)
+                             '(62 . 1) '(6 . "BYLAYER") '(370 . -1)
+                             '(100 . "AcDbPolyline") '(90 . 10) '(70 . 0)
                              '(43 . 0.0) (cons 38 (caddr center)))
              (apply 'append (mapcar '(lambda (v) (list (list 10 (caar v) (cadar v))
                                                         (cons 42 (cadr v)))) path))))

@@ -29,6 +29,8 @@
  (vla-put-Height txt h)
  (vla-put-Rotation txt 0.0)
  (vla-put-Color txt col)
+ (vla-put-Linetype txt "ByLayer")
+ (vla-put-Lineweight txt acLnWtByLayer)
  (vla-GetBoundingBox txt 'lo 'hi)
  (setq lo (vlax-safearray->list lo) hi (vlax-safearray->list hi)
        dest (list (+ (car tail) (* side h 0.4)) (cadr tail) (caddr tail)))
@@ -43,6 +45,8 @@
   (progn
    (setq leader (vlax-ename->vla-object (entlast)))
    (vla-put-Color leader col)
+   (vla-put-Linetype leader "ByLayer")
+   (vla-put-Lineweight leader acLnWtByLayer)
    (vla-put-ScaleFactor leader 1.0)
    (vla-put-ArrowheadSize leader size)
    (vla-put-ArrowheadType leader 0)

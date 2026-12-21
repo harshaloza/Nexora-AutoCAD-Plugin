@@ -50,6 +50,9 @@ public class NexoraIcons {
     case 'E':a=violet;
      L(a,2,3,5,10,5,18,16,21,16);Dot(white,10,5,2);
      L(white,2.8f,11,13,20,4);Dot(a,20,4,1.7f);break;
+    case 'F':
+     L(blue,1.8f,5,10,5,2,16,2,21,7,21,21,12,21);
+     L(blue,1.5f,16,2,16,7,21,7);L(mint,2.4f,10,12,13,15,18,10);break;
     case 'L':
      L(mint,2,4,6,13,2,22,6,13,10,4,6);
      L(blue,2,5,11,13,15,22,11);L(white,2,11,19,13,20,22,16);break;
@@ -62,7 +65,7 @@ public class NexoraIcons {
   return img;
  }
  public static void Make(string root,string[] labels){
-  string keys="SPDBXTAWEKL";
+  string keys="SPDBXTAWEKLF";
   Bitmap sheet=new Bitmap(970,412);
   using(Graphics board=Graphics.FromImage(sheet)){
    board.Clear(C("F3F6FA"));g=board;g.TextRenderingHint=TextRenderingHint.AntiAliasGridFit;
@@ -94,5 +97,6 @@ $labels = @(
 'Edit Polyline|Run native PEDIT'
 'Circle and Tab|Yellow circle PEDIT or red tab'
 'Set ByLayer|Reset curve display properties'
+'ByLayer Defaults|Set defaults for new objects'
 )
 [NexoraIcons]::Make((Get-Location).Path,$labels)

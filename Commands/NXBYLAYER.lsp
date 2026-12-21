@@ -1,14 +1,17 @@
 ; Reset display properties in one edit, preserving geometry and layer.
 (vl-load-com)
-(defun nxl:reset (ename / data item)
+(defun nxl:reset (ename keepColor / data item props)
  (setq data (entget ename))
  (if (and (zerop (logand 4 (cdr (assoc 70 (tblsearch "LAYER" (cdr (assoc 8 data)))))))
           (not (and (= "POLYLINE" (cdr (assoc 0 data)))
                     (/= 0 (logand 80 (cdr (assoc 70 data)))))))
   (progn
-   ; True color overrides the indexed color. Remove both RGB and color name.
-   (setq data (vl-remove-if '(lambda (p) (member (car p) '(420 430))) data))
-   (foreach item '((62 . 256) (6 . "BYLAYER") (370 . -1))
+   (setq props '((6 . "BYLAYER") (370 . -1)))
+   ; E preserves indexed, ByBlock, ByLayer and true colors exactly.
+   (if (not keepColor)
+    (setq data (vl-remove-if '(lambda (p) (member (car p) '(420 430))) data)
+          props (cons '(62 . 256) props)))
+   (foreach item props
     (if (assoc (car item) data)
      (setq data (subst item (assoc (car item) data) data))))
    (if (entmod data) (progn (entupd ename) T)))))
@@ -26,7 +29,7 @@
    (vla-StartUndoMark doc)
    (setq active T)
    (repeat (sslength ss)
-    (setq result (vl-catch-all-apply 'nxl:reset (list (ssname ss i))) i (1+ i))
+    (setq result (vl-catch-all-apply 'nxl:reset (list (ssname ss i) nil)) i (1+ i))
     (if (eq result T) (setq done (1+ done))))
    (vla-EndUndoMark doc)
    (setq active nil)
@@ -34,3 +37,55 @@
   (prompt "\nNo curves selected."))
  (princ))
 (princ)
+
+; E watches only its own native PEDIT. Defer all database edits until it ends.
+(defun nxe:track (reactor args / en)
+ ; AutoCAD 2007 supplies the database and the affected entity name.
+ (setq en (cadr args))
+ (if (and (= 'ENAME (type en)) (not (member en nxe:changes)))
+  (setq nxe:changes (cons en nxe:changes)))
+ (princ))
+(defun c:NXPEDIT (/ *error* doc active watch nxe:changes en data count skipped result)
+ (defun *error* (msg)
+  (if watch (vlr-remove watch))
+  (if active (vla-EndUndoMark doc))
+  (princ (strcat "\nPEDIT: " msg)) (princ))
+ (setq doc (vla-get-ActiveDocument (vlax-get-acad-object)) count 0 skipped 0)
+ (vla-StartUndoMark doc)
+ (setq active T
+       watch (vlr-acdb-reactor nil '((:vlr-objectAppended . nxe:track)
+                                     (:vlr-objectModified . nxe:track))))
+ (command "_.PEDIT")
+ (while (= 1 (logand 1 (getvar "CMDACTIVE"))) (command pause))
+ (vlr-remove watch)
+ (setq watch nil)
+ (foreach en nxe:changes
+  (if (and (setq data (entget en))
+           (member (cdr (assoc 0 data)) '("LWPOLYLINE" "POLYLINE"))
+           (assoc 410 data))
+   (progn
+    (setq result (vl-catch-all-apply 'nxl:reset (list en T)))
+    (if (eq result T) (setq count (1+ count)) (setq skipped (1+ skipped))))))
+ (vla-EndUndoMark doc)
+ (setq active nil)
+ (prompt (strcat "\nByLayer linetype and lineweight, color preserved: " (itoa count) "  Skipped: " (itoa skipped)))
+ (princ))
+
+; F changes only the active drawing's defaults for new entities.
+(defun c:NXDEFAULTS (/ *error* doc active vars previous)
+ (defun *error* (msg)
+  (if active
+   (progn
+    (mapcar 'setvar vars previous)
+    (vla-EndUndoMark doc)))
+  (princ (strcat "\nByLayer defaults: " msg)) (princ))
+ (setq vars '("CECOLOR" "CELTYPE" "CELWEIGHT")
+       previous (mapcar 'getvar vars)
+       doc (vla-get-ActiveDocument (vlax-get-acad-object)))
+ (vla-StartUndoMark doc)
+ (setq active T)
+ (mapcar 'setvar vars '("BYLAYER" "BYLAYER" -1))
+ (vla-EndUndoMark doc)
+ (setq active nil)
+ (prompt "\nNew objects: color, linetype and lineweight set to ByLayer. Existing objects unchanged.")
+ (princ))

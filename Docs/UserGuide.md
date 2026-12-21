@@ -43,11 +43,15 @@ This is a visual geometry check only. It does not operate AutoCut, calculate com
 
 ## Profile arrows
 
+A keeps the detected profile color on the label and leader. Both use ByLayer linetype and lineweight.
+
 Click **A** and pick a curve where the arrow should point. Click beside the profile to position the bend in the leader. The horizontal label extends left or right automatically. For a different size, enter **H** at the placement prompt, specify the height and then place the label. The default is 3.5 drawing units.
 
 Yellow (2) gives **TOP**, magenta (6) gives **BOTTOM**, and red (1) gives **STRAIGHT CUTTING**. Direct colours, ByLayer and exact matching RGB colours are supported. Other colours are left unlabelled. Use individual curves in a top view. The leader and text are separate objects on the current layer and do not track later changes to the profile. Undo reverses the placement.
 
 ## Taper annotation
+
+T keeps the note colors and cyan border. All text and the border use ByLayer linetype and lineweight.
 
 Click **T**. Enter the taper angle in degrees (0 to below 90), top height and thickness in mm, and body text height in drawing units. The starting values are 7, 65, 25 and 3.5. Check these for each job. Click **Place**, then pick the center of the note. Cancel or Esc before placement creates nothing.
 
@@ -77,6 +81,14 @@ If S finds no splines in an imported DXF, check Properties. P handles 2D polylin
 
 D exports lines, arcs, circles, ellipses, splines, helices and ordinary polylines. Blocks, text and meshes are excluded. D leaves the source geometry unchanged. To export converted arcs, convert first and then select the new arcs.
 
+## E - Edit Polyline
+
+Click **E** and use native PEDIT. Press Enter to finish. E sets the edited polylines' linetype and lineweight to ByLayer and preserves the color assigned by PEDIT. When joining different colors, the resulting polyline has one color. Select the profile whose color you want to keep as the starting polyline. Use **L** if you also want color set to ByLayer. Typing PEDIT directly bypasses this automation.
+
+## F - ByLayer Defaults
+
+Click **F** once in the active drawing. No selection is needed. New objects use ByLayer color, linetype and lineweight unless a command explicitly assigns its own properties. Existing objects, layer definitions and polyline width are unchanged. Save the drawing to keep these defaults. Use **L** to update selected existing curves.
+
 ## L - Set ByLayer
 
 Select curves and click **L**, or click **L** first, select curves and press Enter. Each curve inherits color, linetype and lineweight from its existing layer. The command skips locked layers and ignores text, blocks and meshes. It preserves polyline width and 3D thickness. One Undo restores the batch.
@@ -84,6 +96,8 @@ Select curves and click **L**, or click **L** first, select curves and press Ent
 Explicit cutting colors will be replaced. If you use colors to identify top, bottom or straight cuts, check the layer colors before applying L.
 
 ## K - Circle and Tab
+
+All K profiles use ByLayer linetype and lineweight on the original circle layer. Normal produces yellow profiles. Square and Round produce red profiles.
 
 Choose **Clockwise** or **Anticlockwise** for Normal, Square or Round. Both previews show green travel arrows. The cyan line marks the lead from the center. Neither preview color adds geometry. Changing direction keeps the same entry angle and reverses only the outline. Clockwise is the default. K remembers the last accepted direction in this drawing session.
 
