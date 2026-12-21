@@ -12,7 +12,9 @@
   row))
 
 ; Find the nearest positive intersection on the finite edge.
-(defun nn:hit (p v row / u a b e d cen rad vec along disc root pts pt best dist)
+(defun nn:hit (p v row)
+ (nn:ray p v row p))
+(defun nn:ray (p v row target / u a b e d cen rad vec along disc root pts pt best dist)
  (setq a (car row) b (cadr row) e (cadddr row) d (entget e)
        u (mapcar '(lambda (x y) (/ (- x y) (distance p v))) v p))
  (if (= "LINE" (cdr (assoc 0 d)))
@@ -29,7 +31,7 @@
  (foreach pt pts
   (if (and pt (> (apply '+ (mapcar '* u (mapcar '- pt p))) 1e-8)
            (equal pt (vlax-curve-getClosestPointTo e pt) 1e-7)
-           (or (not best) (< (distance p pt) (distance p best))))
+           (or (not best) (< (distance target pt) (distance target best))))
    (setq best pt)))
  (if (and best (not (equal best a 1e-7)) (not (equal best b 1e-7))) best))
 
@@ -106,7 +108,8 @@
  (if (and (entmake (append '((0 . "LWPOLYLINE") (100 . "AcDbEntity"))
                  (if outputColor
                   (list (assoc 8 data) (cons 62 outputColor))
-                  (vl-remove-if-not '(lambda (x) (member (car x) '(8 62 420 430))) data))
+                  (append (list (assoc 8 data) (cond ((assoc 62 data)) ('(62 . 256))))
+                          (vl-remove-if-not '(lambda (x) (member (car x) '(420 430))) data)))
                  '((6 . "BYLAYER") (370 . -1) (100 . "AcDbPolyline"))
                  (list (cons 90 (+ 2 (length path))) '(70 . 0) (cons 38 (caddr p))
                        (list 10 (car p) (cadr p)) '(42 . 0.0)) verts))
@@ -121,10 +124,20 @@
                           "\nCreated one polyline from the start point around the profile.")))
   (*error* "Profile replacement failed.")))
 
-(defun c:NXLEAD (/ *error* p v pick first hit ss dir path extra)
+(defun c:NXLEAD (/ *error* pre hole p v pick first hit ss dir path extra)
  (defun *error* (msg) (redraw) (princ (strcat "\nLead In: " msg)) (princ))
+ (setq pre (ssget "_I"))
+ (if (and pre (= 1 (sslength pre)) (= "CIRCLE" (cdr (assoc 0 (entget (ssname pre 0))))))
+  (progn (setq hole (ssname pre 0)) (sssetfirst nil nil)))
+ (if (not hole)
+  (progn
+   (initget "Manual")
+   (setq pick (entsel "\nAuto Profile: select start hole circle or [Manual]: "))))
  (cond
-  ((not (setq p (getpoint "\nPick lead start (Center snap for a hole): "))))
+  (hole (ng:run T hole))
+  ((not pick) (prompt "\nNo hole selected."))
+  ((listp pick) (ng:run T (car pick)))
+  ((not (setq p (getpoint "\nManual: pick lead start: "))))
   ((not (setq v (getpoint p "\nPoint toward the entry edge: "))))
   ((progn (setq p (trans p 1 0) v (trans v 1 0) v (list (car v) (cadr v) (caddr p)))
           (equal p v 1e-8)) (prompt "\nPick a different direction point."))
@@ -152,6 +165,14 @@
  (redraw) (princ))
 (princ)
 
+ ; Intersect only the chosen edge. A nearer profile must not steal the pick.
+(defun nn:ortho (p row target / axis q best)
+ (foreach axis '((1.0 0.0 0.0) (-1.0 0.0 0.0) (0.0 1.0 0.0) (0.0 -1.0 0.0))
+  (if (and (setq q (nn:ray p (mapcar '+ p axis) row target))
+           (or (not best) (< (distance q target) (distance best target))))
+   (setq best q)))
+ best)
+
 ; G uses the shortest distance to the selected finite edge, not its extension.
 (defun ng:crosses (p hit path / lengthToHit)
  (setq lengthToHit (distance p hit))
@@ -162,28 +183,42 @@
         (and (< (distance p v) (- lengthToHit 1e-5))
              (equal (+ (distance p v) (distance v hit)) lengthToHit 1e-9))))
   path))
-(defun ng:plan (p edge / first hit ss path)
+(defun ng:plan (p edge target ortho / first hit ss path)
  (cond
   ((not (setq first (nn:edge edge p)))
    (prompt "\nSelect an unlocked LINE or ARC on the hole plane.") nil)
-  ((equal p (setq hit (vlax-curve-getClosestPointTo edge p)) 1e-7)
-   (prompt "\nThe hole center lies on the edge.") nil)
+  ((not (setq hit (if ortho (nn:ortho p first target) (vlax-curve-getClosestPointTo edge p))))
+   (prompt "\nNo horizontal or vertical intersection inside this edge. Choose another edge.") nil)
+  ((equal p hit 1e-7)
+   (prompt "\nThe lead must have a nonzero length.") nil)
   ((not (and (setq ss (ssget "_X" (list '(0 . "LINE,ARC") (assoc 410 (entget edge)))))
              (setq path (nn:trace p first hit ss nil T))))
    (prompt "\nNo unique closed loop. Check for branches, gaps or locked edges.") nil)
   ((ng:crosses p hit path)
-   (prompt "\nLead crosses the outline before reaching that edge. Pick a nearer edge.") nil)
+   (if ortho
+    (progn (prompt "\nWarning: lead crosses this outline before reaching your selected edge. Check the cyan preview.") path)
+    (progn (prompt "\nLead crosses the outline before reaching that edge. Pick a nearer edge.") nil)))
   (T path)))
 
-(defun c:NXAUTOLEAD (/ *error* pick hole p edge path extra valid)
+(defun ng:pick-edge (manual / pick msg)
+ (setq msg (if manual "\nSelect a line or arc for a horizontal or vertical lead: "
+                      "\nSelect one line or arc on the cutting profile: "))
+ (while (and (setq pick (entsel msg))
+             (not (member (cdr (assoc 0 (entget (car pick)))) '("LINE" "ARC"))))
+  (prompt "\nSelect a line or arc. Zoom in if it overlaps the hole."))
+ pick)
+
+; G projects the center. N Auto uses a horizontal or vertical lead.
+(defun ng:run (manual selected / *error* pick hole p edge edgePick path extra valid)
  (defun *error* (msg) (redraw) (princ (strcat "\nAuto Lead: " msg)) (princ))
  (cond
-  ((not (setq pick (entsel "\nSelect start hole circle: "))))
+  ((not (setq pick (if selected (list selected) (entsel "\nSelect start hole circle: ")))))
   ((/= "CIRCLE" (cdr (assoc 0 (setq hole (entget (car pick)))))) (prompt "\nSelect a circle."))
   ((not (equal 1.0 (abs (caddr (cdr (assoc 210 hole)))) 1e-10))
    (prompt "\nSelect a hole parallel to the XY plane."))
-  ((not (setq edge (car (entsel "\nSelect one line or arc on the cutting profile: ")))))
-  ((setq p (trans (cdr (assoc 10 hole)) (car pick) 0) path (ng:plan p edge))
+  ((not (setq edgePick (ng:pick-edge manual))))
+  ((setq p (trans (cdr (assoc 10 hole)) (car pick) 0) edge (car edgePick)
+         path (ng:plan p edge (if manual (trans (cadr edgePick) 1 0) p) manual))
    (grdraw (trans p 0 1) (trans (caar path) 0 1) 4)
    (initget "Clockwise Anticlockwise")
    (if (equal "Anticlockwise" (getkword "\nTravel [Clockwise/Anticlockwise] <Clockwise>: "))
@@ -193,6 +228,8 @@
    (if (equal "Yes" (getkword "\nExtend final segment by 0.5 mm [Yes/No] <No>: "))
     (if (not (setq extra (nn:overlap path 0.5)))
      (progn (setq valid nil) (prompt "\nCannot extend arc to a full circle."))))
-   (if valid (nn:build p path extra edge 1e-5 1))))
+   (if valid (nn:build p path extra edge 1e-5 (if manual nil 1)))))
  (redraw) (princ))
+(princ)
+(defun c:NXAUTOLEAD () (ng:run nil nil))
 (princ)

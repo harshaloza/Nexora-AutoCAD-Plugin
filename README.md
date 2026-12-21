@@ -29,7 +29,7 @@ Repeat setup after moving the folder or changing AutoCAD profiles. Keep the fold
 | **K** - Circle and Tab | Yellow circle or red tab | Choose Normal, Square or Round, select Clockwise or Anticlockwise, check the green preview arrows and click **Create Profile**. Width and length apply to tabs. |
 | **L** - Set ByLayer | Color, linetype and lineweight | Select curves and click L to inherit all three from their existing layers. |
 | **F** - ByLayer Defaults | Current drawing defaults | Click once to set color, linetype and lineweight to ByLayer for new objects only. |
-| **N** - Lead In | Join a lead and one profile | Pick the start, direction and first edge. Select the remaining lines and arcs, then choose travel direction and optional 0.5 mm overlap. |
+| **N** - Lead In | Join a lead and one profile | Click N, select a hole, then select the target edge. Auto Profile creates a horizontal or vertical lead and joins the loop and preserves the edge color. Choose Manual for a custom direction. |
 | **G** - Auto Lead | Shortest lead to a selected edge | Select a start circle and one line or arc. G traces the connected loop automatically. |
 
 [Open the user guide](Docs/UserGuide.md) for detailed instructions, WireCut preview settings and manual sync points.

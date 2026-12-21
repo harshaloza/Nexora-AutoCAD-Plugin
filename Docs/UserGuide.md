@@ -105,7 +105,13 @@ G accepts any input color and leaves the hole unchanged. It replaces the outline
 
 ## N - Lead In
 
-1. Click **N**. Pick the start point using Center snap for a hole.
+### Auto Profile
+
+Click **N**, select the hole circle, then select the target line or arc. You can also preselect one circle before clicking **N**. Choose travel direction and optional 0.5 mm overlap. N runs horizontally or vertically from the hole center to the selected edge and joins its outline. If several intersections are possible, the one nearest your click wins. You can select the far side even when the lead crosses a nearer edge. Check the cyan lead before accepting. A crossing does not split the nearer edge. If neither axis reaches the interior of the edge, use Manual. It keeps the hole intact and uses the selected edge's original color and layer with ByLayer linetype and lineweight. For the shortest lead and red output use G.
+
+### Manual direction
+
+1. Click **N** with no preselection and choose **Manual** at the first prompt. Pick the start point using Center snap for a hole.
 2. Pick a second point to set the direction. The ray extends beyond this point.
 3. Select the first LINE or ARC. The cyan preview ends where the ray hits the edge.
 4. Select the remaining LINE and ARC segments of one closed profile in any order and press Enter. Including the first edge again is fine.

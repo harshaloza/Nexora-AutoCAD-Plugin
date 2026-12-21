@@ -32,7 +32,7 @@
                 ("K - Circle and Tab" "NXKTAB" "K" "CircleTools" "Yellow circle PEDIT or red tab" "Custom clockwise tab")
                 ("L - Set ByLayer" "NXBYLAYER" "L" "NXBYLAYER" "Curve color, linetype and lineweight by layer" "Set curves ByLayer")
                 ("F - ByLayer Defaults" "NXDEFAULTS" "F" "NXBYLAYER" "Set drawing defaults for new objects only" "ByLayer defaults")
-                ("N - Lead In" "NXLEAD" "N" "NXLEAD" "Join a lead and one profile" "Nexora lead in")
+                ("N - Lead In" "NXLEAD" "N" "NXLEAD" "Auto Profile: pick hole then entry on edge, or choose Manual" "Nexora lead in")
                 ("G - Auto Lead" "NXAUTOLEAD" "G" "NXLEAD" "Pick a start hole and one profile edge" "Auto lead profile"))
   (setq label (car row)
         macro (if (nth 3 row)
