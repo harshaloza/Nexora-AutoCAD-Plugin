@@ -6,7 +6,7 @@
 
 1. For loose segments first click **E** to run PEDIT. Use Join or Close as needed and finish the command. Keep the two profiles separate. Click **W** to open the preview settings.
 2. Choose a mode and enter the vertical separation of the profile planes in mm. Use XY geometry drawn in mm. The preview uses the entered separation instead of entity elevations.
-3. Choose **Select and simulate** and pick a curve near the desired start. For an open curve this chooses the nearest endpoint.
+3. Choose **Select and simulate** and pick a curve near the desired start. For joined N or K paths, pick anywhere. W starts at the stored lead start and follows the vertices as drawn. Other open curves use the nearest endpoint.
 4. In the local browser viewer, pause, scrub, switch views, rotate by dragging and zoom with the wheel. Playback time is illustrative.
 
 | Mode | Geometry |
@@ -35,7 +35,9 @@ Cavity and Punch require simple closed profiles. Reversing travel preserves the 
 
 W checks the two selected colours before manual pairing. If one is yellow and one magenta, yellow goes to the top plane and magenta to the bottom regardless of click order. Other combinations follow pick order. Use Front view to check the planes. **Swap top / bottom** exchanges the two profiles and their sync points without reversing travel. **Restore planes** undoes that swap.
 
-Closed curves use matching winding. Open curves use endpoint directions as a heuristic. **Reverse both** changes travel direction together. For automatic mode, turns over 5 degrees are paired in order when counts match. When counts differ or no interior corners are detected, only start and finish are linked. Matching direction alone does not prove correct feature pairing. Regenerate older previews with W.
+For joined leads, W keeps each outline's own direction, even if one is clockwise and the other anticlockwise. **Reverse travel** keeps the lead first and reverses the outlines together. Automatic synchronization matches the end of each lead, then corresponding corners when counts match. With manual synchronization, include the two entry points as a pair to lock their timing.
+
+Other closed curves use matching winding. Ordinary open curves use endpoint directions. Automatic corner detection pairs turns over 5 degrees in order when counts match. Matching direction alone does not prove correct feature pairing. Regenerate older previews with W.
 
 The preview writes an offline HTML file with sampled XY coordinates to the AutoCAD temporary folder. Its location is printed on the command line. Open that file in a current browser if it does not launch automatically. Delete it when no longer needed.
 

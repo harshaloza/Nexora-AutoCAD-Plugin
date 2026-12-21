@@ -16,9 +16,17 @@ header,nav,footer,.strip{display:flex;align-items:center;gap:12px;flex-wrap:wrap
 "use strict";
 //NXDATA
 const $=id=>document.getElementById(id),cv=document.querySelector("canvas"),ctx=cv.getContext("2d"),dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]),add=(p,q)=>p.map((x,i)=>x+q[i]),sub=(p,q)=>p.map((x,i)=>x-q[i]),mul=(p,k)=>p.map(x=>x*k),dot=(a,b)=>a[0]*b[0]+a[1]*b[1],cross=(a,b)=>a[0]*b[1]-a[1]*b[0];
+// K and N store a straight lead followed by an outline returning to vertex 1.
+function hasLead(path){
+ return path.length>=5 && dist(path[1],path.at(-1))<1e-7 && dist(path[0],path[1])>1e-7
+}
+function reverseTravel(path){
+ return hasLead(path)?[path[0],...path.slice(1).reverse()]:[...path].reverse()
+}
 function profile(raw){
  let a=raw.pts.filter((p,i,t)=>!i||dist(p,t[i-1])>1e-8);
  if(a.length<2)throw Error("Zero-length curve.");
+ if(!raw.closed && hasLead(a))return a;
  if(!raw.closed)return dist(a[0],raw.pick)<=dist(a.at(-1),raw.pick)?a:a.reverse();
  a.pop();let best=Infinity,k=0,q;
  a.forEach((p,i)=>{let v=sub(a[(i+1)%a.length],p),f=Math.max(0,Math.min(1,dot(sub(raw.pick,p),v)/dot(v,v))),s=add(p,mul(v,f)),d=dist(raw.pick,s);if(d<best){best=d;k=i;q=s}});
@@ -77,9 +85,11 @@ function align(lower,upper,pairs,reverse){
  const loop=lower.closed,manual=pairs.length>0;
  let a=profile(loop&&manual?{...lower,pick:pairs[0][0]}:lower);
  let b=profile(loop&&manual?{...upper,pick:pairs[0][1]}:upper);
- const corrected=loop?winding(a)!==winding(b):dot(sub(a.at(-1),a[0]),sub(b.at(-1),b[0]))<0;
+ const leads=!loop && hasLead(a) && hasLead(b);
+ if(!loop && hasLead(a)!==hasLead(b))throw Error("Only one profile has a joined lead. Select two matching profiles.");
+ const corrected=loop?winding(a)!==winding(b):!leads && dot(sub(a.at(-1),a[0]),sub(b.at(-1),b[0]))<0;
  if(corrected)b.reverse();
- if(reverse){a.reverse();b.reverse()}
+ if(reverse){a=reverseTravel(a);b=reverseTravel(b)}
  const rest=loop?pairs.slice(1):pairs;
  let ids=null;
  if(manual){
@@ -89,11 +99,17 @@ function align(lower,upper,pairs,reverse){
   if(sorted.some((r,i)=>i&&r[1]<=sorted[i-1][1]))throw Error("Sync pairs cross in path order. Re-pick the corresponding points in W. Playback blocked.");
   ids=[[0,0,loop?1:'S'],...sorted,[a.length-1,b.length-1,'E']]
  }
- return {a,b,ids,corrected,dir:loop?(winding(a)>0?'Both counterclockwise':'Both clockwise'):'Open profiles: verify endpoint pairing'}
+ return {a,b,ids,corrected,leads,dir:leads?'From lead start':loop?(winding(a)>0?'Both counterclockwise':'Both clockwise'):'Open profiles: verify endpoint pairing'}
 }
-function synchronize(a,b,ids){
+function synchronize(a,b,ids,leads=false){
  let A=ids?ids.map(r=>r[0]):corners(a),B=ids?ids.map(r=>r[1]):corners(b),matched=A.length===B.length;
  if(!matched){A=[0,a.length-1];B=[0,b.length-1]}
+ // In automatic mode finish both leads together, even with different corner counts.
+ if(leads && !ids){
+  if(A[1]!==1)A.splice(1,0,1);
+  if(B[1]!==1)B.splice(1,0,1);
+  if(A.length!==B.length){matched=false;A=[0,1,a.length-1];B=[0,1,b.length-1]}
+ }
  function lengths(p){let s=[0];for(let i=1;i<p.length;i++)s.push(s[i-1]+dist(p[i-1],p[i]));return s}
  const x=lengths(a),y=lengths(b),clock=[0];
  for(let i=1;i<A.length;i++){
@@ -159,15 +175,19 @@ function run(){
     if(alignment.ids)alignment.ids=alignment.ids.map(([i,j,label])=>[j,i,label]);
    }
    applySide();
-   sync=synchronize(a,b,alignment.ids);sa=sync.sa;sb=sync.sb;
+   if(alignment.leads){
+    const label=p=>winding(p.slice(1))>0?'CCW':'CW';
+    alignment.dir='Lead first / Bottom '+label(a)+' / Top '+label(b)
+   }
+   sync=synchronize(a,b,alignment.ids,alignment.leads);sa=sync.sa;sb=sync.sb;
    $('info').textContent='Plane spacing '+H+' mm  /  '+alignment.dir+(alignment.corrected?'  /  Direction corrected':'')+(swapped?'  /  Planes swapped':'');
    $('warn').textContent=alignment.ids?'Manual sync: '+anchors.length+' pairs. Check the numbered links before playing. Only selected points and endpoints are locked.':!sync.matched?
-    'Corner counts differ. Only start and finish are synchronized. Use W > Manual sync points to add matching pairs.':
+    'Corner counts differ. Use W > Manual sync points to verify matching features.':
     sync.A.length===2?'Start and finish synchronized. No intermediate corners detected.':
     'Synchronized across '+(sync.A.length-1)+' sections. Verify that the dotted guides connect corresponding features.';
   }else{
    a=base;
-   if($('reverse').checked){a=[...a].reverse();b=[...b].reverse()}
+   if($('reverse').checked){a=reverseTravel(a);b=reverseTravel(b)}
    applySide();sa=track(a);sb=sa;
    $('warn').textContent=mode===0?'Matching XY profiles. Top and bottom coincide in Top view.':'Approximate mitered offset from sampled geometry. Inspect corners and self-intersections.'
   }
@@ -236,7 +256,8 @@ function run(){
  let p=path(a,0,sa,'#ff77c4'),q=path(b,H,sb,'#ffdb55'),m=xy(p,0),n=xy(q,H);
  {
   for(const [arr,f,z,color] of [[a,sa,0,'#ff77c4'],[b,sb,H,'#ffdb55']]){
-   const p0=xy(at(arr,f,.04),z),p1=xy(at(arr,f,.041),z),theta=Math.atan2(p1[1]-p0[1],p1[0]-p0[0]);
+   const start=hasLead(z===0?nominalA:nominalB)?f[1]:0;
+   const p0=xy(at(arr,f,start+.04*(1-start)),z),p1=xy(at(arr,f,start+.041*(1-start)),z),theta=Math.atan2(p1[1]-p0[1],p1[0]-p0[0]);
    if(dist(p0,p1)>1e-6)for(const s of [-.48,.48])line(p0,[p0[0]-13*Math.cos(theta+s),p0[1]-13*Math.sin(theta+s)],color,3)
   }
  }
