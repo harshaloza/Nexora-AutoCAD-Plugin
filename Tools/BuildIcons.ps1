@@ -88,7 +88,7 @@ public class NexoraIcons {
 $labels = @(
 'Spline to Arcs|Convert drawing splines'
 'Polyline to Arcs|Convert dense polylines'
-'Export DXF 2007|Save selected curves'
+'Export DXF 2007|Save curves and annotations'
 'Create Boundary|Pick inside a closed area'
 'Explode|Separate joined segments'
 'Taper Note|Place a framed cutting note'

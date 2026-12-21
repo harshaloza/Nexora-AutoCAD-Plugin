@@ -22,7 +22,7 @@
   (if (setq btn (nx:item bar legacy)) (vla-Delete btn)))
  (foreach row '(("S - Spline to Arcs" "SPLARC" "S" "SPLARC" "Convert drawing splines" "Splines to Arcs")
                 ("P - Polyline to Arcs" "DENSEARCS" "P" "SPLARC" "Convert dense polylines" "Dense Polylines to Arcs")
-                ("D - Export DXF 2007" "NXDXF" "D" "NXDXF" "Save selected curves" "Selected curves to DXF 2007")
+                ("D - Export DXF 2007" "NXDXF" "D" "NXDXF" "Save curves and annotations" "Selected curves to DXF 2007")
                 ("B - Create Boundary" "NXBOUND" "B" "NXBOUND" "Pick inside a closed area" "Pick inside boundary")
                 ("X - Explode" "EXPLODE" "X" nil "Separate joined segments" "Explode - separate joined curves")
                 ("T - Taper Note" "NXTAPER" "T" "NXTAPER" "Place a framed cutting note" "Taper annotation")

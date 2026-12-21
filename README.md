@@ -20,7 +20,7 @@ Repeat setup after moving the folder or changing AutoCAD profiles. Keep the fold
 | **S** - Spline to Arcs | Replace splines with circular arcs | Nothing. Processes the drawing. |
 | **P** - Polyline to Arcs | Replace dense 2D polylines with arcs | Nothing. Processes the drawing. |
 | **B** - Create Boundary | Replace lines and arcs with a closed ByLayer polyline | Click inside the loop. |
-| **D** - Export DXF 2007 | Save selected curves as an AutoCAD 2007 DXF | Select just the curves to export. |
+| **D** - Export DXF 2007 | Save an AutoCAD 2007 DXF | Select curves and any annotations to include. |
 | **X** - Explode | Explode joined curves into separate segments | Select the polylines to separate. |
 | **T** - Taper Note | Add a framed taper note | Enter the values and pick the center. |
 | **A** - Profile Arrow | Add a profile arrow and label | Click a curve and place the leader elbow. |

@@ -75,11 +75,11 @@ If S finds no splines in an imported DXF, check Properties. P handles 2D polylin
 
 ## Export a DXF
 
-1. Select the desired curves and click **D**. If you click D first, select curves and press Enter.
+1. Select the curves and annotations you want and click **D**. If you click D first, select them and press Enter. Include both the leader and label for A, and all text rows and the border for T. A selection window around the entire note works well.
 2. Choose a folder, replace the suggested name with your filename and click **Save**. Cancel exits without exporting.
 3. Check the command line for the saved path. Use a different name from the open drawing.
 
-D exports lines, arcs, circles, ellipses, splines, helices and ordinary polylines. Blocks, text and meshes are excluded. D leaves the source geometry unchanged. To export converted arcs, convert first and then select the new arcs.
+D exports lines, arcs, circles, ellipses, splines, helices and ordinary polylines. D also exports selected text, multiline text, leaders, dimensions and tolerance annotations. Block references and meshes are excluded. D leaves the source geometry unchanged. To export converted arcs, convert first and then select the new arcs.
 
 ## E - Edit Polyline
 

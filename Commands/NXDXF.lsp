@@ -1,17 +1,17 @@
-; Selected curves to native AutoCAD 2007 ASCII DXF.
+; Selected curves and annotations to native AutoCAD 2007 ASCII DXF.
 (defun c:NXDXF (/ *error* fd filt ss dir base num path msg)
  (defun *error* (why)
   (setvar "FILEDIA" fd)
   (princ (strcat "\nDXF export stopped - " why)) (princ))
  (setq fd (getvar "FILEDIA")
-       filt '((0 . "LINE,ARC,CIRCLE,ELLIPSE,SPLINE,LWPOLYLINE,POLYLINE,HELIX")
+       filt '((0 . "LINE,ARC,CIRCLE,ELLIPSE,SPLINE,LWPOLYLINE,POLYLINE,HELIX,TEXT,MTEXT,LEADER,DIMENSION,TOLERANCE")
               (-4 . "<NOT") (-4 . "<AND") (0 . "POLYLINE") (-4 . "&") (70 . 80)
               (-4 . "AND>") (-4 . "NOT>")))
  (cond
   ((/= (substr (getvar "ACADVER") 1 4) "17.0")
    (alert "This DXF button requires AutoCAD 2007."))
   ((setq ss (cond ((ssget "_I" filt))
-                (T (prompt "\nSelect curves to export, then press Enter: ") (ssget filt))))
+                (T (prompt "\nSelect curves and annotations to export, then press Enter: ") (ssget filt))))
    (setq dir (if (= 1 (getvar "DWGTITLED")) (getvar "DWGPREFIX")
               (strcat (getenv "USERPROFILE") "/Documents/"))
          base (strcat dir (vl-filename-base (getvar "DWGNAME")) "_DXF2007_")
@@ -19,7 +19,7 @@
    (while (findfile (setq path (strcat base (itoa num) ".dxf")))
     (setq num (1+ num)))
    (setvar "FILEDIA" 1)
-   (setq path (getfiled "Save selected curves as DXF 2007" path "dxf" 1))
+   (setq path (getfiled "Save selection as DXF 2007" path "dxf" 1))
    (setvar "FILEDIA" fd)
    (cond
     ((null path) (prompt "\nDXF export cancelled."))
@@ -35,7 +35,7 @@
      (setvar "FILEDIA" fd)
      (if (and (findfile path) (> (vl-file-size path) 0))
       (progn
-       (setq msg (strcat "Exported " (itoa (sslength ss)) " curve(s) to " path))
+       (setq msg (strcat "Exported " (itoa (sslength ss)) " object(s) to " path))
        (prompt (strcat "\n" msg)) (grtext -1 msg))
       (alert (strcat "DXF export failed. Check write access to " (vl-filename-directory path))))))))
  (princ))
