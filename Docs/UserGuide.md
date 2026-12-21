@@ -97,6 +97,12 @@ Select curves and click **L**, or click **L** first, select curves and press Ent
 
 Explicit cutting colors will be replaced. If you use colors to identify top, bottom or straight cuts, check the layer colors before applying L.
 
+## R - Resize
+
+Select circles and square outlines, then click **R**. Alternatively, click R first and select the objects. Include all four lines for a loose square. The dialog shows the number of eligible profiles. Enter the target diameter and side length in mm. Leave a field blank to skip that group. Click **OK** to apply or **Cancel** to leave the drawing untouched.
+
+R keeps each center, rotation, color and layer. It accepts circles, closed four-vertex lightweight square polylines and isolated sets of four connected straight lines in the XY plane. It skips locked objects, open cutouts, non-square rectangles, curved outlines and joined leads. Only the selected outlines change. Nearby holes and cutouts stay in place. Undo restores the batch.
+
 ## G - Auto Lead
 
 Select the start hole circle, then a different full circle or a line or arc in a connected outline. G previews the shortest horizontal or vertical lead from the hole center to that edge. If neither axis intersects the edge, no geometry changes. For a full circle, G joins the lead to four circular arcs. Both circles must be in the same XY plane. G follows the connected outline automatically. Pick Clockwise or Anticlockwise, then choose whether to extend the final segment by 0.5 mm. Press Enter twice for clockwise travel without overlap.

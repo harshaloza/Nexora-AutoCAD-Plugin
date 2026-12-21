@@ -50,6 +50,9 @@ public class NexoraIcons {
     case 'E':a=violet;
      L(a,2,3,5,10,5,18,16,21,16);Dot(white,10,5,2);
      L(white,2.8f,11,13,20,4);Dot(a,20,4,1.7f);break;
+    case 'R':
+     L(mint,2,5,10,5,3,21,3,21,19,12,19);
+     Arc(blue,13,11,5,0,360);L(white,1.7f,9,15,18,6,14,6);L(white,1.7f,18,6,18,10);break;
     case 'G':
      Arc(red,13,11,9,185,272);L(red,2,4,10,13,10,13,20);
      Arc(blue,7,5,2.6f,0,360);L(white,1.7f,7,5,7,10);Dot(mint,7,10,1.7f);break;
@@ -71,7 +74,7 @@ public class NexoraIcons {
   return img;
  }
  public static void Make(string root,string[] labels){
-  string keys="SPDBXTAWEKLFNG";
+  string keys="SPDBXTAWEKLFNGR";
   Bitmap sheet=new Bitmap(970,490);
   using(Graphics board=Graphics.FromImage(sheet)){
    board.Clear(C("F3F6FA"));g=board;g.TextRenderingHint=TextRenderingHint.AntiAliasGridFit;
@@ -106,5 +109,6 @@ $labels = @(
 'ByLayer Defaults|Set defaults for new objects'
 'Lead In|Join a lead and one profile'
 'Auto Lead|Pick a hole and one edge'
+'Resize|Square side or circle diameter'
 )
 [NexoraIcons]::Make((Get-Location).Path,$labels)
