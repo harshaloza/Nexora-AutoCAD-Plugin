@@ -5,7 +5,7 @@
 <h1 align="center">Nexora Plugin</h1>
 
 <p align="center">
-  <strong>Wire EDM drawing tools for AutoCAD 2007</strong><br>
+  <strong>Wire EDM drawing tools for AutoCAD on Windows</strong><br>
   Created by <strong>HARSHAL OZA</strong>
 </p>
 
@@ -22,9 +22,15 @@
 
 Prepare imported curves, add lead-ins, check synchronized wire travel and export annotated DXF files from one AutoCAD toolbar.
 
+## Nexora 2.0 · Universal installer
+
+[Setup and compatibility guide](Docs/UniversalSetup.md) · **HARSHAL OZA**
+
+The v2 installer targets full AutoCAD 2004–2026 on Windows. It detects installed releases and offers the same 15 tools on the classic toolbar and, from 2009, a Nexora ribbon tab. AutoCAD 2007 is the live-tested release. Other versions need validation on their respective hosts. The download above remains the published v1.0 release.
+
 ## Installation
 
-**Requirements** — Windows, full AutoCAD 2007 with Visual LISP and the CUSTOM menu, and .NET Framework 4.5 or later.
+**Version 1.0 requirements** — Windows, full AutoCAD 2007 with Visual LISP and the CUSTOM menu, and .NET Framework 4.5 or later.
 
 1. [Download Nexora-Setup.exe](https://github.com/harshaloza/Nexora-AutoCAD-Plugin/releases/download/v1.0/Nexora-Setup.exe). The installer includes all 15 tools.
 2. Open a drawing in AutoCAD and finish any active command. Run the installer under the same Windows account and privilege level as AutoCAD.
@@ -111,7 +117,7 @@ To disable manual startup, close AutoCAD and remove only the Nexora lines from `
 | `Tools/` | Toolbar icon and chart generator |
 | `Installer/` | Windows setup source, artwork and build scripts |
 
-Run this command from the repository root with the .NET Framework compiler installed.
+For v2 build prerequisites and package tests, see the [build guide](Docs/UniversalSetup.md#build-and-verify). Run the build from the repository root.
 
 ~~~powershell
 powershell.exe -NoProfile -File .\Installer\Build.ps1

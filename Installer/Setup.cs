@@ -12,12 +12,13 @@ using System.Threading;
 [assembly: AssemblyDescription("Created by HARSHAL OZA")]
 [assembly: AssemblyCopyright("Copyright \u00a9 HARSHAL OZA")]
 [assembly: AssemblyTitle("Nexora Plugin Setup")]
-[assembly: AssemblyProduct("Nexora Plugin for AutoCAD 2007")]
+[assembly: AssemblyProduct("Nexora Plugin for AutoCAD 2004-2026")]
+[assembly: AssemblyVersion("2.0.0.0")]
 
 class Setup {
     const string Marker = "; Nexora Plugin startup v1";
-    const string Title = "Nexora Plugin Setup";
-    const string Prog = "AutoCAD.Application.17";
+    const string Title = "Nexora Plugin Setup 2.0";
+
     internal static string Command(string folder) {
         string p = folder.Replace('\\','/');
         return "(progn (load \"" + p + "/Nexora.lsp\") (nx:toolbar \"" + p + "\"))";
@@ -41,22 +42,24 @@ class Setup {
             else File.Move(tmp,path);
         } finally { File.Delete(tmp); }
     }
-    internal static void Change(string root, string hook, bool remove, Action<string> activate) {
+    internal static void Change(string root, string hook, bool remove, Action<string> activate, Release release) {
+        bool bundle=release.Bundle;
         string backup = hook + ".nexora-original";
-        byte[] prior = File.Exists(hook) ? File.ReadAllBytes(hook) : null;
+        byte[] prior = !bundle && File.Exists(hook) ? File.ReadAllBytes(hook) : null;
         string text = prior == null ? null : Encoding.Default.GetString(prior);
         bool ours = text == Startup(root);
         if (text != null && !Owned(text))
             throw new Exception("Your custom.mnl contains other startup code. Setup left it unchanged. Use the manual instructions in README.md.");
-        if (remove && !ours) throw new Exception("This profile does not use this installation.");
+        if (remove && !bundle && !ours) throw new Exception("This profile does not use this installation.");
         if (Encoding.Default.GetString(Encoding.Default.GetBytes(root)) != root || Command(root).Length > 250)
-            throw new Exception("AutoCAD 2007 cannot use this installation path. Use the manual setup in a short folder.");
-        byte[] restore = File.Exists(backup) ? File.ReadAllBytes(backup) : null;
+            throw new Exception("AutoCAD cannot use this installation path. Use the manual setup in a short folder.");
+        byte[] restore = !bundle && File.Exists(backup) ? File.ReadAllBytes(backup) : null;
         if (restore != null && (!ours || !Owned(Encoding.Default.GetString(restore))))
             throw new Exception("An earlier startup backup needs review. No changes made.\n" + backup);
         string oldRoot = remove && restore != null ? Encoding.Default.GetString(restore).Split('"')[3] : null;
         if (oldRoot != null && !File.Exists(Path.Combine(oldRoot,"Nexora.lsp")))
             throw new Exception("The original installation is missing. Check the startup backup before removing.\n" + backup);
+        if(remove && !Directory.Exists(root)) throw new Exception("No installed files were found for this release.");
         string owner = Path.Combine(root,".nexora-profile");
         if (Directory.Exists(root) && (!File.Exists(owner) || !String.Equals(File.ReadAllText(owner),hook,StringComparison.OrdinalIgnoreCase)))
             throw new Exception("This folder belongs to another installation or profile. Nothing was replaced.\n" + root);
@@ -67,13 +70,14 @@ class Setup {
             if (!remove) {
                 using (var stream = Assembly.GetExecutingAssembly().GetManifestResourceStream("plugin.zip"))
                 using (var zip = new ZipArchive(stream)) zip.ExtractToDirectory(stage);
+                release.Prepare(stage,root);
                 File.WriteAllText(Path.Combine(stage,".nexora-profile"),hook);
                 if (!ours && prior != null) { Write(backup,prior); saved = true; }
             }
             if (Directory.Exists(root)) Directory.Move(root,old);
             if (!remove) { Directory.Move(stage,root); installed = true; }
-            Write(hook,remove ? restore : Encoding.Default.GetBytes(Startup(root)));
-            changed = true;
+            if(!bundle) Write(hook,remove ? restore : Encoding.Default.GetBytes(Startup(root)));
+            changed = !bundle;
             activate(remove ? oldRoot : root);
         } catch {
             if (changed) Write(hook,prior);
@@ -88,21 +92,48 @@ class Setup {
         if (Directory.Exists(old)) Directory.Delete(old,true);
     }
 
-    static void Run(bool remove) {
+    static void Run(bool remove, Release target) {
+        string root=target.Folder;
+        if(target.Offline) {
+            foreach(var process in System.Diagnostics.Process.GetProcessesByName("acad"))
+                using(process) if(!process.HasExited)
+                    throw new Exception("Save your work and close AutoCAD before changing the installed ribbon.");
+            string startup="NexoraBundle"+target.Year;
+            if(!target.Bundle) {
+                startup=File.ReadAllText(Path.Combine(root,".nexora-profile"));
+                if(!Path.IsPathRooted(startup) || !String.Equals(Path.GetExtension(startup),".mnl",StringComparison.OrdinalIgnoreCase)
+                    || !File.Exists(startup) || File.ReadAllText(startup,Encoding.Default)!=Startup(root))
+                    throw new Exception("The installed startup file has changed. Check your profile before continuing.");
+            }
+            Change(root,startup,remove,delegate(string path){},target);
+            return;
+        }
+        string Prog=target.Prog;
         dynamic cad;
         try { cad = Marshal.GetActiveObject(Prog); }
         catch (COMException) {
             Type type = Type.GetTypeFromProgID(Prog);
-            if (type == null) throw new Exception("Install AutoCAD 2007 and open a drawing first.");
+            if (type == null) throw new Exception("Open the selected full AutoCAD release with a drawing and retry.");
             cad = Activator.CreateInstance(type);
             cad.Visible = true;
         }
+        target.CheckHost((string)cad.Version);
         if (!cad.GetAcadState().IsQuiescent || cad.Documents.Count == 0)
             throw new Exception("Open a drawing, finish any active command and retry.");
-        dynamic group = cad.MenuGroups.Item("CUSTOM");
+        dynamic group=null;
+        foreach(dynamic candidate in cad.MenuGroups)
+            if(candidate.Name=="CUSTOM" || candidate.Name=="NEXORALEGACY") { group=candidate; break; }
+        if(group==null) {
+            if(remove) throw new Exception("Open the AutoCAD profile used for installation.");
+            string folder=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"Nexora","Menus",target.Year.ToString());
+            Directory.CreateDirectory(folder);
+            string partial=Path.Combine(folder,"NexoraLegacy.mns");
+            if(!File.Exists(partial)) File.WriteAllText(partial,"***MENUGROUP=NEXORALEGACY\r\n***TOOLBARS\r\n",Encoding.ASCII);
+            group=cad.MenuGroups.Load(partial);
+        }
         string menu = group.MenuFileName;
-        string hook = Path.Combine(Path.GetDirectoryName(menu),"custom.mnl");
-        string root = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"Nexora","AutoCAD2007");
+        string hook = Path.ChangeExtension(menu,".mnl");
+
         Change(root,hook,remove,delegate(string path) {
             if (path == null) {
                 foreach (dynamic bar in group.Toolbars)
@@ -113,25 +144,37 @@ class Setup {
             dynamic toolbar = group.Toolbars.Item("Nexora Plugin");
             if (toolbar.Count < 15 || !((string)toolbar.Item("R - Resize").Macro).Contains(path.Replace('\\','/')))
                 throw new Exception("Toolbar verification failed. Restart AutoCAD and retry.");
-        });
+        },target);
     }
 
     [STAThread] static void Main() {
         Application.EnableVisualStyles();
         bool first;
-        using (var mutex = new Mutex(true,"Local\\NexoraAutoCAD2007Setup",out first)) {
+        using (var mutex = new Mutex(true,"Local\\NexoraUniversalSetup",out first)) {
             if (!first) return;
-            var form = new Form { Text=Title, ClientSize=new Size(490,266), StartPosition=FormStartPosition.CenterScreen,
+            var form = new Form { Text=Title, ClientSize=new Size(510,337), StartPosition=FormStartPosition.CenterScreen,
                 FormBorderStyle=FormBorderStyle.FixedDialog, MaximizeBox=false, Font=new Font("Segoe UI",10), BackColor=Color.White };
-            var header = new Label { Text="Nexora Plugin", Font=new Font("Segoe UI",18,FontStyle.Bold), ForeColor=Color.FromArgb(18,70,95), Bounds=new Rectangle(96,15,370,40) };
+            var header = new Label { Text="Nexora Plugin  v2.0", Font=new Font("Segoe UI",18,FontStyle.Bold), ForeColor=Color.FromArgb(18,70,95), Bounds=new Rectangle(96,15,370,40) };
             form.Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath);
             var logo = new PictureBox { Image=Image.FromStream(Assembly.GetExecutingAssembly().GetManifestResourceStream("Logo.png")), Bounds=new Rectangle(24,17,64,64) };
             var credit = new Label { Text="Created by HARSHAL OZA", Font=new Font("Segoe UI",10,FontStyle.Bold), ForeColor=Color.FromArgb(0,103,119), Bounds=new Rectangle(99,55,350,27) };
-            var info = new Label { Text="AutoCAD 2007   /   Windows   /   15 tools\n\nSetup opens AutoCAD if needed and installs the toolbar for your current profile. Finish any active command first.", Bounds=new Rectangle(24,100,445,98) };
-            var install = new Button { Text="Install or repair", Bounds=new Rectangle(24,209,175,38), BackColor=Color.FromArgb(0,103,119), ForeColor=Color.White, FlatStyle=FlatStyle.Flat };
-            var remove = new Button { Text="Remove", Bounds=new Rectangle(210,209,112,38) };
-            var close = new Button { Text="Close", Bounds=new Rectangle(354,209,110,38) };
-            form.Controls.AddRange(new Control[]{logo,header,credit,info,install,remove,close});
+            var label=new Label {Text="Detected AutoCAD versions",Bounds=new Rectangle(24,98,460,23)};
+            var list=new ComboBox {DropDownStyle=ComboBoxStyle.DropDownList,Bounds=new Rectangle(24,125,458,32)};
+            var info=new Label {Bounds=new Rectangle(24,166,460,101)};
+            list.SelectedIndexChanged+=delegate {
+                var target=(Release)list.SelectedItem;
+                info.Text=(target.Offline ? "Close AutoCAD before setup. Start it again to load the Nexora tab and toolbar." :
+                    "Open this version with a drawing and finish any command. Setup uses its current profile.")+
+                    "\n\nInstall one release at a time. "+(target.Year<2007 ? "DXF export uses the 2004 format." : "DXF export targets the 2007 format.");
+            };
+            foreach(var item in Release.Detect()) list.Items.Add(item);
+            if(list.Items.Count>0) list.SelectedIndex=0;
+            else info.Text="No full AutoCAD 2004-2026 installation found. Start AutoCAD once, then reopen Setup. LT is not supported.";
+            var install = new Button { Text="Install or repair", Bounds=new Rectangle(24,280,175,38), BackColor=Color.FromArgb(0,103,119), ForeColor=Color.White, FlatStyle=FlatStyle.Flat };
+            var remove = new Button { Text="Remove", Bounds=new Rectangle(210,280,112,38) };
+            var close = new Button { Text="Close", Bounds=new Rectangle(354,280,110,38) };
+            form.Controls.AddRange(new Control[]{logo,header,credit,label,list,info,install,remove,close});
+            install.Enabled=remove.Enabled=list.Items.Count>0;
             form.AcceptButton=install; form.CancelButton=close;
             close.Click += delegate { form.Close(); };
             EventHandler action = delegate(object sender,EventArgs args) {
@@ -140,11 +183,12 @@ class Setup {
                 form.UseWaitCursor=true;
                 install.Enabled=remove.Enabled=false;
                 try {
-                    Run(uninstall);
-                    MessageBox.Show(form,uninstall ? "Nexora installation removed." : "Nexora is ready. Look for the toolbar at the top of AutoCAD.",Title);
+                    var target=(Release)list.SelectedItem;
+                    Run(uninstall,target);
+                    MessageBox.Show(form,uninstall ? "Nexora installation removed." : "Nexora installed for AutoCAD "+target.Year+". Restart that release to load the tools.",Title);
                     form.Close();
                 } catch (Exception ex) {
-                    MessageBox.Show(form,ex.Message+"\n\nIf AutoCAD is starting, wait for a drawing to open and try again.",Title,MessageBoxButtons.OK,MessageBoxIcon.Warning);
+                    MessageBox.Show(form,ex.Message+"\n\nCheck the selected version and retry.",Title,MessageBoxButtons.OK,MessageBoxIcon.Warning);
                 } finally { form.UseWaitCursor=false; install.Enabled=remove.Enabled=true; }
             };
             install.Click+=action; remove.Click+=action;

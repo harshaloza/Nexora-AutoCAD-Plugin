@@ -4,8 +4,12 @@
  (vlax-for entry collection
   (if (= key (vla-get-Name entry)) (setq result entry)))
  result)
-(defun nx:toolbar (root / bars bar row label macro icon small btn legacy)
- (setq bars (vla-get-Toolbars (vla-Item (vla-get-MenuGroups (vlax-get-acad-object)) "CUSTOM")))
+(defun nx:toolbar (root / groups bars bar row label macro icon small btn legacy)
+ (setq groups (vla-get-MenuGroups (vlax-get-acad-object))
+       bars (vl-catch-all-apply 'vla-Item (list groups "CUSTOM")))
+ (if (vl-catch-all-error-p bars)
+  (setq bars (vl-catch-all-apply 'vla-Item (list groups "NEXORALEGACY"))))
+ (setq bars (vla-get-Toolbars (if (vl-catch-all-error-p bars) (vla-Item groups 0) bars)))
  (cond
   ((setq bar (nx:item bars "Nexora Plugin")))
   ((and (setq bar (nx:item bars "To Arcs")) (nx:item bar "Splines to Arcs")
@@ -35,7 +39,7 @@
                 ("N - Lead In" "NXLEAD" "N" "NXLEAD" "Auto Profile: pick hole then entry on edge, or choose Manual" "Nexora lead in")
                 ("G - Auto Lead" "NXAUTOLEAD" "G" "NXLEAD" "Pick a start hole and one profile edge" "Auto lead profile")
                 ("R - Resize" "NXRESIZE" "R" "NXRESIZE" "Resize rectangles, squares and circles" "Resize selected profiles"))
-  (setq label (car row)
+  (setq label (if (and (= (caddr row) "D") (< (atoi (getvar "ACADVER")) 17)) "D - Export DXF 2004" (car row))
         macro (if (nth 3 row)
                 (strcat "(progn " (if (member (cadr row) '("NXTAPER" "NXWIRE" "NXKTAB" "NXLEAD" "NXAUTOLEAD" "NXRESIZE")) (strcat "(setq nx:root \"" root "\") ") "") "(load \"" root "/Commands/" (nth 3 row) ".lsp\") (c:" (cadr row) "))" (chr 13))
                 (strcat "_." (cadr row) (chr 13)))
@@ -49,6 +53,18 @@
   (vla-put-HelpString btn (nth 4 row))
   (vla-SetBitmaps btn (if (findfile small) small icon) icon))
  (vla-put-Visible bar :vlax-true)
- (vla-Dock bar 0)
+ (vl-catch-all-apply (quote vla-Dock) (list bar 0))
  (vla-put-Visible bar :vlax-true)
+ (nx:legacy-ribbon root)
  (princ))
+
+; Newer versions use the bundle loader. Only NETLOAD once per legacy session.
+(defun nx:legacy-ribbon (root / ver year dll)
+ (setq ver (substr (getvar "ACADVER") 1 4)
+       year (cdr (assoc ver '(("17.2" . "2009") ("18.0" . "2010") ("18.1" . "2011") ("18.2" . "2012")))))
+ (if (and year (not (vl-bb-ref 'nx:ribbon))
+          (findfile (setq dll (strcat root "/NexoraRibbon" year ".dll"))))
+  (progn
+   (command "_.NETLOAD" dll)
+   (vl-bb-set 'nx:ribbon T))))
+(princ)

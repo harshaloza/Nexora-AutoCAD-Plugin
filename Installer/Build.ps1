@@ -5,7 +5,8 @@ $temp = Join-Path ([IO.Path]::GetTempPath()) ([Guid]::NewGuid().ToString())
 $payload = Join-Path $temp 'payload'
 New-Item -ItemType Directory $payload | Out-Null
 try {
-    $files = @('Nexora.lsp','README.md','Restore Toolbar.vbs','Docs/UserGuide.md','Docs/Toolbar.png','Preview\WireView.html')
+    $files = @('Nexora.lsp','Installer/Logo.png','README.md','Restore Toolbar.vbs','Docs/UserGuide.md','Docs/UniversalSetup.md','Docs/Toolbar.png','Preview\WireView.html')
+    $files+=@(Get-ChildItem "$root/Docs/Buttons/*.png" | ForEach-Object {"Docs/Buttons/"+$_.Name})
     foreach ($folder in 'Commands','Dialogs','Icons') {
         Get-ChildItem (Join-Path $root $folder) -File -Recurse | Where-Object Extension -in '.lsp','.dcl','.bmp' |
             ForEach-Object { $files += $_.FullName.Substring($root.Length+1) }
@@ -18,13 +19,24 @@ try {
         New-Item -ItemType Directory -Force (Split-Path $dest) | Out-Null
         Copy-Item -LiteralPath (Join-Path $root $item) -Destination $dest
     }
+    # The toolbar and ribbon share one command catalog.
+    $rows=foreach($line in Get-Content "$root/Nexora.lsp") {
+        if($line -match '\("([A-Z]) - ([^"]+)" "([A-Z]+)" "[A-Z]" ("[^"]+"|nil) "([^"]+)"'){
+            $file=$Matches[4].Trim('"')
+            if($file -eq 'nil'){$file='-'}
+            $Matches[1],$Matches[2],$Matches[3],$file,$Matches[5] -join "`t"
+        }
+    }
+    if($rows.Count -ne 15){throw 'Missing ribbon commands'}
+    $rows | Set-Content "$payload/Buttons.tsv" -Encoding ascii
+    & "$PSScriptRoot/BuildRibbon.ps1" -Output $payload
     $zip = Join-Path $temp 'plugin.zip'
     [IO.Compression.ZipFile]::CreateFromDirectory($payload,$zip)
     $compiler = "$env:WINDIR\Microsoft.NET\Framework\v4.0.30319\csc.exe"
-    $out = Join-Path $PSScriptRoot 'Nexora Setup.exe'
-    & $compiler /nologo /target:winexe /platform:x86 /optimize+ "/win32icon:$PSScriptRoot\Nexora.ico" "/resource:$PSScriptRoot\Logo.png,Logo.png" /r:System.IO.Compression.dll /r:System.IO.Compression.FileSystem.dll "/resource:$zip,plugin.zip" "/out:$out" "$PSScriptRoot\Setup.cs"
+    $out = Join-Path $PSScriptRoot 'Nexora Setup v2.0.exe'
+    & $compiler /nologo /target:winexe /platform:x86 /optimize+ "/win32icon:$PSScriptRoot\Nexora.ico" "/resource:$PSScriptRoot\Logo.png,Logo.png" /r:System.IO.Compression.dll /r:System.IO.Compression.FileSystem.dll "/resource:$zip,plugin.zip" /r:System.Xml.Linq.dll "/out:$out" "$PSScriptRoot\Release.cs" "$PSScriptRoot\Setup.cs"
     if ($LASTEXITCODE) { throw 'Installer compilation failed' }
-    Write-Output "Built $out with $($files.Count) files"
+    Write-Output "Built $out with 15 commands and 18 release-specific ribbon modules"
 } finally {
     if ($temp -and (Test-Path -LiteralPath $temp)) { Remove-Item -Recurse -Force -LiteralPath $temp }
 }

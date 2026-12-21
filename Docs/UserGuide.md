@@ -77,6 +77,8 @@ If S finds no splines in an imported DXF, check Properties. P handles 2D polylin
 
 ## Export a DXF
 
+In v2, AutoCAD 2004–2006 export 2004 DXF. Later targets use 2007 DXF. D checks the DXF version header before replacing an existing export.
+
 1. Select the curves and annotations you want and click **D**. If you click D first, select them and press Enter. Include both the leader and label for A, and all text rows and the border for T. A selection window around the entire note works well.
 2. Choose a folder, replace the suggested name with your filename and click **Save**. Cancel exits without exporting.
 3. Check the command line for the saved path. Use a different name from the open drawing.
