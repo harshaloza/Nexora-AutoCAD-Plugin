@@ -55,9 +55,9 @@ Yellow (2) gives **TOP**, magenta (6) gives **BOTTOM**, and red (1) gives **STRA
 
 T keeps the note colors and cyan border. All text and the border use ByLayer linetype and lineweight.
 
-Click **T**. Enter the taper angle in degrees (0 to below 90), top height and thickness in mm, and body text height in drawing units. The starting values are 7, 65, 25 and 3.5. Check these for each job. Click **Place**, then pick the center of the note. Cancel or Esc before placement creates nothing.
+Click **T** and choose a note type. **Full Taper Note** uses the taper angle (0 to below 90 degrees), top height in mm and text height. It omits thickness. **Thickness Only** places a single white thickness label in a cyan box. Enter thickness in mm and text height in drawing units. The starting values are 7 degrees, 65 mm top height, 25 mm thickness and 3.5 text height. Check these for each job. Click **Place**, then pick the center of the note. Cancel or Esc before placement creates nothing.
 
-Check **Include red straight cutting** only when needed. It starts unchecked each time. T creates five or six centered text objects and a cyan rectangular polyline on the current layer. The title is 30% taller. Yellow identifies the top profile, magenta the bottom profile and red straight cutting. Border size is calculated at placement using the current text style. Later manual text edits do not resize it. Undo removes the complete placement. The note records your inputs and does not measure or change cutting geometry.
+Check **Include red straight cutting** only when needed. It starts unchecked each time. The full note creates four or five centered text objects and a cyan rectangular polyline on the current layer. The title is 30% taller. Yellow identifies the top profile, magenta the bottom profile and red straight cutting. Border size is calculated at placement using the current text style. Later manual text edits do not resize it. Undo removes the complete placement. The note records your inputs and does not measure or change cutting geometry.
 
 ## Separate joined curves
 

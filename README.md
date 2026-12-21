@@ -22,7 +22,7 @@ Repeat setup after moving the folder or changing AutoCAD profiles. Keep the fold
 | **B** - Create Boundary | Replace lines and arcs with a closed ByLayer polyline | Click inside the loop. |
 | **D** - Export DXF 2007 | Save an AutoCAD 2007 DXF | Select curves and any annotations to include. |
 | **X** - Explode | Explode joined curves into separate segments | Select the polylines to separate. |
-| **T** - Taper Note | Add a framed taper note | Enter the values and pick the center. |
+| **T** - Taper Note | Choose Full Taper Note or Thickness Only | Enter the values and pick the center. |
 | **A** - Profile Arrow | Add a profile arrow and label | Click a curve and place the leader elbow. |
 | **W** - WireCut Preview | Animated WireCut preview | Pick one profile or a bottom/top pair. |
 | **E** - Edit Polyline | Native PEDIT | Edit, join or close profiles. E sets linetype and lineweight to ByLayer and keeps the resulting color. |

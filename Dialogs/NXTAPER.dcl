@@ -1,5 +1,10 @@
 nxtaper : dialog {
  label = "Nexora Plugin  |  Taper annotation";
+ : boxed_radio_row {
+  label = "Note type";
+  : radio_button { key = "full"; label = "Full Taper Note"; value = "1"; }
+  : radio_button { key = "only"; label = "Thickness Only"; }
+ }
  : boxed_column {
   label = "Cutting details";
   : edit_box { key = "angle"; label = "Taper angle (degrees)"; edit_width = 14; }
@@ -9,7 +14,7 @@ nxtaper : dialog {
  : boxed_column {
   label = "Auto-centered note";
   : edit_box { key = "font"; label = "Text height (drawing units)"; edit_width = 14; }
-  : text { label = "Yellow = top  |  Magenta = bottom"; }
+  : text { key = "hint"; width = 52; }
   : toggle { key = "red"; label = "Include red straight cutting"; value = "0"; }
   : text { label = "Pick the center after clicking Place. Border fits the text."; }
  }
