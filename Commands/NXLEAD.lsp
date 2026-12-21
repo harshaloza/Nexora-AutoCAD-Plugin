@@ -61,7 +61,20 @@
                     (reverse (cons (list start hit part id) path))))
    (if (eq (> area 0.0) ccw) path (mapcar 'nb:flip (reverse path))))))
 
-(defun nn:replace (p path / *error* doc active out erased id data row h verts ids len old)
+ ; Move the last endpoint in place. Keep the lead entry at vertex 1 only.
+(defun nn:overlap (path amount / row a b sweep e d center radius angle)
+ (setq row (last path) a (car row) b (cadr row) sweep (caddr row) e (cadddr row))
+ (if (zerop sweep)
+  (list a (mapcar '+ b (mapcar '(lambda (x y) (* (- x y) (/ amount (distance a b)))) b a)) 0.0 e)
+  (progn
+   (setq d (entget e) center (trans (cdr (assoc 10 d)) e 0)
+         radius (cdr (assoc 40 d)) angle (* (if (> sweep 0.0) 1.0 -1.0) (/ amount radius))
+         sweep (+ sweep angle))
+   (if (< (abs sweep) (- (* 2.0 pi) 1e-8))
+    (list a (polar center (+ (atan (- (cadr b) (cadr center)) (- (car b) (car center))) angle) radius)
+          sweep e)))))
+
+(defun nn:replace (p path extra / finish *error* doc active out erased id data row h verts ids len old)
  (defun *error* (msg)
   (if active
    (progn
@@ -71,7 +84,10 @@
   (princ (strcat "\nLead In stopped: " msg)) (princ))
  (setq doc (vla-get-ActiveDocument (vlax-get-acad-object))
        data (entget (cadddr (car path))) len (distance p (caar path))
-       verts (list (list 10 (caaar path) (cadaar path)) '(42 . 0.0)))
+       len (+ len (if extra 0.5 0.0))
+       path (if extra (reverse (cons extra (cdr (reverse path)))) path)
+       finish (cadr (last path))
+       verts (list (list 10 (car finish) (cadr finish)) '(42 . 0.0)))
  (foreach row (reverse path)
   (setq h (/ (caddr row) 4.0) id (cadddr row)
         verts (cons (list 10 (caar row) (cadar row)) (cons (cons 42 (/ (sin h) (cos h))) verts)))
@@ -87,14 +103,15 @@
           (not (eq old (entlast))) (setq out (entlast))
           (equal p (vlax-curve-getStartPoint out) 1e-7)
           (equal (caar path) (vlax-curve-getPointAtParam out 1.0) 1e-7)
-          (equal (caar path) (vlax-curve-getEndPoint out) 1e-7)
+          (equal finish (vlax-curve-getEndPoint out) 1e-7)
           (equal len (vlax-curve-getDistAtParam out (vlax-curve-getEndParam out)) (max 1e-6 (* len 1e-8)))
           (vl-every '(lambda (e) (and (entdel e) (setq erased (cons e erased)))) ids))
   (progn (vla-EndUndoMark doc) (setq active nil)
-         (princ "\nCreated one polyline from the start point around the profile."))
+         (princ (if extra "\nCreated one polyline with 0.5 mm end overlap."
+                          "\nCreated one polyline from the start point around the profile.")))
   (*error* "Profile replacement failed.")))
 
-(defun c:NXLEAD (/ *error* p v pick first hit ss dir path)
+(defun c:NXLEAD (/ *error* p v pick first hit ss dir path extra)
  (defun *error* (msg) (redraw) (princ (strcat "\nLead In: " msg)) (princ))
  (cond
   ((not (setq p (getpoint "\nPick lead start (Center snap for a hole): "))))
@@ -113,7 +130,14 @@
      (initget "Clockwise Anticlockwise")
      (setq dir (getkword "\nTravel [Clockwise/Anticlockwise] <Clockwise>: ")
            path (nn:chain p first hit ss (equal dir "Anticlockwise")))
-     (if path (nn:replace p path)
-      (prompt "\nNo change. Select one connected closed loop without branches or locked edges."))))))
+     (cond
+      ((not path) (prompt "\nNo change. Select one connected closed loop without branches or locked edges."))
+      (T
+       (initget "Yes No")
+       (if (equal "Yes" (getkword "\nExtend final segment by 0.5 mm [Yes/No] <No>: "))
+        (if (setq extra (nn:overlap path 0.5))
+         (nn:replace p path extra)
+         (prompt "\nNo change. The extended arc would reach a full circle."))
+        (nn:replace p path nil))))))))
  (redraw) (princ))
 (princ)

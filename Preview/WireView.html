@@ -17,11 +17,24 @@ header,nav,footer,.strip{display:flex;align-items:center;gap:12px;flex-wrap:wrap
 //NXDATA
 const $=id=>document.getElementById(id),cv=document.querySelector("canvas"),ctx=cv.getContext("2d"),dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]),add=(p,q)=>p.map((x,i)=>x+q[i]),sub=(p,q)=>p.map((x,i)=>x-q[i]),mul=(p,k)=>p.map(x=>x*k),dot=(a,b)=>a[0]*b[0]+a[1]*b[1],cross=(a,b)=>a[0]*b[1]-a[1]*b[0];
 // K and N store a straight lead followed by an outline returning to vertex 1.
-function hasLead(path){
- return path.length>=5 && dist(path[1],path.at(-1))<1e-7 && dist(path[0],path[1])>1e-7
+function loopEnd(path){
+ if(path.length<5 || dist(path[0],path[1])<=1e-7)return -1;
+ return path.findIndex((p,i)=>i>=4 && dist(p,path[1])<1e-7)
 }
+function hasLead(path){return loopEnd(path)>=0}
 function reverseTravel(path){
- return hasLead(path)?[path[0],...path.slice(1).reverse()]:[...path].reverse()
+ const end=loopEnd(path);
+ if(end<0)return [...path].reverse();
+ const out=[path[0],...path.slice(1,end+1).reverse()];
+ // Rebuild the overlap along the reversed outline, keeping the lead first.
+ let left=0;
+ for(let i=end+1;i<path.length;i++)left+=dist(path[i-1],path[i]);
+ for(let i=2;i<=end && left>1e-8;i++){
+  const d=dist(out[i-1],out[i]);
+  out.push(left>=d?out[i]:add(out[i-1],mul(sub(out[i],out[i-1]),left/d)));
+  left-=d
+ }
+ return out
 }
 function profile(raw){
  let a=raw.pts.filter((p,i,t)=>!i||dist(p,t[i-1])>1e-8);
@@ -101,7 +114,16 @@ function align(lower,upper,pairs,reverse){
  }
  return {a,b,ids,corrected,leads,dir:leads?'From lead start':loop?(winding(a)>0?'Both counterclockwise':'Both clockwise'):'Open profiles: verify endpoint pairing'}
 }
-function synchronize(a,b,ids,leads=false){
+function synchronize(a,b,ids,leads=false,ends=null){
+ if(leads && !ids){
+  const [i,j]=ends||[loopEnd(a),loopEnd(b)];
+  if(i>1 && j>1 && i<a.length-1 && j<b.length-1){
+   const A=corners(a.slice(1,i+1)).map(k=>k+1),B=corners(b.slice(1,j+1)).map(k=>k+1);
+   const matched=A.length===B.length;
+   const links=matched?A.map((v,k)=>[v,B[k]]):[[1,1],[i,j]];
+   return {...synchronize(a,b,[[0,0],...links,[a.length-1,b.length-1]]),matched}
+  }
+ }
  let A=ids?ids.map(r=>r[0]):corners(a),B=ids?ids.map(r=>r[1]):corners(b),matched=A.length===B.length;
  if(!matched){A=[0,a.length-1];B=[0,b.length-1]}
  // In automatic mode finish both leads together, even with different corner counts.
@@ -176,10 +198,10 @@ function run(){
    }
    applySide();
    if(alignment.leads){
-    const label=p=>winding(p.slice(1))>0?'CCW':'CW';
-    alignment.dir='Lead first / Bottom '+label(a)+' / Top '+label(b)
+    const label=p=>winding(p.slice(1,loopEnd(p)+1))>0?'CCW':'CW';
+    alignment.dir='Lead first / Bottom '+label(nominalA)+' / Top '+label(nominalB)
    }
-   sync=synchronize(a,b,alignment.ids,alignment.leads);sa=sync.sa;sb=sync.sb;
+   sync=synchronize(a,b,alignment.ids,alignment.leads,[loopEnd(nominalA),loopEnd(nominalB)]);sa=sync.sa;sb=sync.sb;
    $('info').textContent='Plane spacing '+H+' mm  /  '+alignment.dir+(alignment.corrected?'  /  Direction corrected':'')+(swapped?'  /  Planes swapped':'');
    $('warn').textContent=alignment.ids?'Manual sync: '+anchors.length+' pairs. Check the numbered links before playing. Only selected points and endpoints are locked.':!sync.matched?
     'Corner counts differ. Use W > Manual sync points to verify matching features.':

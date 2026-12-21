@@ -104,6 +104,7 @@ Explicit cutting colors will be replaced. If you use colors to identify top, bot
 3. Select the first LINE or ARC. The cyan preview ends where the ray hits the edge.
 4. Select the remaining LINE and ARC segments of one closed profile in any order and press Enter. Including the first edge again is fine.
 5. Press Enter for Clockwise or choose Anticlockwise.
+6. Choose **Yes** for a 0.5 mm end overlap or press Enter for **No**. Use millimetre drawings. N extends the final line or arc itself by 0.5 mm past the entry without adding a vertex. An arc keeps its radius. If the next corner is closer than 0.5 mm, the extension continues past it on the same line or arc.
 
 N splits the entry edge and joins the lead and outline into one open polyline. The path returns to the entry without retracing the lead. It uses the first edge's color and layer with ByLayer linetype and lineweight. One Undo restores the original segments. Run N separately for each profile.
 

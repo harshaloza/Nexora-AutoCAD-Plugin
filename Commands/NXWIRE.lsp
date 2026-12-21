@@ -41,11 +41,17 @@
     (T (setq p (vlax-curve-getClosestPointTo e (trans (cadr pick) 1 0)))
        (list e p (vlax-curve-isClosed e)))))))
 (defun nw:xy (pt) (strcat "[" (nw:num (car pt)) "," (nw:num (cadr pt)) "]"))
-(defun nw:write (file profile / e ep len k j pieces pt a b seg)
+(defun nw:write (file profile / e ep len k j pieces pt a b seg seam)
  (setq e (car profile) ep (vlax-curve-getEndParam e) len (vlax-curve-getDistAtParam e ep))
  (write-line (strcat "{closed:" (if (caddr profile) "true" "false") ",pick:" (nw:xy (cadr profile)) ",pts:[") file)
  (if (member (cdr (assoc 0 (entget e))) '("LWPOLYLINE" "POLYLINE"))
   (progn
+   ; Sample N's entry on the extended last segment for playback only.
+   (if (and (not (caddr profile)) (>= ep 4)
+            (> (- len (vlax-curve-getDistAtParam e (1- ep))) 0.5)
+            (equal (vlax-curve-getPointAtDist e (- len 0.5))
+                   (vlax-curve-getPointAtParam e 1.0) 1e-7))
+    (setq seam (vlax-curve-getParamAtDist e (- len 0.5))))
    (setq k 0)
    (while (< k ep)
     (setq a (vlax-curve-getPointAtParam e k) b (vlax-curve-getPointAtParam e (1+ k))
@@ -53,7 +59,9 @@
           pieces (if (> (- seg (distance a b)) 1e-8) 96 1) j 0)
     (repeat pieces
      (write-line (strcat (nw:xy (vlax-curve-getPointAtParam e (+ k (/ (float j) pieces)))) ",") file)
-     (setq j (1+ j)))
+     (setq j (1+ j))
+     (if (and seam (> seam (+ k (/ (float (1- j)) pieces))) (<= seam (+ k (/ (float j) pieces))))
+      (write-line (strcat (nw:xy (vlax-curve-getPointAtParam e 1.0)) ",") file)))
     (setq k (1+ k))))
   (progn
    (setq k 0 pieces (if (= (cdr (assoc 0 (entget e))) "LINE") 1 720))
