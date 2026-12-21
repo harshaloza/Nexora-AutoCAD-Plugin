@@ -4,7 +4,7 @@ Created by **HARSHAL OZA**
 
 ## Install
 
-Use **Nexora Setup v2.0.exe** from the Installer folder. This standalone installer includes the commands, toolbar icons, dialog layouts, WireCut viewer and ribbon modules. The installer is unsigned.
+Use [Nexora-Universal-Setup-v2.0.exe](https://github.com/harshaloza/Nexora-AutoCAD-Plugin/releases/download/v2.0/Nexora-Universal-Setup-v2.0.exe) or the identical **Nexora Setup v2.0.exe** in the Installer folder. This standalone installer includes the commands, toolbar icons, dialog layouts, WireCut viewer and ribbon modules. The installer is unsigned.
 
 1. Start each full AutoCAD release once to initialize its profile. The installer requires Windows with .NET Framework 4.5 or later. AutoCAD LT, Mac and Web are outside the supported targets.
 2. Run setup under your usual Windows account. Select a detected AutoCAD release in the dropdown. Setup checks the 32-bit and 64-bit AutoCAD registry entries and looks for acad.exe.

@@ -5,7 +5,7 @@ $temp = Join-Path ([IO.Path]::GetTempPath()) ([Guid]::NewGuid().ToString())
 $payload = Join-Path $temp 'payload'
 New-Item -ItemType Directory $payload | Out-Null
 try {
-    $files = @('Nexora.lsp','Installer/Logo.png','README.md','Restore Toolbar.vbs','Docs/UserGuide.md','Docs/UniversalSetup.md','Docs/Toolbar.png','Preview\WireView.html')
+    $files = @('Nexora.lsp','Installer/Logo.png','README.md','LICENSE','Restore Toolbar.vbs','Docs/UserGuide.md','Docs/UniversalSetup.md','Docs/Toolbar.png','Preview\WireView.html')
     $files+=@(Get-ChildItem "$root/Docs/Buttons/*.png" | ForEach-Object {"Docs/Buttons/"+$_.Name})
     foreach ($folder in 'Commands','Dialogs','Icons') {
         Get-ChildItem (Join-Path $root $folder) -File -Recurse | Where-Object Extension -in '.lsp','.dcl','.bmp' |

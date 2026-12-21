@@ -10,14 +10,14 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/harshaloza/Nexora-AutoCAD-Plugin/releases/download/v1.0/Nexora-Setup.exe"><img src="https://img.shields.io/badge/Download-Nexora%20Plugin%20v1.0%20Setup.exe-00796B?style=for-the-badge&amp;logo=github&amp;logoColor=white" alt="Download Nexora Plugin v1.0 for Windows"></a>
+  <a href="https://github.com/harshaloza/Nexora-AutoCAD-Plugin/releases/download/v2.0/Nexora-Universal-Setup-v2.0.exe"><img src="https://img.shields.io/badge/Download-Nexora%20Plugin%20v2.0%20Universal%20Setup.exe-00796B?style=for-the-badge&amp;logo=github&amp;logoColor=white" alt="Download Nexora Plugin v2.0 for Windows"></a>
 </p>
 
 <p align="center">
   <a href="#installation">Installation</a> ·
   <a href="#toolbar">15 tools</a> ·
   <a href="Docs/UserGuide.md">User guide</a> ·
-  <a href="https://github.com/harshaloza/Nexora-AutoCAD-Plugin/releases/tag/v1.0">Release notes</a>
+  <a href="https://github.com/harshaloza/Nexora-AutoCAD-Plugin/releases/tag/v2.0">Release notes</a> · <a href="LICENSE">MIT License</a>
 </p>
 
 Prepare imported curves, add lead-ins, check synchronized wire travel and export annotated DXF files from one AutoCAD toolbar.
@@ -26,17 +26,17 @@ Prepare imported curves, add lead-ins, check synchronized wire travel and export
 
 [Setup and compatibility guide](Docs/UniversalSetup.md) · **HARSHAL OZA**
 
-The v2 installer targets full AutoCAD 2004–2026 on Windows. It detects installed releases and offers the same 15 tools on the classic toolbar and, from 2009, a Nexora ribbon tab. AutoCAD 2007 is the live-tested release. Other versions need validation on their respective hosts. The download above remains the published v1.0 release.
+The v2 installer targets full AutoCAD 2004–2026 on Windows. It detects installed releases and offers the same 15 tools on the classic toolbar and, from 2009, a Nexora ribbon tab. AutoCAD 2007 is the live-tested release. Other versions need validation on their respective hosts.
 
 ## Installation
 
-**Version 1.0 requirements** — Windows, full AutoCAD 2007 with Visual LISP and the CUSTOM menu, and .NET Framework 4.5 or later.
+**Requirements** — Windows, full AutoCAD and .NET Framework 4.5 or later. AutoCAD LT is excluded.
 
-1. [Download Nexora-Setup.exe](https://github.com/harshaloza/Nexora-AutoCAD-Plugin/releases/download/v1.0/Nexora-Setup.exe). The installer includes all 15 tools.
-2. Open a drawing in AutoCAD and finish any active command. Run the installer under the same Windows account and privilege level as AutoCAD.
-3. Choose **Install or repair**. Look for **Nexora Plugin** at the top of AutoCAD. The toolbar loads automatically on future starts.
+1. [Download the v2.0 universal installer](https://github.com/harshaloza/Nexora-AutoCAD-Plugin/releases/download/v2.0/Nexora-Universal-Setup-v2.0.exe). Run it under your usual Windows account.
+2. Select a detected AutoCAD release. For first installation on 2004–2012, open a drawing in that release. For 2013–2026, close AutoCAD before setup.
+3. Choose **Install or repair** and restart the selected release. Repeat for any additional versions.
 
-The installer is unsigned. Windows may display a publisher warning. The [release page](https://github.com/harshaloza/Nexora-AutoCAD-Plugin/releases/tag/v1.0) includes the SHA-256 checksum.
+The installer is unsigned. Windows may display a publisher warning. The [release page](https://github.com/harshaloza/Nexora-AutoCAD-Plugin/releases/tag/v2.0) includes the SHA-256 checksum.
 
 ## Toolbar
 
@@ -46,7 +46,7 @@ The buttons appear in toolbar order. Select a tool name for detailed instruction
 | :---: | :--- | :--- |
 | <img src="Docs/Buttons/S.png" width="36" height="36" alt="S"> | **S** · [Spline to Arcs](Docs/UserGuide.md#convert-to-arcs) | Scan the drawing and replace eligible splines with fitted circular arcs. Keep the source color and layer. |
 | <img src="Docs/Buttons/P.png" width="36" height="36" alt="P"> | **P** · [Polyline to Arcs](Docs/UserGuide.md#convert-to-arcs) | Convert dense 2D polylines with at least 100 parameter intervals into arcs. Use this for segmented imports. |
-| <img src="Docs/Buttons/D.png" width="36" height="36" alt="D"> | **D** · [Export DXF 2007](Docs/UserGuide.md#export-a-dxf) | Select curves and annotations, then choose a folder and file name for an AutoCAD 2007 DXF. |
+| <img src="Docs/Buttons/D.png" width="36" height="36" alt="D"> | **D** · [Export DXF 2007](Docs/UserGuide.md#export-a-dxf) | Export selected curves and annotations as 2007 DXF. AutoCAD 2004–2006 use 2004 DXF. |
 | <img src="Docs/Buttons/B.png" width="36" height="36" alt="B"> | **B** · [Create Boundary](Docs/UserGuide.md#pick-a-boundary) | Click inside a loop to bridge small gaps and replace the contributing lines and arcs with a closed ByLayer polyline. |
 | <img src="Docs/Buttons/X.png" width="36" height="36" alt="X"> | **X** · [Explode](Docs/UserGuide.md#separate-joined-curves) | Separate a joined polyline into individual lines and arcs with AutoCAD’s EXPLODE command. |
 | <img src="Docs/Buttons/T.png" width="36" height="36" alt="T"> | **T** · [Taper Note](Docs/UserGuide.md#taper-annotation) | Place a framed taper note with angle, height and optional straight-cut details, or choose **Thickness Only**. |
@@ -74,21 +74,21 @@ The buttons appear in toolbar order. Select a tool name for detailed instruction
 <details>
 <summary><strong>Repair, update or remove the installer copy</strong></summary>
 
-Setup manages `%LOCALAPPDATA%\Nexora\AutoCAD2007` for the current AutoCAD profile. Keep drawings and personal files outside that folder. **Install or repair** replaces the installed copy. Run the newer installer to update it.
+Select the same AutoCAD year in setup. See the [version-specific installation folders](Docs/UniversalSetup.md#installation-details). Keep drawings and personal files outside that folder. **Install or repair** replaces the installed copy. Run the newer installer to update it.
 
 Choose **Remove** to uninstall and restore any previous Nexora startup. A toolbar from an earlier manual installation may reappear.
 
 </details>
 
 <details>
-<summary><strong>Install manually from the source folder</strong></summary>
+<summary><strong>AutoCAD 2007 only · Install manually from the source folder</strong></summary>
 
 Keep the complete project together in a short local path. Open one AutoCAD 2007 drawing, press Esc twice and double-click **Restore Toolbar.vbs**. Keep that folder available and repeat setup after moving it or changing profiles.
 
 </details>
 
 <details>
-<summary><strong>Troubleshoot a missing toolbar or custom startup file</strong></summary>
+<summary><strong>AutoCAD 2007 only · Troubleshoot the classic toolbar</strong></summary>
 
 Right-click an empty toolbar area and enable **CUSTOM → Nexora Plugin**. If it is missing, save your work, close extra AutoCAD sessions and retry setup with a drawing open.
 
@@ -124,3 +124,7 @@ powershell.exe -NoProfile -File .\Installer\Build.ps1
 ~~~
 
 </details>
+
+## License
+
+Copyright © 2026 HARSHAL OZA. Distributed under the [MIT License](LICENSE).
