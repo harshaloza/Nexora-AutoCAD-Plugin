@@ -2,12 +2,14 @@
 
 Created by **HARSHAL OZA**
 
+[![Download Nexora Plugin v1.0 Setup.exe](https://img.shields.io/badge/Download-Nexora%20Plugin%20v1.0%20Setup.exe-00796B?style=for-the-badge&logo=github&logoColor=white)](https://github.com/harshaloza/Nexora-AutoCAD-Plugin/releases/download/v1.0/Nexora-Setup.exe)
+
 AutoCAD 2007 for Windows. The **Nexora Plugin** toolbar appears at the top of AutoCAD with fifteen buttons.
 
 ## Windows installer
 
-1. Copy **Nexora Setup.exe** from the Installer folder to the target PC. Only the EXE is needed. Use Windows with full AutoCAD 2007, Visual LISP, the CUSTOM menu and .NET Framework 4.5 or later.
-2. Double-click **Nexora Setup.exe** and choose **Install or repair**. Use the same Windows account and privilege level as AutoCAD. Setup starts AutoCAD if needed. If startup fails, open AutoCAD yourself, wait for a drawing, press Esc twice and retry.
+1. Click the download button above to save **Nexora-Setup.exe**. Only the EXE is needed. Use Windows with full AutoCAD 2007, Visual LISP, the CUSTOM menu and .NET Framework 4.5 or later.
+2. Double-click **Nexora-Setup.exe** and choose **Install or repair**. Use the same Windows account and privilege level as AutoCAD. Setup starts AutoCAD if needed. If startup fails, open AutoCAD yourself, wait for a drawing, press Esc twice and retry.
 3. Look for the 15-button **Nexora Plugin** toolbar at the top. Restart AutoCAD to check automatic loading. Keep the EXE for updates, repairs and removal.
 
 Setup installs to %LOCALAPPDATA%\Nexora\AutoCAD2007 for the current AutoCAD profile. Keep your drawings and custom files outside this managed folder. Running setup again replaces the installed copy. Run the latest installer after changing the source code. The EXE is unsigned.
