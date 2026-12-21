@@ -52,7 +52,7 @@
  (abs total))
 (defun nb:locked (layer)
  (/= 0 (logand 4 (cdr (assoc 70 (tblsearch "LAYER" layer))))))
-(defun nb:replace (chain verts elev bridges / *error* doc layer ids r id old out data erased ok active)
+(defun nb:replace (chain verts elev bridges / *error* doc layer ids r id old out data obj erased ok active)
  (defun *error* (msg)
   (if active
    (progn
@@ -71,12 +71,17 @@
    (setq active T)
    (setq ok
     (and (entmake (append (list '(0 . "LWPOLYLINE") '(100 . "AcDbEntity")
-           (cons 8 layer) '(100 . "AcDbPolyline") (cons 90 (length chain))
+           (cons 8 layer) '(62 . 256) '(6 . "BYLAYER") '(370 . -1)
+           '(100 . "AcDbPolyline") (cons 90 (length chain))
            '(70 . 1) (cons 38 elev)) verts))
          (not (eq old (entlast)))
          (setq out (entlast) data (entget out))
          (= "LWPOLYLINE" (cdr (assoc 0 data)))
          (= (length chain) (cdr (assoc 90 data)))
+         (setq obj (vlax-ename->vla-object out))
+         (= 256 (vla-get-Color obj))
+         (= "BYLAYER" (strcase (vla-get-Linetype obj)))
+         (= -1 (vla-get-Lineweight obj))
          (vlax-curve-isClosed out)
          (> (vlax-curve-getArea out) 0.0)))
    (foreach id ids
@@ -89,7 +94,7 @@
      (vla-EndUndoMark doc)
      (setq active nil)
      (sssetfirst nil (ssadd out))
-     (prompt (strcat "\nClosed polyline created. Source curves removed: "
+     (prompt (strcat "\nClosed ByLayer polyline created. Source curves removed: "
                      (itoa (length erased)) ". Gaps bridged: " (itoa bridges))))
     (*error* "Could not replace the source curves.")))))
 (defun nb:trace (p / ss i r pool start lastpt chain next closed best area size verts a h bridges)

@@ -50,6 +50,9 @@ public class NexoraIcons {
     case 'E':a=violet;
      L(a,2,3,5,10,5,18,16,21,16);Dot(white,10,5,2);
      L(white,2.8f,11,13,20,4);Dot(a,20,4,1.7f);break;
+    case 'L':
+     L(mint,2,4,6,13,2,22,6,13,10,4,6);
+     L(blue,2,5,11,13,15,22,11);L(white,2,11,19,13,20,22,16);break;
     case 'K':a=red;
      Arc(a,13,11,7,-22,314);L(a,2,16,4.6f,19,1.8f,22,5,19.5f,8.4f);L(white,1.6f,13,11,20,4);break;
    }
@@ -59,7 +62,7 @@ public class NexoraIcons {
   return img;
  }
  public static void Make(string root,string[] labels){
-  string keys="SPDBXTAWEK";
+  string keys="SPDBXTAWEKL";
   Bitmap sheet=new Bitmap(970,412);
   using(Graphics board=Graphics.FromImage(sheet)){
    board.Clear(C("F3F6FA"));g=board;g.TextRenderingHint=TextRenderingHint.AntiAliasGridFit;
@@ -90,5 +93,6 @@ $labels = @(
 'WireCut Preview|Simulate wire movement'
 'Edit Polyline|Run native PEDIT'
 'Circle and Tab|Yellow circle PEDIT or red tab'
+'Set ByLayer|Reset curve display properties'
 )
 [NexoraIcons]::Make((Get-Location).Path,$labels)

@@ -59,7 +59,7 @@ Select one or more polylines and click the red **X**. Alternatively, click X, se
 
 ## Pick a boundary
 
-Click the purple **B**, then click inside an outline made from connected LINE and ARC entities. The new closed polyline appears on the current layer, selected over the original curves. The command line reports how many straight gap segments were added. After verifying the closed polyline, B removes only the lines and arcs used for that boundary. Other geometry stays in place. Locked source or current layers prevent replacement. Use Undo immediately to restore the originals.
+Click the purple **B**, then click inside an outline made from connected LINE and ARC entities. B selects the new closed polyline on the current layer. Its color, linetype and lineweight are automatically set to ByLayer, even when the drawing has explicit property overrides. The command line reports how many straight gap segments were added. After verifying the closed polyline, B removes only the lines and arcs used for that boundary. Other geometry stays in place. Locked source or current layers prevent replacement. Use Undo immediately to restore the originals.
 
 B follows endpoints in the current space, skipping off and globally frozen layers. It chooses the smallest enclosing loop it finds. The default gap limit is 0.05 drawing units (0.05 mm for millimetre drawings). Inspect the result near closely spaced ends. Use simple horizontal outlines. Intersections without endpoints, branching networks, block contents, existing polylines and splines are outside this tool's scope.
 
@@ -76,6 +76,12 @@ If S finds no splines in an imported DXF, check Properties. P handles 2D polylin
 3. Check the command line for the saved path. Use a different name from the open drawing.
 
 D exports lines, arcs, circles, ellipses, splines, helices and ordinary polylines. Blocks, text and meshes are excluded. D leaves the source geometry unchanged. To export converted arcs, convert first and then select the new arcs.
+
+## L - Set ByLayer
+
+Select curves and click **L**, or click **L** first, select curves and press Enter. Each curve inherits color, linetype and lineweight from its existing layer. The command skips locked layers and ignores text, blocks and meshes. It preserves polyline width and 3D thickness. One Undo restores the batch.
+
+Explicit cutting colors will be replaced. If you use colors to identify top, bottom or straight cuts, check the layer colors before applying L.
 
 ## K - Circle and Tab
 

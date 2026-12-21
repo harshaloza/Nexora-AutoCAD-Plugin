@@ -1,13 +1,13 @@
 # Nexora Plugin
 
-AutoCAD 2007 for Windows. The **Nexora Plugin** toolbar appears at the top of AutoCAD with ten buttons.
+AutoCAD 2007 for Windows. The **Nexora Plugin** toolbar appears at the top of AutoCAD with eleven buttons.
 
 ## First-time setup or repair
 
 1. Keep the complete project folder and its subfolders together. On this PC the folder is **D:\MY PROJECT\Nexora Plugin**.
 2. Open AutoCAD 2007 and wait until a drawing is open. Press Esc twice to finish any active command.
 3. In File Explorer, double-click **Restore Toolbar.vbs** once.
-4. Look for **S**, **P**, **D**, **B**, **X**, **T**, **A**, **W**, **E** and **K** at the top. The toolbar loads automatically on future starts. No APPLOAD or typing is needed.
+4. Look for **S**, **P**, **D**, **B**, **X**, **T**, **A**, **W**, **E**, **K** and **L** at the top. The toolbar loads automatically on future starts. No APPLOAD or typing is needed.
 
 Repeat setup after moving the folder or changing AutoCAD profiles. Keep the folder available when AutoCAD starts.
 
@@ -19,7 +19,7 @@ Repeat setup after moving the folder or changing AutoCAD profiles. Keep the fold
 | --- | --- | --- |
 | **S** - Spline to Arcs | Replace splines with circular arcs | Nothing. Processes the drawing. |
 | **P** - Polyline to Arcs | Replace dense 2D polylines with arcs | Nothing. Processes the drawing. |
-| **B** - Create Boundary | Replace lines and arcs with a closed polyline | Click inside the loop. |
+| **B** - Create Boundary | Replace lines and arcs with a closed ByLayer polyline | Click inside the loop. |
 | **D** - Export DXF 2007 | Save selected curves as an AutoCAD 2007 DXF | Select just the curves to export. |
 | **X** - Explode | Explode joined curves into separate segments | Select the polylines to separate. |
 | **T** - Taper Note | Add a framed taper note | Enter the values and pick the center. |
@@ -27,6 +27,7 @@ Repeat setup after moving the folder or changing AutoCAD profiles. Keep the fold
 | **W** - WireCut Preview | Animated WireCut preview | Pick one profile or a bottom/top pair. |
 | **E** - Edit Polyline | Native PEDIT | Select the profile to edit, join or close. |
 | **K** - Circle and Tab | Yellow circle or red tab | Choose Normal, Square or Round, select Clockwise or Anticlockwise, check the green preview arrows and click **Create Profile**. Width and length apply to tabs. |
+| **L** - Set ByLayer | Color, linetype and lineweight | Select curves and click L to inherit all three from their existing layers. |
 
 [Open the user guide](Docs/UserGuide.md) for detailed instructions, WireCut preview settings and manual sync points.
 
