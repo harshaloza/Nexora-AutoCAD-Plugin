@@ -33,7 +33,7 @@ try {
     $zip = Join-Path $temp 'plugin.zip'
     [IO.Compression.ZipFile]::CreateFromDirectory($payload,$zip)
     $compiler = "$env:WINDIR\Microsoft.NET\Framework\v4.0.30319\csc.exe"
-    $out = Join-Path $PSScriptRoot 'Nexora Setup v2.0.exe'
+    $out = Join-Path $PSScriptRoot 'Nexora Setup v2.0.1.exe'
     & $compiler /nologo /target:winexe /platform:x86 /optimize+ "/win32icon:$PSScriptRoot\Nexora.ico" "/resource:$PSScriptRoot\Logo.png,Logo.png" /r:System.IO.Compression.dll /r:System.IO.Compression.FileSystem.dll "/resource:$zip,plugin.zip" /r:System.Xml.Linq.dll "/out:$out" "$PSScriptRoot\Release.cs" "$PSScriptRoot\Setup.cs"
     if ($LASTEXITCODE) { throw 'Installer compilation failed' }
     Write-Output "Built $out with 15 commands and 18 release-specific ribbon modules"

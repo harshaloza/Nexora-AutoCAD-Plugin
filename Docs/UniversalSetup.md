@@ -1,13 +1,13 @@
-# Nexora Plugin 2.0 for Windows
+# Nexora Plugin 2.0.1 for Windows
 
 Created by **HARSHAL OZA**
 
 ## Install
 
-Use [Nexora-Universal-Setup-v2.0.exe](https://github.com/harshaloza/Nexora-AutoCAD-Plugin/releases/download/v2.0/Nexora-Universal-Setup-v2.0.exe) or the identical **Nexora Setup v2.0.exe** in the Installer folder. This standalone installer includes the commands, toolbar icons, dialog layouts, WireCut viewer and ribbon modules. The installer is unsigned.
+Use [Nexora-Universal-Setup-v2.0.1.exe](https://github.com/harshaloza/Nexora-AutoCAD-Plugin/releases/download/v2.0.1/Nexora-Universal-Setup-v2.0.1.exe) or the identical **Nexora Setup v2.0.1.exe** in the Installer folder. This standalone installer includes the commands, toolbar icons, dialog layouts, WireCut viewer and ribbon modules. The installer is unsigned.
 
 1. Start each full AutoCAD release once to initialize its profile. The installer requires Windows with .NET Framework 4.5 or later. AutoCAD LT, Mac and Web are outside the supported targets.
-2. Run setup under your usual Windows account. Select a detected AutoCAD release in the dropdown. Setup checks the 32-bit and 64-bit AutoCAD registry entries and looks for acad.exe.
+2. Run setup under your usual Windows account. Select a detected AutoCAD release in the dropdown. If setup asks you to open AutoCAD, wait for the command prompt and retry. Setup checks the 32-bit and 64-bit AutoCAD registry entries and looks for acad.exe.
 3. Follow the instructions shown for the selected release and click **Install or repair**. Repeat for additional versions.
 4. Restart the selected AutoCAD release. On a ribbon workspace, look for the **Nexora** tab. If the ribbon is hidden, enter `RIBBON`. The **Nexora Plugin** classic toolbar is also available.
 

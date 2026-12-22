@@ -13,11 +13,11 @@ using System.Threading;
 [assembly: AssemblyCopyright("Copyright \u00a9 HARSHAL OZA")]
 [assembly: AssemblyTitle("Nexora Plugin Setup")]
 [assembly: AssemblyProduct("Nexora Plugin for AutoCAD 2004-2026")]
-[assembly: AssemblyVersion("2.0.0.0")]
+[assembly: AssemblyVersion("2.0.1.0")]
 
 class Setup {
     const string Marker = "; Nexora Plugin startup v1";
-    const string Title = "Nexora Plugin Setup 2.0";
+    const string Title = "Nexora Plugin Setup 2.0.1";
 
     internal static string Command(string folder) {
         string p = folder.Replace('\\','/');
@@ -112,10 +112,8 @@ class Setup {
         dynamic cad;
         try { cad = Marshal.GetActiveObject(Prog); }
         catch (COMException) {
-            Type type = Type.GetTypeFromProgID(Prog);
-            if (type == null) throw new Exception("Open the selected full AutoCAD release with a drawing and retry.");
-            cad = Activator.CreateInstance(type);
-            cad.Visible = true;
+            // Launching a legacy COM server can stall for minutes on startup.
+            throw new Exception("Open AutoCAD "+target.Year+" with a drawing first. Wait for the command prompt, then retry with the same Windows privileges.");
         }
         target.CheckHost((string)cad.Version);
         if (!cad.GetAcadState().IsQuiescent || cad.Documents.Count == 0)
@@ -154,7 +152,7 @@ class Setup {
             if (!first) return;
             var form = new Form { Text=Title, ClientSize=new Size(510,337), StartPosition=FormStartPosition.CenterScreen,
                 FormBorderStyle=FormBorderStyle.FixedDialog, MaximizeBox=false, Font=new Font("Segoe UI",10), BackColor=Color.White };
-            var header = new Label { Text="Nexora Plugin  v2.0", Font=new Font("Segoe UI",18,FontStyle.Bold), ForeColor=Color.FromArgb(18,70,95), Bounds=new Rectangle(96,15,370,40) };
+            var header = new Label { Text="Nexora Plugin  v2.0.1", Font=new Font("Segoe UI",18,FontStyle.Bold), ForeColor=Color.FromArgb(18,70,95), Bounds=new Rectangle(96,15,370,40) };
             form.Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath);
             var logo = new PictureBox { Image=Image.FromStream(Assembly.GetExecutingAssembly().GetManifestResourceStream("Logo.png")), Bounds=new Rectangle(24,17,64,64) };
             var credit = new Label { Text="Created by HARSHAL OZA", Font=new Font("Segoe UI",10,FontStyle.Bold), ForeColor=Color.FromArgb(0,103,119), Bounds=new Rectangle(99,55,350,27) };
@@ -177,19 +175,48 @@ class Setup {
             install.Enabled=remove.Enabled=list.Items.Count>0;
             form.AcceptButton=install; form.CancelButton=close;
             close.Click += delegate { form.Close(); };
+            bool running=false;
+            form.FormClosing += delegate(object sender,FormClosingEventArgs e) { if(running) e.Cancel=true; };
+            var progress=new ProgressBar { Bounds=new Rectangle(24,246,458,12), Style=ProgressBarStyle.Marquee, Visible=false };
+            form.Controls.Add(progress);
+            progress.BringToFront();
+            var timer=new System.Windows.Forms.Timer { Interval=8000 };
+            timer.Tick+=delegate {
+                timer.Stop();
+                info.Text="Still waiting for AutoCAD or file access. Check AutoCAD for an open prompt or dialog and finish any active command.";
+            };
             EventHandler action = delegate(object sender,EventArgs args) {
                 bool uninstall = sender == remove;
                 if (uninstall && MessageBox.Show(form,"Remove the installed copy and restore the previous Nexora startup if present?",Title,MessageBoxButtons.YesNo) != DialogResult.Yes) return;
-                form.UseWaitCursor=true;
-                install.Enabled=remove.Enabled=false;
-                try {
-                    var target=(Release)list.SelectedItem;
-                    Run(uninstall,target);
-                    MessageBox.Show(form,uninstall ? "Nexora installation removed." : "Nexora installed for AutoCAD "+target.Year+". Restart that release to load the tools.",Title);
-                    form.Close();
-                } catch (Exception ex) {
-                    MessageBox.Show(form,ex.Message+"\n\nCheck the selected version and retry.",Title,MessageBoxButtons.OK,MessageBoxIcon.Warning);
-                } finally { form.UseWaitCursor=false; install.Enabled=remove.Enabled=true; }
+                if(running) return;
+                var target=(Release)list.SelectedItem;
+                string instructions=info.Text;
+                info.Text=(uninstall ? "Removing" : "Installing")+" Nexora for AutoCAD "+target.Year+"...";
+                running=true;
+                install.Enabled=remove.Enabled=list.Enabled=close.Enabled=false;
+                progress.Visible=true;
+                timer.Start();
+                // Keep AutoCAD COM calls on one STA, separate from the WinForms message loop.
+                var worker=new Thread(new ThreadStart(delegate {
+                    string error=null;
+                    try { Run(uninstall,target); }
+                    catch(Exception ex) { error=ex.Message; }
+                    form.BeginInvoke(new Action(delegate {
+                        timer.Stop();
+                        progress.Visible=false;
+                        info.Text=instructions;
+                        running=false;
+                        install.Enabled=remove.Enabled=list.Enabled=close.Enabled=true;
+                        if(error!=null) {
+                            MessageBox.Show(form,error,Title,MessageBoxButtons.OK,MessageBoxIcon.Warning);
+                            return;
+                        }
+                        MessageBox.Show(form,uninstall ? "Nexora installation removed." : "Nexora installed for AutoCAD "+target.Year+". Restart that release to load the tools.",Title);
+                        form.Close();
+                    }));
+                }));
+                worker.SetApartmentState(ApartmentState.STA);
+                worker.Start();
             };
             install.Click+=action; remove.Click+=action;
             Application.Run(form);
