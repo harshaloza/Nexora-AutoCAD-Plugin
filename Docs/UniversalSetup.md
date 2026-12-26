@@ -32,6 +32,12 @@ The [legacy release](https://github.com/harshaloza/Nexora-AutoCAD-Plugin/release
 
 Windows 7 normally includes .NET Framework 3.5.1. If it is turned off, enable it under **Control Panel → Programs → Turn Windows features on or off**.
 
+### Windows XP (32-bit) with AutoCAD 2004 or 2007
+
+Install Windows XP SP3 and the full offline package of .NET Framework 3.5 SP1, then use the .NET 3.5 setup. The universal setup cannot run on XP. Copy the installer from a newer PC if the XP browser cannot open GitHub.
+
+**W · WireCut Preview is not available on XP** because it needs a current web browser. The other 14 tools are intended to work. This combination has not been tested on a real XP PC, so try the tools on a copy of a drawing first.
+
 ## Ribbon panels
 
 | Panel | Tools |
