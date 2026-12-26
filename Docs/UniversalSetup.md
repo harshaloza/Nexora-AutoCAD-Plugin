@@ -58,13 +58,9 @@ Use Windows PowerShell 5.1, .NET Framework 3.5 and 4.x compilers with WPF refere
 ~~~powershell
 powershell.exe -NoProfile -File .\Installer\Build.ps1
 powershell.exe -NoProfile -File .\Installer\TestPackages.ps1
-~~~
-
-For the legacy installers, which also need .NET Framework 3.5 enabled for testing:
-
-~~~powershell
-powershell.exe -NoProfile -File .\Installer\Build.ps1 -Legacy
 powershell.exe -NoProfile -File .\Installer\TestLegacy.ps1
 ~~~
+
+One build creates three installers in the Installer folder: `Nexora Setup v2.0.1 (.NET 3.5).exe`, `Nexora Setup v2.0.1 (.NET 4.0).exe` and the universal `Nexora Setup v2.0.1.exe`. Each runs on 32-bit and 64-bit Windows. The ribbon modules support 32-bit and 64-bit AutoCAD. TestLegacy.ps1 needs .NET Framework 3.5 enabled.
 
 The package tests use temporary directories and leave the active AutoCAD profile alone. They do not launch every AutoCAD version.

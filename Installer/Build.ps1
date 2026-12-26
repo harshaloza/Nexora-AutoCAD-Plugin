@@ -1,5 +1,5 @@
-# -Legacy builds the .NET 3.5 and 4.0 installers for older Windows PCs instead of the universal one.
-param([switch]$Legacy)
+# Builds all three installers: .NET 3.5, .NET 4.0 and universal (.NET 4.5+).
+# Each is a 32-bit program, so it runs on both 32-bit and 64-bit Windows.
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 $root = Split-Path $PSScriptRoot
@@ -35,7 +35,7 @@ try {
     $zip = Join-Path $temp 'plugin.zip'
     [IO.Compression.ZipFile]::CreateFromDirectory($payload,$zip)
     $sources = 'Compat.cs','Release.cs','Setup.cs' | ForEach-Object { "$PSScriptRoot\$_" }
-    foreach ($target in $(if ($Legacy) { '3.5','4.0' } else { 'Universal' })) {
+    foreach ($target in '3.5','4.0','Universal') {
         $suffix = if ($target -eq 'Universal') { '' } else { " (.NET $target)" }
         $out = Join-Path $PSScriptRoot "Nexora Setup v2.0.1$suffix.exe"
         $clr = if ($target -eq '3.5') { 'v3.5' } else { 'v4.0.30319' }
