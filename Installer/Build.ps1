@@ -1,3 +1,5 @@
+# -Legacy builds the .NET 3.5 and 4.0 installers for older Windows PCs instead of the universal one.
+param([switch]$Legacy)
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 $root = Split-Path $PSScriptRoot
@@ -32,11 +34,23 @@ try {
     & "$PSScriptRoot/BuildRibbon.ps1" -Output $payload
     $zip = Join-Path $temp 'plugin.zip'
     [IO.Compression.ZipFile]::CreateFromDirectory($payload,$zip)
-    $compiler = "$env:WINDIR\Microsoft.NET\Framework\v4.0.30319\csc.exe"
-    $out = Join-Path $PSScriptRoot 'Nexora Setup v2.0.1.exe'
-    & $compiler /nologo /target:winexe /platform:x86 /optimize+ "/win32icon:$PSScriptRoot\Nexora.ico" "/resource:$PSScriptRoot\Logo.png,Logo.png" /r:System.IO.Compression.dll /r:System.IO.Compression.FileSystem.dll "/resource:$zip,plugin.zip" /r:System.Xml.Linq.dll "/out:$out" "$PSScriptRoot\Release.cs" "$PSScriptRoot\Setup.cs"
-    if ($LASTEXITCODE) { throw 'Installer compilation failed' }
-    Write-Output "Built $out with 15 commands and 18 release-specific ribbon modules"
+    $sources = 'Compat.cs','Release.cs','Setup.cs' | ForEach-Object { "$PSScriptRoot\$_" }
+    foreach ($target in $(if ($Legacy) { '3.5','4.0' } else { 'Universal' })) {
+        $suffix = if ($target -eq 'Universal') { '' } else { " (.NET $target)" }
+        $out = Join-Path $PSScriptRoot "Nexora Setup v2.0.1$suffix.exe"
+        $clr = if ($target -eq '3.5') { 'v3.5' } else { 'v4.0.30319' }
+        $argsList = @('/nologo','/target:winexe','/platform:x86','/optimize+',"/win32icon:$PSScriptRoot\Nexora.ico",
+            "/resource:$PSScriptRoot\Logo.png,Logo.png","/resource:$zip,plugin.zip","/out:$out") + $sources
+        $names = 'System','System.Core','System.Drawing','System.Windows.Forms','System.Xml','System.Xml.Linq'
+        if ($target -eq '4.0') {
+            # Compile against the real 4.0 API, not the 4.5+ assemblies that replace it on this PC.
+            $refs = & "$PSScriptRoot/References.ps1" -Net40
+            $argsList += @('/noconfig','/nostdlib',"/r:$refs\mscorlib.dll") + @($names | ForEach-Object { "/r:$refs\$_.dll" })
+        } else { $argsList += $names | ForEach-Object { "/r:$_.dll" } }
+        & "$env:WINDIR\Microsoft.NET\Framework\$clr\csc.exe" @argsList
+        if ($LASTEXITCODE) { throw "Installer compilation failed for $target" }
+        Write-Output "Built $out with 15 commands and 18 release-specific ribbon modules"
+    }
 } finally {
     if ($temp -and (Test-Path -LiteralPath $temp)) { Remove-Item -Recurse -Force -LiteralPath $temp }
 }

@@ -32,7 +32,13 @@ The v2 installer targets full AutoCAD 2004–2026 on Windows. It detects install
 
 ## Installation
 
-**Requirements** — Windows, full AutoCAD and .NET Framework 4.5 or later. AutoCAD LT is excluded.
+**Requirements** — Windows and full AutoCAD. AutoCAD LT is excluded. Choose the installer that matches the PC. All three contain the same tools.
+
+| Windows on the target PC | Installer |
+| --- | --- |
+| Windows 7, or the error "you first must install .NET Framework v4.0.30319" | [.NET 3.5 setup](https://github.com/harshaloza/Nexora-AutoCAD-Plugin/releases/download/v2.0.1-legacy/Nexora-Setup-v2.0.1-NET3.5.exe) |
+| .NET Framework 4.0 installed, but not 4.5 or later | [.NET 4.0 setup](https://github.com/harshaloza/Nexora-AutoCAD-Plugin/releases/download/v2.0.1-legacy/Nexora-Setup-v2.0.1-NET4.0.exe) |
+| Windows 8, 10 or 11, or any PC with .NET Framework 4.5 or later | [Universal setup](https://github.com/harshaloza/Nexora-AutoCAD-Plugin/releases/download/v2.0.1/Nexora-Universal-Setup-v2.0.1.exe) |
 
 1. [Download the v2.0.1 universal installer](https://github.com/harshaloza/Nexora-AutoCAD-Plugin/releases/download/v2.0.1/Nexora-Universal-Setup-v2.0.1.exe). Run it under your usual Windows account.
 2. Select a detected AutoCAD release. For first installation on 2004–2012, open a drawing in that release. For 2013–2026, close AutoCAD before setup.

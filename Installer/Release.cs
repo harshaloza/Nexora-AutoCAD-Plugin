@@ -3,7 +3,6 @@ using System.IO;
 using System.Collections.Generic;
 
 using System.Text;
-using Microsoft.Win32;
 using System.Xml.Linq;
 
 internal sealed class Release {
@@ -28,9 +27,9 @@ internal sealed class Release {
         get {
             return Bundle
                 ? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
-                               "Autodesk","ApplicationPlugins","Nexora"+Year+".bundle")
+                               @"Autodesk\ApplicationPlugins\Nexora"+Year+".bundle")
                 : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-                               "Nexora","AutoCAD"+Year);
+                               @"Nexora\AutoCAD"+Year);
         }
     }
     internal Release(int year) { Year=year; }
@@ -48,20 +47,18 @@ internal sealed class Release {
         return results;
     }
     static bool Registered(string version) {
-        foreach (var view in new[]{RegistryView.Registry64,RegistryView.Registry32}) {
-            if(view==RegistryView.Registry64 && !Environment.Is64BitOperatingSystem) continue;
-            using(var machine=RegistryKey.OpenBaseKey(RegistryHive.LocalMachine,view))
-            using(var key=machine.OpenSubKey(@"SOFTWARE\Autodesk\AutoCAD\R"+version)) {
+        string path=@"SOFTWARE\Autodesk\AutoCAD\R"+version;
+        foreach(bool wow64 in new[]{true,false})
+            using(var key=MachineKey.Open(path,wow64)) {
                 if(key==null) continue;
-                foreach(string name in key.GetSubKeyNames()) {
+                foreach(string name in key.SubKeys()) {
                     if(!name.StartsWith("ACAD-",StringComparison.OrdinalIgnoreCase)) continue;
-                    using(var product=key.OpenSubKey(name)) {
-                        string dir=product==null ? null : product.GetValue("AcadLocation") as string;
+                    using(var product=MachineKey.Open(path+"\\"+name,wow64)) {
+                        string dir=product==null ? null : product.Text("AcadLocation");
                         if(!String.IsNullOrEmpty(dir) && File.Exists(Path.Combine(dir,"acad.exe"))) return true;
                     }
                 }
             }
-        }
         return false;
     }
     internal void CheckHost(string version) {

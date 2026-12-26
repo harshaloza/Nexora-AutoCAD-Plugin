@@ -1,6 +1,5 @@
 using System;
 using System.IO;
-using System.IO.Compression;
 using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Text;
@@ -68,8 +67,7 @@ class Setup {
         bool installed = false, saved = false, changed = false;
         try {
             if (!remove) {
-                using (var stream = Assembly.GetExecutingAssembly().GetManifestResourceStream("plugin.zip"))
-                using (var zip = new ZipArchive(stream)) zip.ExtractToDirectory(stage);
+                Payload.Extract(stage);
                 release.Prepare(stage,root);
                 File.WriteAllText(Path.Combine(stage,".nexora-profile"),hook);
                 if (!ours && prior != null) { Write(backup,prior); saved = true; }
@@ -109,38 +107,40 @@ class Setup {
             return;
         }
         string Prog=target.Prog;
-        dynamic cad;
+        object cad;
         try { cad = Marshal.GetActiveObject(Prog); }
         catch (COMException) {
             // Launching a legacy COM server can stall for minutes on startup.
             throw new Exception("Open AutoCAD "+target.Year+" with a drawing first. Wait for the command prompt, then retry with the same Windows privileges.");
         }
-        target.CheckHost((string)cad.Version);
-        if (!cad.GetAcadState().IsQuiescent || cad.Documents.Count == 0)
+        target.CheckHost((string)Com.Get(cad,"Version"));
+        if (!(bool)Com.Get(Com.Get(cad,"GetAcadState"),"IsQuiescent") || (int)Com.Get(Com.Get(cad,"Documents"),"Count") == 0)
             throw new Exception("Open a drawing, finish any active command and retry.");
-        dynamic group=null;
-        foreach(dynamic candidate in cad.MenuGroups)
-            if(candidate.Name=="CUSTOM" || candidate.Name=="NEXORALEGACY") { group=candidate; break; }
+        object group=null;
+        foreach(object candidate in Com.Each(cad,"MenuGroups")) {
+            string name=(string)Com.Get(candidate,"Name");
+            if(name=="CUSTOM" || name=="NEXORALEGACY") { group=candidate; break; }
+        }
         if(group==null) {
             if(remove) throw new Exception("Open the AutoCAD profile used for installation.");
-            string folder=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"Nexora","Menus",target.Year.ToString());
+            string folder=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),@"Nexora\Menus\"+target.Year);
             Directory.CreateDirectory(folder);
             string partial=Path.Combine(folder,"NexoraLegacy.mns");
             if(!File.Exists(partial)) File.WriteAllText(partial,"***MENUGROUP=NEXORALEGACY\r\n***TOOLBARS\r\n",Encoding.ASCII);
-            group=cad.MenuGroups.Load(partial);
+            group=Com.Get(Com.Get(cad,"MenuGroups"),"Load",partial);
         }
-        string menu = group.MenuFileName;
+        string menu = (string)Com.Get(group,"MenuFileName");
         string hook = Path.ChangeExtension(menu,".mnl");
 
         Change(root,hook,remove,delegate(string path) {
             if (path == null) {
-                foreach (dynamic bar in group.Toolbars)
-                    if (bar.Name == "Nexora Plugin") { bar.Delete(); break; }
+                foreach (object bar in Com.Each(group,"Toolbars"))
+                    if ((string)Com.Get(bar,"Name") == "Nexora Plugin") { Com.Get(bar,"Delete"); break; }
                 return;
             }
-            cad.ActiveDocument.SendCommand(Command(path)+"\r");
-            dynamic toolbar = group.Toolbars.Item("Nexora Plugin");
-            if (toolbar.Count < 15 || !((string)toolbar.Item("R - Resize").Macro).Contains(path.Replace('\\','/')))
+            Com.Get(Com.Get(cad,"ActiveDocument"),"SendCommand",Command(path)+"\r");
+            object toolbar = Com.Get(Com.Get(group,"Toolbars"),"Item","Nexora Plugin");
+            if ((int)Com.Get(toolbar,"Count") < 15 || !((string)Com.Get(Com.Get(toolbar,"Item","R - Resize"),"Macro")).Contains(path.Replace('\\','/')))
                 throw new Exception("Toolbar verification failed. Restart AutoCAD and retry.");
         },target);
     }
