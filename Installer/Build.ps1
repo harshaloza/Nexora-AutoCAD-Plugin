@@ -37,7 +37,7 @@ try {
     $sources = 'Compat.cs','Release.cs','Setup.cs' | ForEach-Object { "$PSScriptRoot\$_" }
     foreach ($target in '3.5','4.0','Universal') {
         $suffix = if ($target -eq 'Universal') { '' } else { " (.NET $target)" }
-        $out = Join-Path $PSScriptRoot "Nexora Setup v2.0.1$suffix.exe"
+        $out = Join-Path $PSScriptRoot "Nexora Setup v2.0.2$suffix.exe"
         $clr = if ($target -eq '3.5') { 'v3.5' } else { 'v4.0.30319' }
         $argsList = @('/nologo','/target:winexe','/platform:x86','/optimize+',"/win32icon:$PSScriptRoot\Nexora.ico",
             "/resource:$PSScriptRoot\Logo.png,Logo.png","/resource:$zip,plugin.zip","/out:$out") + $sources

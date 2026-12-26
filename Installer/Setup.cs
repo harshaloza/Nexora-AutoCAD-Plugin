@@ -12,11 +12,11 @@ using System.Threading;
 [assembly: AssemblyCopyright("Copyright \u00a9 HARSHAL OZA")]
 [assembly: AssemblyTitle("Nexora Plugin Setup")]
 [assembly: AssemblyProduct("Nexora Plugin for AutoCAD 2004-2026")]
-[assembly: AssemblyVersion("2.0.1.0")]
+[assembly: AssemblyVersion("2.0.2.0")]
 
 class Setup {
     const string Marker = "; Nexora Plugin startup v1";
-    const string Title = "Nexora Plugin Setup 2.0.1";
+    const string Title = "Nexora Plugin Setup 2.0.2";
 
     internal static string Command(string folder) {
         string p = folder.Replace('\\','/');
@@ -152,7 +152,7 @@ class Setup {
             if (!first) return;
             var form = new Form { Text=Title, ClientSize=new Size(510,337), StartPosition=FormStartPosition.CenterScreen,
                 FormBorderStyle=FormBorderStyle.FixedDialog, MaximizeBox=false, Font=new Font("Segoe UI",10), BackColor=Color.White };
-            var header = new Label { Text="Nexora Plugin  v2.0.1", Font=new Font("Segoe UI",18,FontStyle.Bold), ForeColor=Color.FromArgb(18,70,95), Bounds=new Rectangle(96,15,370,40) };
+            var header = new Label { Text="Nexora Plugin  v2.0.2", Font=new Font("Segoe UI",18,FontStyle.Bold), ForeColor=Color.FromArgb(18,70,95), Bounds=new Rectangle(96,15,370,40) };
             form.Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath);
             var logo = new PictureBox { Image=Image.FromStream(Assembly.GetExecutingAssembly().GetManifestResourceStream("Logo.png")), Bounds=new Rectangle(24,17,64,64) };
             var credit = new Label { Text="Created by HARSHAL OZA", Font=new Font("Segoe UI",10,FontStyle.Bold), ForeColor=Color.FromArgb(0,103,119), Bounds=new Rectangle(99,55,350,27) };

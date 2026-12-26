@@ -9,7 +9,7 @@ try {
     foreach($case in @('3.5','v3.5','v2.0.50727','3.5.0.0'),@('4.0','v4.0.30319','v4.0.30319','4.0.0.0')) {
         $framework,$compiler,$runtime,$highest=$case
         if($Only -and $Only -ne $framework){continue}
-        $exe=Join-Path $PSScriptRoot "Nexora Setup v2.0.1 (.NET $framework).exe"
+        $exe=Join-Path $PSScriptRoot "Nexora Setup v2.0.2 (.NET $framework).exe"
         $resource=[Reflection.Assembly]::Load([IO.File]::ReadAllBytes($exe)).GetManifestResourceStream('plugin.zip')
         # Setup must be 32-bit and the ribbon modules must load in 32-bit and 64-bit AutoCAD.
         if([Reflection.AssemblyName]::GetAssemblyName($exe).ProcessorArchitecture -ne 'X86'){throw "Setup for .NET $framework is not 32-bit"}
