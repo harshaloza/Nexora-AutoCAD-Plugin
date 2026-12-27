@@ -74,6 +74,10 @@
   (if (vl-catch-all-error-p (vl-catch-all-apply 'vla-Delete (list item)))
    (prompt "\nCould not remove a partial arc. Use UNDO.")))
  (setq made nil))
+; Dynamic blocks arrived in AutoCAD 2006. Older releases have no such property.
+(defun sa:dynamic (blk)
+ (and (vlax-property-available-p blk 'IsDynamicBlock)
+      (= :vlax-true (vlax-get-property blk 'IsDynamicBlock))))
 (defun sa:run (poly / *error* doc blk obj todo job made done skipped arcs res active lay)
  (vl-load-com)
  (setq doc (vla-get-ActiveDocument (vlax-get-acad-object)))
@@ -86,7 +90,7 @@
   (if (and (= :vlax-false (vla-get-IsXRef blk))
            (not (vl-string-search "|" (vla-get-Name blk)))
            (or (= :vlax-true (vla-get-IsLayout blk))
-               (and (= :vlax-false (vla-get-IsDynamicBlock blk))
+               (and (not (sa:dynamic blk))
                     (/= "*" (substr (vla-get-Name blk) 1 1)))))
    (vlax-for obj blk
     (if (if poly
