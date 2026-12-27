@@ -4,13 +4,7 @@ Created by **HARSHAL OZA** · [MIT license](LICENSE)
 
 ## Current state
 
-[PR #1](https://github.com/harshaloza/Nexora-AutoCAD-Plugin/pull/1) merged the four commits on `legacy-dotnet-installers` through `f7f931a`. The branch adds two legacy Windows installers and changes three of the 15 commands. The existing universal download and previously installed copies do not update when the source branch merges.
-
-| Distribution | Status |
-| --- | --- |
-| [Universal v2.0.1](https://github.com/harshaloza/Nexora-AutoCAD-Plugin/releases/tag/v2.0.1) | Existing README download for .NET 4.5+. Includes the installer responsiveness fix. Predates the S, P and D changes. |
-| [Legacy v2.0.2](https://github.com/harshaloza/Nexora-AutoCAD-Plugin/releases/tag/v2.0.2-legacy) | Published .NET 3.5 and 4.0 installers. Both contain the reviewed S, P and D source. |
-| Universal v2.0.2 | Builds from this source. Tested locally, not published as a universal release during the merge. |
+[PR #1](https://github.com/harshaloza/Nexora-AutoCAD-Plugin/pull/1) merged the four commits on `legacy-dotnet-installers` through `f7f931a`. The branch adds two legacy Windows installers and changes three of the 15 commands. The [unified v2.0.2 release](https://github.com/harshaloza/Nexora-AutoCAD-Plugin/releases/tag/v2.0.2) includes all three installers with the S, P and D fixes. Existing installations require a manual update.
 
 ## What changed
 
@@ -30,7 +24,7 @@ Created by **HARSHAL OZA** · [MIT license](LICENSE)
 
 Start with [setup and build prerequisites](Docs/UniversalSetup.md) and the [command guide](Docs/UserGuide.md). The command catalog in [Nexora.lsp](Nexora.lsp) feeds both the toolbar and the ribbon. Keep the matching AutoLISP files, dialogs, icons and toolbar labels together.
 
-Run from the repository root in Windows PowerShell. Build first because the universal v2.0.2 EXE is generated locally. Use a temporary checkout to avoid replacing the published legacy binaries in your working tree.
+Run from the repository root in Windows PowerShell. Use a temporary checkout to avoid replacing the published binaries in your working tree.
 
 ~~~powershell
 powershell.exe -NoProfile -File Installer/Build.ps1

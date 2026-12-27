@@ -76,7 +76,7 @@ internal sealed class Release {
             new XAttribute("SeriesMax","R"+Version));
         var app=new XElement("ApplicationPackage",new XAttribute("SchemaVersion","1.0"),
             new XAttribute("AutodeskProduct","AutoCAD"),new XAttribute("Name","Nexora "+Year),
-            new XAttribute("AppVersion","2.0.0"),new XAttribute("Author","HARSHAL OZA"),
+            new XAttribute("AppVersion","2.0.2"),new XAttribute("Author","HARSHAL OZA"),
             new XAttribute("ProductCode","{430F5C26-1A07-495B-92CD-CA68A9D4"+Year+"}"),
             new XElement("CompanyDetails",new XAttribute("Name","HARSHAL OZA")),
             new XElement("Components",requirements,
