@@ -4,7 +4,7 @@ Created by **HARSHAL OZA** · [MIT license](LICENSE)
 
 ## Current state
 
-[PR #1](https://github.com/harshaloza/Nexora-AutoCAD-Plugin/pull/1) merged the four commits on `legacy-dotnet-installers` through `f7f931a`. The branch adds two legacy Windows installers and changes three of the 15 commands. The [unified v2.0.2 release](https://github.com/harshaloza/Nexora-AutoCAD-Plugin/releases/tag/v2.0.2) includes all three installers with the S, P and D fixes. Existing installations require a manual update.
+[PR #1](https://github.com/harshaloza/Nexora-AutoCAD-Plugin/pull/1) merged the four commits on `legacy-dotnet-installers` through `f7f931a`. The branch adds two legacy Windows installers and changes three of the 15 commands. The [unified v2.0.3 release](https://github.com/harshaloza/Nexora-AutoCAD-Plugin/releases/tag/v2.0.3) includes all three installers with the optimized toolbar startup from a592477 and the S, P and D fixes. Existing installations require a manual update.
 
 ## What changed
 
