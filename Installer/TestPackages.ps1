@@ -1,6 +1,6 @@
 # Test the built installer in temporary folders. Does not modify any AutoCAD profile.
 $ErrorActionPreference='Stop'
-$exe=[Reflection.Assembly]::Load([IO.File]::ReadAllBytes((Join-Path $PSScriptRoot 'Nexora Setup v2.0.3.exe')))
+$exe=[Reflection.Assembly]::Load([IO.File]::ReadAllBytes((Join-Path $PSScriptRoot 'Nexora Setup v2.0.4.exe')))
 $setup=$exe.GetType('Setup')
 $release=$exe.GetType('Release')
 $flags=[Reflection.BindingFlags]'Static,NonPublic'

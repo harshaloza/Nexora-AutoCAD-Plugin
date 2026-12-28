@@ -10,29 +10,29 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/harshaloza/Nexora-AutoCAD-Plugin/releases/download/v2.0.3/Nexora-Universal-Setup-v2.0.3.exe"><img src="https://img.shields.io/badge/v2.0.3-Universal%20Setup-00796B?style=for-the-badge&amp;logo=github&amp;logoColor=white" alt="Download Nexora v2.0.3 Windows installers"></a>
-  <a href="https://github.com/harshaloza/Nexora-AutoCAD-Plugin/releases/download/v2.0.3/Nexora-Setup-v2.0.3-NET3.5.exe"><img src="https://img.shields.io/badge/v2.0.3-NET%203.5%20Setup-365579?style=for-the-badge&amp;logo=github&amp;logoColor=white" alt="Download Nexora v2.0.3 .NET 3.5 installer"></a>
-  <a href="https://github.com/harshaloza/Nexora-AutoCAD-Plugin/releases/download/v2.0.3/Nexora-Setup-v2.0.3-NET4.0.exe"><img src="https://img.shields.io/badge/v2.0.3-NET%204.0%20Setup-365579?style=for-the-badge&amp;logo=github&amp;logoColor=white" alt="Download Nexora v2.0.3 .NET 4.0 installer"></a>
+  <a href="https://github.com/harshaloza/Nexora-AutoCAD-Plugin/releases/download/v2.0.4/Nexora-Universal-Setup-v2.0.4.exe"><img src="https://img.shields.io/badge/v2.0.4-Universal%20Setup-00796B?style=for-the-badge&amp;logo=github&amp;logoColor=white" alt="Download Nexora v2.0.4 Windows installers"></a>
+  <a href="https://github.com/harshaloza/Nexora-AutoCAD-Plugin/releases/download/v2.0.4/Nexora-Setup-v2.0.4-NET3.5.exe"><img src="https://img.shields.io/badge/v2.0.4-NET%203.5%20Setup-365579?style=for-the-badge&amp;logo=github&amp;logoColor=white" alt="Download Nexora v2.0.4 .NET 3.5 installer"></a>
+  <a href="https://github.com/harshaloza/Nexora-AutoCAD-Plugin/releases/download/v2.0.4/Nexora-Setup-v2.0.4-NET4.0.exe"><img src="https://img.shields.io/badge/v2.0.4-NET%204.0%20Setup-365579?style=for-the-badge&amp;logo=github&amp;logoColor=white" alt="Download Nexora v2.0.4 .NET 4.0 installer"></a>
 </p>
 
 <p align="center">
   <a href="#installation">Installation</a> ·
   <a href="#toolbar">17 tools</a> ·
   <a href="Docs/UserGuide.md">User guide</a> ·
-  <a href="https://github.com/harshaloza/Nexora-AutoCAD-Plugin/releases/tag/v2.0.3">Release notes</a> · <a href="LICENSE">MIT License</a>
+  <a href="https://github.com/harshaloza/Nexora-AutoCAD-Plugin/releases/tag/v2.0.4">Release notes</a> · <a href="LICENSE">MIT License</a>
 </p>
 
 Prepare imported curves, add lead-ins, check synchronized wire travel and export annotated DXF files from one AutoCAD toolbar.
 
-## Nexora 2.0.3 · Windows installers
+## Nexora 2.0.4 · Windows installers
 
 [Setup and compatibility guide](Docs/UniversalSetup.md) · **HARSHAL OZA**
 
-All three installers include the new startup optimization. Nexora reuses existing toolbar buttons, icons and docking settings and skips repeated toolbar setup when you open another drawing in the same session. Each build retains the **S** and **P** fixes for AutoCAD 2004–2005 and the **D** export folder fix for Windows XP. For AutoCAD 2007, open a drawing before clicking **Install or repair**.
+All three installers add **C** for profile checks and **V** for full-scale PDF window exports. Nexora reuses existing toolbar buttons, icons and docking settings and skips repeated toolbar setup when you open another drawing in the same session. Each build retains the **S** and **P** fixes for AutoCAD 2004–2005 and the **D** export folder fix for Windows XP. For AutoCAD 2007, open a drawing before clicking **Install or repair**.
 
-The v2 installer targets full AutoCAD 2004–2026 on Windows. The development build includes 17 tools on the classic toolbar and, from 2009, a Nexora ribbon tab. AutoCAD 2007 is the live-tested release. Other versions need validation on their respective hosts.
+The v2 installer targets full AutoCAD 2004–2026 on Windows. This release includes 17 tools on the classic toolbar and, from 2009, a Nexora ribbon tab. AutoCAD 2007 is the live-tested release. Other versions need validation on their respective hosts.
 
-The published v2.0.3 installers do not include C or V. V requires AutoCAD 2007 or later with DWG To PDF.pc3.
+**V** requires AutoCAD 2007 or later with DWG To PDF.pc3.
 
 ## Installation
 
@@ -40,15 +40,15 @@ The published v2.0.3 installers do not include C or V. V requires AutoCAD 2007 o
 
 | Windows on the target PC | Installer |
 | --- | --- |
-| Windows 7, Windows XP SP3 with .NET 3.5 SP1, or the error "you first must install .NET Framework v4.0.30319" | [.NET 3.5 setup](https://github.com/harshaloza/Nexora-AutoCAD-Plugin/releases/download/v2.0.3/Nexora-Setup-v2.0.3-NET3.5.exe) |
-| .NET Framework 4.0 installed, but not 4.5 or later | [.NET 4.0 setup](https://github.com/harshaloza/Nexora-AutoCAD-Plugin/releases/download/v2.0.3/Nexora-Setup-v2.0.3-NET4.0.exe) |
-| Windows with .NET Framework 4.5 or later | [Universal setup](https://github.com/harshaloza/Nexora-AutoCAD-Plugin/releases/download/v2.0.3/Nexora-Universal-Setup-v2.0.3.exe) |
+| Windows 7, Windows XP SP3 with .NET 3.5 SP1, or the error "you first must install .NET Framework v4.0.30319" | [.NET 3.5 setup](https://github.com/harshaloza/Nexora-AutoCAD-Plugin/releases/download/v2.0.4/Nexora-Setup-v2.0.4-NET3.5.exe) |
+| .NET Framework 4.0 installed, but not 4.5 or later | [.NET 4.0 setup](https://github.com/harshaloza/Nexora-AutoCAD-Plugin/releases/download/v2.0.4/Nexora-Setup-v2.0.4-NET4.0.exe) |
+| Windows with .NET Framework 4.5 or later | [Universal setup](https://github.com/harshaloza/Nexora-AutoCAD-Plugin/releases/download/v2.0.4/Nexora-Universal-Setup-v2.0.4.exe) |
 
 1. Download one installer from the table above. Run it under your usual Windows account.
 2. Select a detected AutoCAD release. For first installation on 2004–2012, open a drawing in that release. For 2013–2026, close AutoCAD before setup.
 3. Choose **Install or repair** and restart the selected release. Repeat for any additional versions.
 
-The installers are unsigned. Windows may display a publisher warning. The [release page](https://github.com/harshaloza/Nexora-AutoCAD-Plugin/releases/tag/v2.0.3) includes SHA-256 checksums.
+The installers are unsigned. Windows may display a publisher warning. The [release page](https://github.com/harshaloza/Nexora-AutoCAD-Plugin/releases/tag/v2.0.4) includes SHA-256 checksums.
 
 ## Toolbar
 

@@ -4,6 +4,10 @@ Created by **HARSHAL OZA** · [MIT license](LICENSE)
 
 ## Current state
 
+[v2.0.4](https://github.com/harshaloza/Nexora-AutoCAD-Plugin/releases/tag/v2.0.4) adds C (Profile Check) and V (PDF 1:1) to all three installer packages. Both commands were exercised in AutoCAD 2007. V requires the Model tab and DWG To PDF.pc3.
+
+## Previous release
+
 [PR #1](https://github.com/harshaloza/Nexora-AutoCAD-Plugin/pull/1) merged the four commits on `legacy-dotnet-installers` through `f7f931a`. The branch adds two legacy Windows installers and changes three of the 15 commands. The [unified v2.0.3 release](https://github.com/harshaloza/Nexora-AutoCAD-Plugin/releases/tag/v2.0.3) includes all three installers with the optimized toolbar startup from a592477 and the S, P and D fixes. Existing installations require a manual update.
 
 ## What changed
@@ -32,4 +36,4 @@ powershell.exe -NoProfile -File Installer/TestPackages.ps1
 powershell.exe -NoProfile -File Installer/TestLegacy.ps1
 ~~~
 
-Before publishing a new universal release, verify the actual setup EXE on a fresh profile, check startup after restart, exercise all 15 tools on disposable drawings and confirm the downloaded asset hash. Update the README download button only after the corresponding asset is available.
+Before publishing a new universal release, verify the actual setup EXE on a fresh profile, check startup after restart, exercise all 17 tools on disposable drawings and confirm the downloaded asset hash. Update the README download button only after the corresponding asset is available.

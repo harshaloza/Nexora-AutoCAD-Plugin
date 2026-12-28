@@ -1,10 +1,10 @@
-# Nexora Plugin 2.0.3 for Windows
+# Nexora Plugin 2.0.4 for Windows
 
 Created by **HARSHAL OZA**
 
 ## Install
 
-Use [Nexora-Universal-Setup-v2.0.3.exe](https://github.com/harshaloza/Nexora-AutoCAD-Plugin/releases/download/v2.0.3/Nexora-Universal-Setup-v2.0.3.exe) or the identical **Nexora Setup v2.0.3.exe** in the Installer folder. This standalone installer includes the commands, toolbar icons, dialog layouts, WireCut viewer and ribbon modules. The installer is unsigned.
+Use [Nexora-Universal-Setup-v2.0.4.exe](https://github.com/harshaloza/Nexora-AutoCAD-Plugin/releases/download/v2.0.4/Nexora-Universal-Setup-v2.0.4.exe) or the identical **Nexora Setup v2.0.4.exe** in the Installer folder. This standalone installer includes the commands, toolbar icons, dialog layouts, WireCut viewer and ribbon modules. The installer is unsigned.
 
 1. Start each full AutoCAD release once to initialize its profile. The universal installer requires Windows with .NET Framework 4.5 or later. Older PCs can use a [legacy installer](#older-windows-pcs). AutoCAD LT, Mac and Web are outside the supported targets.
 2. Run setup under your usual Windows account. Select a detected AutoCAD release in the dropdown. If setup asks you to open AutoCAD, wait for the command prompt and retry. Setup checks the 32-bit and 64-bit AutoCAD registry entries and looks for acad.exe.
@@ -22,13 +22,13 @@ Only AutoCAD 2007 has been tested in a running installation. The other releases 
 
 ## Older Windows PCs
 
-The [v2.0.3 release](https://github.com/harshaloza/Nexora-AutoCAD-Plugin/releases/tag/v2.0.3) contains the same tools and setup steps for PCs without .NET Framework 4.5.
+The [v2.0.4 release](https://github.com/harshaloza/Nexora-AutoCAD-Plugin/releases/tag/v2.0.4) contains the same tools and setup steps for PCs without .NET Framework 4.5.
 
 | Windows on the target PC | Installer |
 | --- | --- |
-| Windows 7, Windows XP SP3 with .NET 3.5 SP1, or the error "you first must install .NET Framework v4.0.30319" | [.NET 3.5 setup](https://github.com/harshaloza/Nexora-AutoCAD-Plugin/releases/download/v2.0.3/Nexora-Setup-v2.0.3-NET3.5.exe) |
-| .NET Framework 4.0 installed, but not 4.5 or later | [.NET 4.0 setup](https://github.com/harshaloza/Nexora-AutoCAD-Plugin/releases/download/v2.0.3/Nexora-Setup-v2.0.3-NET4.0.exe) |
-| Windows with .NET Framework 4.5 or later | [Universal setup](https://github.com/harshaloza/Nexora-AutoCAD-Plugin/releases/download/v2.0.3/Nexora-Universal-Setup-v2.0.3.exe) |
+| Windows 7, Windows XP SP3 with .NET 3.5 SP1, or the error "you first must install .NET Framework v4.0.30319" | [.NET 3.5 setup](https://github.com/harshaloza/Nexora-AutoCAD-Plugin/releases/download/v2.0.4/Nexora-Setup-v2.0.4-NET3.5.exe) |
+| .NET Framework 4.0 installed, but not 4.5 or later | [.NET 4.0 setup](https://github.com/harshaloza/Nexora-AutoCAD-Plugin/releases/download/v2.0.4/Nexora-Setup-v2.0.4-NET4.0.exe) |
+| Windows with .NET Framework 4.5 or later | [Universal setup](https://github.com/harshaloza/Nexora-AutoCAD-Plugin/releases/download/v2.0.4/Nexora-Universal-Setup-v2.0.4.exe) |
 
 Windows 7 normally includes .NET Framework 3.5.1. If it is turned off, enable it under **Control Panel → Programs → Turn Windows features on or off**.
 
@@ -36,7 +36,7 @@ Windows 7 normally includes .NET Framework 3.5.1. If it is turned off, enable it
 
 Install Windows XP SP3 and the full offline package of .NET Framework 3.5 SP1, then use the .NET 3.5 setup. The universal setup cannot run on XP. Copy the installer from a newer PC if the XP browser cannot open GitHub.
 
-**W · WireCut Preview is not available on XP** because it needs a current web browser. The other 15 tools are intended to work. This combination has not been tested on a real XP PC, so try the tools on a copy of a drawing first.
+**W · WireCut Preview is not available on XP** because it needs a current web browser. V requires AutoCAD 2007 or later and DWG To PDF.pc3. This combination has not been tested on a real XP PC, so try the tools on a copy of a drawing first.
 
 ## Ribbon panels
 
@@ -67,6 +67,6 @@ powershell.exe -NoProfile -File .\Installer\TestPackages.ps1
 powershell.exe -NoProfile -File .\Installer\TestLegacy.ps1
 ~~~
 
-One build creates three installers in the Installer folder: `Nexora Setup v2.0.3 (.NET 3.5).exe`, `Nexora Setup v2.0.3 (.NET 4.0).exe` and the universal `Nexora Setup v2.0.3.exe`. Each runs on 32-bit and 64-bit Windows. The ribbon modules support 32-bit and 64-bit AutoCAD. TestLegacy.ps1 needs .NET Framework 3.5 enabled.
+One build creates three installers in the Installer folder: `Nexora Setup v2.0.4 (.NET 3.5).exe`, `Nexora Setup v2.0.4 (.NET 4.0).exe` and the universal `Nexora Setup v2.0.4.exe`. Each runs on 32-bit and 64-bit Windows. The ribbon modules support 32-bit and 64-bit AutoCAD. TestLegacy.ps1 needs .NET Framework 3.5 enabled.
 
 The package tests use temporary directories and leave the active AutoCAD profile alone. They do not launch every AutoCAD version.
