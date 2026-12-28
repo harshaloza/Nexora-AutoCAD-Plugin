@@ -73,7 +73,7 @@ B follows endpoints in the current space, skipping off and globally frozen layer
 
 On the **Model** tab, click **V**, pick two opposite corners around the area to print, then choose a PDF filename. To run it separately, load `Commands/NXPDF.lsp` with APPLOAD and enter `NXPDF`.
 
-One drawing unit prints as **1 mm**. Use a top view for flat parts and leave space around the edges for lineweights. V centers the window on the smallest available ISO A4 through A0 sheet that fits, rotating as needed. If the window exceeds the printable area, V stops without scaling it down. The drawing's page setup is restored after plotting.
+One drawing unit prints as **1 mm**. Use a top view for flat parts and leave space around the edges for lineweights. V centers the selected window on portrait A4 (210 x 297 mm). Running object snaps are temporarily disabled while you pick the corners. You can zoom between picks. If the window exceeds the printable area, V stops without scaling it down. The drawing's page setup is restored after plotting.
 
 Requires full AutoCAD 2007 or later with **DWG To PDF.pc3**. Print the PDF at **Actual size / 100%**. Disable Fit and check a known length on the print before using it as a template.
 

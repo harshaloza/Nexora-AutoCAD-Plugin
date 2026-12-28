@@ -3,22 +3,20 @@
 (defun npdf:xy (x y)
  (vlax-make-variant (vlax-safearray-fill (vlax-make-safearray vlax-vbDouble '(0 . 1)) (list x y))))
 
-(defun npdf:sheet (lay dx dy / names size name w h lo hi pw ph best area)
- (setq names (vlax-invoke lay 'GetCanonicalMediaNames))
- (foreach size '("A4" "A3" "A2" "A1" "A0")
-  (if (not best)
-   (foreach name names
-    (if (wcmatch (strcase name) (strcat "ISO*_" size "_(*"))
+(defun npdf:sheet (lay dx dy / name w h lo hi pw ph best area)
+ ; Use native portrait media. Prefer the largest printable A4 area.
+ (foreach name (vlax-invoke lay 'GetCanonicalMediaNames)
+  (if (wcmatch (strcase name) "ISO*_A4_(*")
+   (progn
+    (vla-put-CanonicalMediaName lay name)
+    (vla-GetPaperSize lay 'w 'h)
+    (if (and (equal w 210.0 0.1) (equal h 297.0 0.1))
      (progn
-      (vla-put-CanonicalMediaName lay name)
-      (vla-GetPaperSize lay 'w 'h)
       (vla-GetPaperMargins lay 'lo 'hi)
       (setq lo (vlax-safearray->list lo) hi (vlax-safearray->list hi)
             pw (- w (car lo) (car hi)) ph (- h (cadr lo) (cadr hi)))
-      (if (and (or (not best) (> (* pw ph) area))
-               (or (and (<= dx pw) (<= dy ph)) (and (<= dy pw) (<= dx ph))))
-       (setq best (list name (if (and (<= dx pw) (<= dy ph)) 0 1) size)
-             area (* pw ph))))))))
+      (if (and (<= dx pw) (<= dy ph) (or (not best) (> (* pw ph) area)))
+       (setq best (list name (/ (- w dx) 2.0) (/ (- h dy) 2.0)) area (* pw ph))))))))
  best)
 
 (defun npdf:plot (doc lay a b path / sheet x y)
@@ -32,17 +30,24 @@
  (if sheet
   (progn
    (vla-put-CanonicalMediaName lay (car sheet))
-   (vla-put-PlotRotation lay (cadr sheet))
+   (vla-put-PlotRotation lay 0)
    (vla-SetWindowToPlot lay (npdf:xy (min x (car b)) (min y (cadr b)))
                             (npdf:xy (max x (car b)) (max y (cadr b))))
    (vla-put-PlotType lay 4)
-   (vla-put-CenterPlot lay :vlax-true)
    (vla-put-UseStandardScale lay :vlax-false)
    (vla-SetCustomScale lay 1.0 1.0)
+   ; The 2007 expanded A4 driver offsets PDF coordinates by 1.0, 3.1 mm
+   ; from PlotOrigin despite reporting larger printable margins.
+   (if (and (= "17.0" (substr (getvar "ACADVER") 1 4))
+            (= "ISO_EXPAND_A4_(210.00_X_297.00_MM)" (strcase (car sheet))))
+    (progn
+     (vla-put-CenterPlot lay :vlax-false)
+     (vla-put-PlotOrigin lay (npdf:xy (- (cadr sheet) 1.0) (- (caddr sheet) 3.1))))
+    (vla-put-CenterPlot lay :vlax-true))
    (if (= :vlax-true (vla-PlotToFile (vla-get-Plot doc) path))
-    (strcat "Saved 1:1 on " (caddr sheet) " - " path)
+    (strcat "Saved 1:1 on A4 portrait - " path)
     "Plot failed. Check the output folder and PDF plotter."))
-  "No printable ISO A4 to A0 sheet fits at 1:1. Select a smaller area."))
+  "Window exceeds the printable A4 portrait area at 1:1. Select a smaller area."))
 
 (defun npdf:export (a b path / doc lay configs backup bg result restore name)
  (setq doc (vla-get-ActiveDocument (vlax-get-acad-object))
@@ -64,17 +69,29 @@
   (strcat "Plot failed. Check DWG To PDF.pc3. " (vl-catch-all-error-message result))
   result))
 
-(defun c:NXPDF (/ a b path)
+; Use the cursor corners even when zoom changes the snap aperture.
+(defun npdf:window (/ *error* mode first lastpt)
+ (defun *error* (msg)
+  (setvar "OSMODE" mode)
+  (princ))
+ (setq mode (getvar "OSMODE"))
+ (setvar "OSMODE" (logior mode 16384))
+ (if (setq first (getpoint "\nA4 portrait 1:1 (1 unit = 1 mm). First corner: "))
+  (setq lastpt (getcorner first "\nOpposite corner: ")))
+ (setvar "OSMODE" mode)
+ ; Transform both picks in the same final display coordinate system.
+ (if lastpt (list (trans first 1 2) (trans lastpt 1 2))))
+
+(defun c:NXPDF (/ window a b path)
  (cond
   ((< (atoi (getvar "ACADVER")) 17) (prompt "\nPDF export requires AutoCAD 2007 or newer."))
   ((= 0 (getvar "TILEMODE")) (prompt "\nSwitch to the Model tab for 1:1 output."))
   ((= 1 (getvar "PERSPECTIVE")) (prompt "\nTurn off perspective for 1:1 output."))
-  ((and (setq a (getpoint "\nPDF 1:1 (1 unit = 1 mm). First corner: "))
-        (setq b (getcorner a "\nOpposite corner: ")))
-   (setq a (trans a 1 2) b (trans b 1 2))
+  ((setq window (npdf:window))
+   (setq a (car window) b (cadr window))
    (if (or (equal (car a) (car b) 1e-8) (equal (cadr a) (cadr b) 1e-8))
     (prompt "\nSelect a window with width and height.")
-    (if (setq path (getfiled "Save 1:1 PDF" (strcat (getvar "DWGPREFIX")
+    (if (setq path (getfiled "Save A4 portrait PDF at 1:1" (strcat (getvar "DWGPREFIX")
                      (vl-filename-base (getvar "DWGNAME")) ".pdf") "pdf" 1))
      (prompt (strcat "\n" (npdf:export a b path)))))))
  (princ))
