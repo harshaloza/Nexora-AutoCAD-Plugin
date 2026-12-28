@@ -180,8 +180,8 @@ The default tip is flat. Round creates an outward semicircle with radius equal t
 
 ## Q - Center Square
 
-Click **Q** and pick the center. Enter the full side length, for example **20** for a 20 × 20 square aligned with the current UCS. You can also pick a point to measure the side length from the center.
+Click **Q** to start AutoCAD's **POLYGON** command with four sides already entered. Pick the center and choose **Inscribed in circle** (I) or **Circumscribed about circle** (C). Move the cursor to preview the square and click to set the radius and rotation, or type the radius.
 
-For the same radius controls as POL, choose **Corner** (inscribed) or **Midpoint** (circumscribed). Pick the desired vertex or edge midpoint to set size and rotation with a live preview, or enter a radius. A midpoint radius of 10 makes a 20 × 20 square.
+**I** measures from the center to a corner. **C** measures from the center to the midpoint of a side. For a 20 x 20 square, choose **C** and enter **10**. You can also choose **Edge** at the first prompt and pick two adjacent corners.
 
-The result is one closed four-sided polyline. To try the command without installing a new build, load `Commands/NXSQUARE.lsp` with APPLOAD and enter `NXSQUARE`.
+To try it separately, load `Commands/NXSQUARE.lsp` with APPLOAD and enter `NXSQUARE`.
