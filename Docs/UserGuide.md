@@ -180,7 +180,7 @@ The default tip is flat. Round creates an outward semicircle with radius equal t
 
 ## Q - Center Square
 
-Click **Q** and pick the center of the square or rectangle. Enter the full length along the current X axis, then the full width along Y. Press Enter at the width prompt to use the same value for both sides.
+Click **Q** and pick the center of the square or rectangle. Move the cursor to preview a square and click to set its size, or type the full length along X and press Enter. Move vertically to preview the width along Y, then click or type the full width and press Enter. Press Enter at the width prompt to use the same value for both sides.
 
 - For a 10 x 20 rectangle, enter **10**, then **20**.
 - For a 10 x 10 square, enter **10**, then press Enter again.
