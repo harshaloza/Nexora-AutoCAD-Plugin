@@ -177,3 +177,11 @@ Select one or more circles and click the red tab icon marked K. Choose Square (f
 Angles increase counterclockwise from world +X. Each circle becomes a red polyline starting at the center, going to the outer midpoint of the tip and following the outline in the selected direction back to that midpoint. The path stays open to avoid retracing the radius. Locked layers, tilted circles and circles no wider than the tab are skipped. Cancel leaves geometry unchanged. One Undo restores the batch.
 
 The default tip is flat. Round creates an outward semicircle with radius equal to half the width. Length includes the rounded end and must be at least half the width. For example, 2 mm width and 1.5 mm length give a 1 mm tip radius and 1.5 mm total extension. Both shapes retain the single joined path from the center.
+
+## Q - Center Square
+
+Click **Q** and pick the center. Enter the full side length, for example **20** for a 20 × 20 square aligned with the current UCS. You can also pick a point to measure the side length from the center.
+
+For the same radius controls as POL, choose **Corner** (inscribed) or **Midpoint** (circumscribed). Pick the desired vertex or edge midpoint to set size and rotation with a live preview, or enter a radius. A midpoint radius of 10 makes a 20 × 20 square.
+
+The result is one closed four-sided polyline. To try the command without installing a new build, load `Commands/NXSQUARE.lsp` with APPLOAD and enter `NXSQUARE`.

@@ -28,6 +28,9 @@ public class NexoraIcons {
    g.ScaleTransform(size/24f,size/24f);
    string a=blue;
    switch(id){
+    case 'Q':
+     L(mint,2,4,9,4,3,21,3,21,20,12,20);
+     L(gold,1.6f,9,11,16,11);L(gold,1.6f,12.5f,7.5f,12.5f,14.5f);break;
     case 'V':
      L(white,1.6f,5,9,5,2,16,2,21,7,21,21,12,21);
      L(white,1.5f,16,2,16,7,21,7);
@@ -81,7 +84,7 @@ public class NexoraIcons {
   return img;
  }
  public static void Make(string root,string[] labels){
-  string keys="SPDBXTAWEKLFNGRCV";
+  string keys="SPDBXTAWEKLFNGRCVQ";
   Bitmap sheet=new Bitmap(970,568);
   using(Graphics board=Graphics.FromImage(sheet)){
    board.Clear(C("F3F6FA"));g=board;g.TextRenderingHint=TextRenderingHint.AntiAliasGridFit;
@@ -89,9 +92,9 @@ public class NexoraIcons {
    Text("Toolbar guide",navy,24,35,30,true);
    for(int i=0;i<keys.Length;i++){
     char key=keys[i];
-    if(key=='V')using(Bitmap pic=Icon(key,52))pic.Save(root+"/Docs/Buttons/V.png",ImageFormat.Png);
+    if(key=='V'||key=='Q')using(Bitmap pic=Icon(key,52))pic.Save(root+"/Docs/Buttons/"+key+".png",ImageFormat.Png);
     using(Bitmap sm=Icon(key,16))sm.Save(root+"/Icons/Small/"+key+".bmp",ImageFormat.Bmp);
-    using(Bitmap lg=Icon(key,24)){lg.Save(root+"/Icons/"+key+".bmp",ImageFormat.Bmp);board.DrawImageUnscaled(lg,446+i*30,36);}
+    using(Bitmap lg=Icon(key,24)){lg.Save(root+"/Icons/"+key+".bmp",ImageFormat.Bmp);board.DrawImageUnscaled(lg,418+i*30,36);}
     int x=24+(i/6)*316,y=94+(i%6)*78;
     using(Bitmap pic=Icon(key,52))board.DrawImageUnscaled(pic,x,y);
     g=board;Text(labels[i].Split('|')[0],navy,x+64,y+2,17,true);
@@ -120,5 +123,6 @@ $labels = @(
 'Resize|Circles, squares and rectangles'
 'Profile Check|Find gaps and open ends'
 'PDF 1:1|Export a window at actual size'
+'Center Square|Draw from the center'
 )
 [NexoraIcons]::Make((Get-Location).Path,$labels)

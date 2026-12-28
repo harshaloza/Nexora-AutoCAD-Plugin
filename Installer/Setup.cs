@@ -140,7 +140,7 @@ class Setup {
             }
             Com.Get(Com.Get(cad,"ActiveDocument"),"SendCommand",Command(path)+"\r");
             object toolbar = Com.Get(Com.Get(group,"Toolbars"),"Item","Nexora Plugin");
-            if ((int)Com.Get(toolbar,"Count") < 17 || !((string)Com.Get(Com.Get(toolbar,"Item","R - Resize"),"Macro")).Contains(path.Replace('\\','/')))
+            if ((int)Com.Get(toolbar,"Count") < 18 || !((string)Com.Get(Com.Get(toolbar,"Item","R - Resize"),"Macro")).Contains(path.Replace('\\','/')))
                 throw new Exception("Toolbar verification failed. Restart AutoCAD and retry.");
         },target);
     }

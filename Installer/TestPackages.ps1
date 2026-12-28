@@ -18,7 +18,7 @@ try {
         $hook=$temp+"/custom.mnl"
         $change.Invoke($null,@($folder,$hook,$false,$noop,$target))
         $rows=Get-Content "$folder/Buttons.tsv"
-        if($rows.Count -ne 17){throw 'Expected 17 tools'}
+        if($rows.Count -ne 18){throw 'Expected 18 tools'}
         foreach($row in $rows) {
             $k,$title,$command,$file,$help=$row.Split("`t")
             if(!(Test-Path "$folder/Docs/Buttons/$k.png") -or !(Test-Path "$folder/Icons/$k.bmp")){throw "Missing $k"}

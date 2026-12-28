@@ -17,7 +17,7 @@
 
 <p align="center">
   <a href="#installation">Installation</a> ·
-  <a href="#toolbar">17 tools</a> ·
+  <a href="#toolbar">18 tools</a> ·
   <a href="Docs/UserGuide.md">User guide</a> ·
   <a href="https://github.com/harshaloza/Nexora-AutoCAD-Plugin/releases/tag/v2.0.5">Release notes</a> · <a href="LICENSE">MIT License</a>
 </p>
@@ -30,7 +30,7 @@ Prepare imported curves, add lead-ins, check synchronized wire travel and export
 
 **V** now centers the selected window on portrait A4 at 1:1. You can zoom between picks. Running object snaps are temporarily disabled while selecting corners. If the window exceeds the printable area, select a smaller window. Nexora reuses existing toolbar buttons, icons and docking settings and skips repeated toolbar setup when you open another drawing in the same session. Each build retains the **S** and **P** fixes for AutoCAD 2004–2005 and the **D** export folder fix for Windows XP. For AutoCAD 2007, open a drawing before clicking **Install or repair**.
 
-The v2 installer targets full AutoCAD 2004–2026 on Windows. This release includes 17 tools on the classic toolbar and, from 2009, a Nexora ribbon tab. AutoCAD 2007 is the live-tested release. Other versions need validation on their respective hosts.
+The v2 installer targets full AutoCAD 2004–2026 on Windows. The development branch includes 18 tools on the classic toolbar and, from 2009, a Nexora ribbon tab. AutoCAD 2007 is the live-tested release. Other versions need validation on their respective hosts.
 
 **V** requires AutoCAD 2007 or later with DWG To PDF.pc3.
 
@@ -73,6 +73,7 @@ The buttons appear in toolbar order. Select a tool name for detailed instruction
 | <img src="Docs/Buttons/R.png" width="36" height="36" alt="R"> | **R** · [Resize](Docs/UserGuide.md#r---resize) | Resize multiple circles, squares and rectangles while keeping their centers and rotation. Set rectangle width and height independently. |
 | <img src="Docs/Buttons/C.png" width="36" height="36" alt="C"> | **C** · [Profile Check](Docs/UserGuide.md#c---profile-check) | Find gaps, open ends, branches, duplicate curves and tiny segments. Step through each problem. The drawing is not changed. |
 | <img src="Docs/Buttons/V.png" width="36" height="36" alt="V"> | **V** · [PDF 1:1](Docs/UserGuide.md#v---pdf-11) | Pick two corners in model space to save a full-scale portrait A4 PDF. |
+| <img src="Docs/Buttons/Q.png" width="36" height="36" alt="Q"> | **Q** · [Center Square](Docs/UserGuide.md#q---center-square) | Draw a closed square from its center. Available in source builds after v2.0.5. |
 
 > **Before converting a drawing**, save a copy. S and P scan model space, layouts and eligible named blocks. Both replace original geometry after checking the fitted arcs. Editing a block affects all its instances.
 

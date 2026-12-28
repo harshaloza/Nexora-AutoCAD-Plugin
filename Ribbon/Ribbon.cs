@@ -13,7 +13,7 @@ namespace Nexora {
         const string Id = "NEXORA_PLUGIN_2";
         static readonly string Root = Path.GetDirectoryName(typeof(Ribbon).Assembly.Location).Replace('\\','/');
         static readonly string[] Panels = { "Prepare", "Profiles", "Lead & resize", "Wire EDM", "Drawing" };
-        static readonly string[] Keys = { "SPBC", "XEK", "NGR", "TAW", "LFDV" };
+        static readonly string[] Keys = { "SPBC", "XEK", "NGR", "TAW", "LFDVQ" };
         DateTime next;
         public void Initialize() { Acad.Idle += Refresh; }
         public void Terminate() { Acad.Idle -= Refresh; }

@@ -17,7 +17,7 @@
    (vla-put-Name bar "Nexora Plugin"))
   (T (setq bar (vla-Add bars "Nexora Plugin"))))
  ; A new document may run the menu startup again in the same AutoCAD session.
- (setq initialized (and (= 17 (vla-get-Count bar)) (equal root (vl-bb-ref 'nx:toolbar-root))))
+ (setq initialized (and (= 18 (vla-get-Count bar)) (equal root (vl-bb-ref 'nx:toolbar-root))))
  ; Index existing controls once. Rebuilding an empty toolbar needs no COM lookups.
  (vlax-for btn bar
   (setq buttons (cons (cons (vla-get-Name btn) btn) buttons)))
@@ -39,7 +39,8 @@
                 ("G - Auto Lead" "NXAUTOLEAD" "G" "NXLEAD" "Pick a start hole and one profile edge" "Auto lead profile")
                 ("R - Resize" "NXRESIZE" "R" "NXRESIZE" "Resize rectangles, squares and circles" "Resize selected profiles")
                 ("C - Profile Check" "NXCHECK" "C" "NXCHECK" "Find gaps, open ends, branches and duplicates" "Check profiles")
-                ("V - PDF 1:1" "NXPDF" "V" "NXPDF" "Select a window to export at 1:1 in millimetres" "Window PDF"))
+                ("V - PDF 1:1" "NXPDF" "V" "NXPDF" "Select a window to export at 1:1 in millimetres" "Window PDF")
+                ("Q - Center Square" "NXSQUARE" "Q" "NXSQUARE" "Draw a square from its center" "Square from center"))
   (setq label (if (and (= (caddr row) "D") (< (atoi (getvar "ACADVER")) 17)) "D - Export DXF 2004" (car row))
         macro (if (nth 3 row)
                 (strcat "(progn " (if (member (cadr row) '("NXTAPER" "NXWIRE" "NXKTAB" "NXLEAD" "NXAUTOLEAD" "NXRESIZE")) (strcat "(setq nx:root \"" root "\") ") "") "(load \"" root "/Commands/" (nth 3 row) ".lsp\") (c:" (cadr row) "))" (chr 13))

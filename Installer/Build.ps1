@@ -29,7 +29,7 @@ try {
             $Matches[1],$Matches[2],$Matches[3],$file,$Matches[5] -join "`t"
         }
     }
-    if($rows.Count -ne 17){throw 'Missing ribbon commands'}
+    if($rows.Count -ne 18){throw 'Missing ribbon commands'}
     $rows | Set-Content "$payload/Buttons.tsv" -Encoding ascii
     & "$PSScriptRoot/BuildRibbon.ps1" -Output $payload
     $zip = Join-Path $temp 'plugin.zip'
@@ -49,7 +49,7 @@ try {
         } else { $argsList += $names | ForEach-Object { "/r:$_.dll" } }
         & "$env:WINDIR\Microsoft.NET\Framework\$clr\csc.exe" @argsList
         if ($LASTEXITCODE) { throw "Installer compilation failed for $target" }
-        Write-Output "Built $out with 17 commands and 18 release-specific ribbon modules"
+        Write-Output "Built $out with 18 commands and 18 release-specific ribbon modules"
     }
 } finally {
     if ($temp -and (Test-Path -LiteralPath $temp)) { Remove-Item -Recurse -Force -LiteralPath $temp }
