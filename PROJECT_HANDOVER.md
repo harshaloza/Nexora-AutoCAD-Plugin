@@ -4,6 +4,10 @@ Created by **HARSHAL OZA** · [MIT license](LICENSE)
 
 ## Current state
 
+[v2.0.5](https://github.com/harshaloza/Nexora-AutoCAD-Plugin/releases/tag/v2.0.5) centers V exports on portrait A4 at 1:1. Zoomed picks in both directions were tested on AutoCAD 2007. The origin adjustment is specific to the 2007 expanded A4 driver. Other versions use native plot centering.
+
+## v2.0.4
+
 [v2.0.4](https://github.com/harshaloza/Nexora-AutoCAD-Plugin/releases/tag/v2.0.4) adds C (Profile Check) and V (PDF 1:1) to all three installer packages. Both commands were exercised in AutoCAD 2007. V requires the Model tab and DWG To PDF.pc3.
 
 ## Previous release
