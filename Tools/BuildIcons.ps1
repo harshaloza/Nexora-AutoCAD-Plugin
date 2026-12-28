@@ -28,6 +28,10 @@ public class NexoraIcons {
    g.ScaleTransform(size/24f,size/24f);
    string a=blue;
    switch(id){
+    case 'V':
+     L(white,1.6f,5,9,5,2,16,2,21,7,21,21,12,21);
+     L(white,1.5f,16,2,16,7,21,7);
+     L(red,2,9,9,18,9,18,16,12,16,12,12,9,12,9,9);break;
     case 'S':
      using(Pen p=Ink(a,2.2f))g.DrawBezier(p,3,9,9,-10,15,29,21,6);
      Dot(white,3,9,1.6f);Dot(white,21,6,1.6f);Dot(white,12,9,1.4f);break;
@@ -65,6 +69,9 @@ public class NexoraIcons {
     case 'L':
      L(mint,2,4,6,13,2,22,6,13,10,4,6);
      L(blue,2,5,11,13,15,22,11);L(white,2,11,19,13,20,22,16);break;
+    case 'C':
+     L(blue,2,5,10,5,3,12,3);L(blue,2,18,3,21,3,21,20,12,20);
+     Dot(red,12,3,1.8f);Dot(red,18,3,1.8f);L(mint,2.4f,10,11,13,14,18,8);break;
     case 'K':a=red;
      Arc(a,13,11,7,-22,314);L(a,2,16,4.6f,19,1.8f,22,5,19.5f,8.4f);L(white,1.6f,13,11,20,4);break;
    }
@@ -74,17 +81,18 @@ public class NexoraIcons {
   return img;
  }
  public static void Make(string root,string[] labels){
-  string keys="SPDBXTAWEKLFNGR";
-  Bitmap sheet=new Bitmap(970,490);
+  string keys="SPDBXTAWEKLFNGRCV";
+  Bitmap sheet=new Bitmap(970,568);
   using(Graphics board=Graphics.FromImage(sheet)){
    board.Clear(C("F3F6FA"));g=board;g.TextRenderingHint=TextRenderingHint.AntiAliasGridFit;
    Text("NEXORA   /   AUTOCAD 2007", "246A83",24,14,15,true);
    Text("Toolbar guide",navy,24,35,30,true);
    for(int i=0;i<keys.Length;i++){
     char key=keys[i];
+    if(key=='V')using(Bitmap pic=Icon(key,52))pic.Save(root+"/Docs/Buttons/V.png",ImageFormat.Png);
     using(Bitmap sm=Icon(key,16))sm.Save(root+"/Icons/Small/"+key+".bmp",ImageFormat.Bmp);
-    using(Bitmap lg=Icon(key,24)){lg.Save(root+"/Icons/"+key+".bmp",ImageFormat.Bmp);board.DrawImageUnscaled(lg,545+i*30,36);}
-    int x=24+(i/5)*316,y=94+(i%5)*78;
+    using(Bitmap lg=Icon(key,24)){lg.Save(root+"/Icons/"+key+".bmp",ImageFormat.Bmp);board.DrawImageUnscaled(lg,446+i*30,36);}
+    int x=24+(i/6)*316,y=94+(i%6)*78;
     using(Bitmap pic=Icon(key,52))board.DrawImageUnscaled(pic,x,y);
     g=board;Text(labels[i].Split('|')[0],navy,x+64,y+2,17,true);
     Text(labels[i].Split('|')[1],"415B71",x+64,y+28,14,false);
@@ -110,5 +118,7 @@ $labels = @(
 'Lead In|Join a lead and one profile'
 'Auto Lead|Pick a hole and one edge'
 'Resize|Circles, squares and rectangles'
+'Profile Check|Find gaps and open ends'
+'PDF 1:1|Export a window at actual size'
 )
 [NexoraIcons]::Make((Get-Location).Path,$labels)

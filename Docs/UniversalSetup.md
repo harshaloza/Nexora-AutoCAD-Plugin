@@ -36,19 +36,19 @@ Windows 7 normally includes .NET Framework 3.5.1. If it is turned off, enable it
 
 Install Windows XP SP3 and the full offline package of .NET Framework 3.5 SP1, then use the .NET 3.5 setup. The universal setup cannot run on XP. Copy the installer from a newer PC if the XP browser cannot open GitHub.
 
-**W · WireCut Preview is not available on XP** because it needs a current web browser. The other 14 tools are intended to work. This combination has not been tested on a real XP PC, so try the tools on a copy of a drawing first.
+**W · WireCut Preview is not available on XP** because it needs a current web browser. The other 15 tools are intended to work. This combination has not been tested on a real XP PC, so try the tools on a copy of a drawing first.
 
 ## Ribbon panels
 
 | Panel | Tools |
 | --- | --- |
-| Prepare | S · Spline to Arcs, P · Polyline to Arcs, B · Create Boundary |
+| Prepare | S · Spline to Arcs, P · Polyline to Arcs, B · Create Boundary, C · Profile Check |
 | Profiles | X · Explode, E · Edit Polyline, K · Circle and Tab |
 | Lead & resize | N · Lead In, G · Auto Lead, R · Resize |
 | Wire EDM | T · Taper Note, A · Profile Arrow, W · WireCut Preview |
-| Drawing | L · Set ByLayer, F · ByLayer Defaults, D · Export DXF |
+| Drawing | L · Set ByLayer, F · ByLayer Defaults, D · Export DXF, V · PDF 1:1 (2007+ with DWG To PDF.pc3) |
 
-The ribbon and toolbar use the same [15 command definitions](../Nexora.lsp). See the [user guide](UserGuide.md) for selection and operation details.
+The ribbon and toolbar use the same [17 command definitions](../Nexora.lsp). See the [user guide](UserGuide.md) for selection and operation details.
 
 ## Installation details
 

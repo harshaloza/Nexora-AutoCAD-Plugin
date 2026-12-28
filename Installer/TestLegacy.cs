@@ -49,7 +49,7 @@ static class TestLegacy {
                 object[] install={folder,hook,false,noop,target}, remove={folder,hook,true,noop,target};
                 change.Invoke(null,install);
                 string[] rows=File.ReadAllLines(folder+"/Buttons.tsv");
-                Check(rows.Length==15,"Expected 15 tools");
+                Check(rows.Length==17,"Expected 17 tools");
                 foreach(string row in rows) {
                     string[] cells=row.Split('\t');
                     Check(File.Exists(folder+"/Docs/Buttons/"+cells[0]+".png") && File.Exists(folder+"/Icons/"+cells[0]+".bmp"),"Missing icon "+cells[0]);

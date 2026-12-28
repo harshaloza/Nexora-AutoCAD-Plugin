@@ -69,6 +69,32 @@ Click the purple **B**, then click inside an outline made from connected LINE an
 
 B follows endpoints in the current space, skipping off and globally frozen layers. It chooses the smallest enclosing loop it finds. The default gap limit is 0.05 drawing units (0.05 mm for millimetre drawings). Inspect the result near closely spaced ends. Use simple horizontal outlines. Intersections without endpoints, branching networks, block contents, existing polylines and splines are outside this tool's scope.
 
+## V - PDF 1:1
+
+On the **Model** tab, click **V**, pick two opposite corners around the area to print, then choose a PDF filename. To run it separately, load `Commands/NXPDF.lsp` with APPLOAD and enter `NXPDF`.
+
+One drawing unit prints as **1 mm**. Use a top view for flat parts and leave space around the edges for lineweights. V centers the window on the smallest available ISO A4 through A0 sheet that fits, rotating as needed. If the window exceeds the printable area, V stops without scaling it down. The drawing's page setup is restored after plotting.
+
+Requires full AutoCAD 2007 or later with **DWG To PDF.pc3**. Print the PDF at **Actual size / 100%**. Disable Fit and check a known length on the print before using it as a template.
+
+## C - Profile Check
+
+Run **C** after cleaning up curves and before N, G, W or D. Select the profiles and click **C**, or click **C** first, select them and press Enter. Press Enter without selecting anything to check every visible curve in the current space. Borders and centre lines then appear as open ends, so selecting only the profiles gives a clearer result.
+
+The command line shows the totals. C then zooms to the first problem and marks it with a cyan box. Red crosses mark the others. Press Enter for **Next**, or choose **Previous**, **Select** or **eXit**. Select ends the check with the curves at that problem selected. For a duplicate, only the extra copy is selected.
+
+| Problem | Meaning | Usual fix |
+| --- | --- | --- |
+| Gap | Two loose ends more than 0.00001 and up to 0.5 drawing units apart. The size is shown. | B for line and arc gaps up to 0.05, or PEDIT Join in E |
+| Open end | Nothing joins this end within 0.5 | Draw the missing edge or delete the stray curve |
+| Branch | Three or more ends meet at one point | Delete the extra curve |
+| Duplicate | A curve lies on another of the same length, within 0.001 | Choose Select, then press Delete |
+| Tiny segment | A curve or polyline segment is shorter than 0.01. One entry is shown for each polyline. | Redraw or remove it |
+
+Paths made by N, G and K stay open on purpose. C recognizes them and lists them as accepted lead paths. When the selection contains both yellow and magenta curves, C checks magenta separately, so top and bottom profiles can share edges without a warning.
+
+C never edits geometry. The marks are temporary and disappear at the next redraw. The view stays at the last problem, so use Zoom Previous to go back. C skips layers that are off or frozen and does not look inside blocks. It does not find crossing curves, partly overlapping lines or an end that touches the middle of another curve. The last case appears as an open end.
+
 ## Convert to arcs
 
 Save a copy first. S and P keep each source curve’s layer and color and set the new arcs’ linetype and lineweight to ByLayer. They remove each original after its replacement arcs pass checks. They scan model space, layouts and ordinary named blocks. Changing a block affects all its instances. Locked layers, external references, anonymous blocks and dynamic blocks are skipped. Check the command line for results.
