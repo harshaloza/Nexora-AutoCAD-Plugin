@@ -180,8 +180,8 @@ The default tip is flat. Round creates an outward semicircle with radius equal t
 
 ## Q - Center Square
 
-Click **Q** to start AutoCAD's **POLYGON** command with four sides already entered. Pick the center and choose **Inscribed in circle** (I) or **Circumscribed about circle** (C). Move the cursor to preview the square and click to set the radius and rotation, or type the radius.
+Click **Q**, pick the center, then enter the radius or pick an edge midpoint. The live preview works like POL with four sides and Circumscribed selected automatically. A radius of **10** makes a **20 x 20** square.
 
-**I** measures from the center to a corner. **C** measures from the center to the midpoint of a side. For a 20 x 20 square, choose **C** and enter **10**. You can also choose **Edge** at the first prompt and pick two adjacent corners.
+Q dimensions two adjacent sides using the current dimension style, then explodes the outline into four lines. The two dimensions remain editable and do not automatically follow later changes to the lines. One Undo removes the entire result.
 
 To try it separately, load `Commands/NXSQUARE.lsp` with APPLOAD and enter `NXSQUARE`.
