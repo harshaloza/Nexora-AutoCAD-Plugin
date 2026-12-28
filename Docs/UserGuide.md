@@ -180,8 +180,9 @@ The default tip is flat. Round creates an outward semicircle with radius equal t
 
 ## Q - Center Square
 
-Click **Q**, pick the center, then enter the radius or pick an edge midpoint. The live preview works like POL with four sides and Circumscribed selected automatically. A radius of **10** makes a **20 x 20** square.
+Click **Q** and pick the center of the square or rectangle. Enter the full length along the current X axis, then the full width along Y. Press Enter at the width prompt to use the same value for both sides.
 
-Q dimensions two adjacent sides using the current dimension style, then explodes the outline into four lines. The two dimensions remain editable and do not automatically follow later changes to the lines. One Undo removes the entire result.
+- For a 10 x 20 rectangle, enter **10**, then **20**.
+- For a 10 x 10 square, enter **10**, then press Enter again.
 
-To try it separately, load `Commands/NXSQUARE.lsp` with APPLOAD and enter `NXSQUARE`.
+Sizes are in drawing units. Q creates four separate lines without dimension labels. To try it separately, load `Commands/NXSQUARE.lsp` with APPLOAD and enter `NXSQUARE`.

@@ -73,7 +73,7 @@ The buttons appear in toolbar order. Select a tool name for detailed instruction
 | <img src="Docs/Buttons/R.png" width="36" height="36" alt="R"> | **R** · [Resize](Docs/UserGuide.md#r---resize) | Resize multiple circles, squares and rectangles while keeping their centers and rotation. Set rectangle width and height independently. |
 | <img src="Docs/Buttons/C.png" width="36" height="36" alt="C"> | **C** · [Profile Check](Docs/UserGuide.md#c---profile-check) | Find gaps, open ends, branches, duplicate curves and tiny segments. Step through each problem. The drawing is not changed. |
 | <img src="Docs/Buttons/V.png" width="36" height="36" alt="V"> | **V** · [PDF 1:1](Docs/UserGuide.md#v---pdf-11) | Pick two corners in model space to save a full-scale portrait A4 PDF. |
-| <img src="Docs/Buttons/Q.png" width="36" height="36" alt="Q"> | **Q** · [Center Square](Docs/UserGuide.md#q---center-square) | Draw a circumscribed square with two dimensions and four separate lines. Available in source builds after v2.0.5. |
+| <img src="Docs/Buttons/Q.png" width="36" height="36" alt="Q"> | **Q** · [Center Square](Docs/UserGuide.md#q---center-square) | Enter full length and width for a centered square or rectangle with four separate lines. Available in source builds after v2.0.5. |
 
 > **Before converting a drawing**, save a copy. S and P scan model space, layouts and eligible named blocks. Both replace original geometry after checking the fitted arcs. Editing a block affects all its instances.
 

@@ -40,7 +40,7 @@
                 ("R - Resize" "NXRESIZE" "R" "NXRESIZE" "Resize rectangles, squares and circles" "Resize selected profiles")
                 ("C - Profile Check" "NXCHECK" "C" "NXCHECK" "Find gaps, open ends, branches and duplicates" "Check profiles")
                 ("V - PDF 1:1" "NXPDF" "V" "NXPDF" "Select a window to export at 1:1 in millimetres" "Window PDF")
-                ("Q - Center Square" "NXSQUARE" "Q" "NXSQUARE" "Pick center and radius for a dimensioned square with four separate lines" "Square from center"))
+                ("Q - Center Square" "NXSQUARE" "Q" "NXSQUARE" "Pick center, full length and width for a square or rectangle" "Square from center"))
   (setq label (if (and (= (caddr row) "D") (< (atoi (getvar "ACADVER")) 17)) "D - Export DXF 2004" (car row))
         macro (if (nth 3 row)
                 (strcat "(progn " (if (member (cadr row) '("NXTAPER" "NXWIRE" "NXKTAB" "NXLEAD" "NXAUTOLEAD" "NXRESIZE")) (strcat "(setq nx:root \"" root "\") ") "") "(load \"" root "/Commands/" (nth 3 row) ".lsp\") (c:" (cadr row) "))" (chr 13))
