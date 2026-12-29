@@ -117,7 +117,7 @@
    (if (nsq:ready)
     (progn
      (foreach var '(("DYNMODE" . 3) ("DYNPROMPT" . 1) ("DYNPIFORMAT" . 1)
-                    ("DYNPICOORDS" . 0) ("DYNPIVIS" . 2) ("ORTHOMODE" . 0))
+                    ("DYNPICOORDS" . 0) ("DYNPIVIS" . 1) ("ORTHOMODE" . 0))
       (if (getvar (car var))
        (progn
         (setq settings (cons (cons (car var) (getvar (car var))) settings))
