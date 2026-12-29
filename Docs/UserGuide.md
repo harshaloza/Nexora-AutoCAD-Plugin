@@ -180,9 +180,8 @@ The default tip is flat. Round creates an outward semicircle with radius equal t
 
 ## Q - Center Square
 
-Click **Q** and pick the center of the square or rectangle. A temporary line connects the center to your cursor. The box beside it shows the full X or Y size and updates as you type. Move the cursor to preview a square and click to set its size, or type the full length along X and press Enter. Move vertically to preview the width along Y, then click or type the full width and press Enter. Press Enter at the width prompt to use the same value for both sides.
+Click **Q** and pick the center. In the two Dynamic Input fields beside the cursor, type the full length, press **Tab**, type the full width and press **Enter**. For example, **10 Tab 20 Enter** creates a 10 x 20 rectangle. Choose **Square** after picking the center to enter one side length.
 
-- For a 10 x 20 rectangle, enter **10**, then **20**.
-- For a 10 x 10 square, enter **10**, then press Enter again.
+The native sizing rectangle starts at the picked point. Q centers the finished outline on that point and restores the Dynamic Input settings. For a centered live outline and temporary guide instead, choose **Preview** before picking the center. Enter the length and width separately, or press Enter at the width prompt for a square. This mode is also used on versions without Dynamic Input.
 
 Sizes are in drawing units. Q creates four separate lines without dimension labels. To try it separately, load `Commands/NXSQUARE.lsp` with APPLOAD and enter `NXSQUARE`.
