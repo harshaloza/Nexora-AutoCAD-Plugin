@@ -10,27 +10,29 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/harshaloza/Nexora-AutoCAD-Plugin/releases/download/v2.0.5/Nexora-Universal-Setup-v2.0.5.exe"><img src="https://img.shields.io/badge/v2.0.5-Universal%20Setup-00796B?style=for-the-badge&amp;logo=github&amp;logoColor=white" alt="Download Nexora v2.0.5 Windows installers"></a>
-  <a href="https://github.com/harshaloza/Nexora-AutoCAD-Plugin/releases/download/v2.0.5/Nexora-Setup-v2.0.5-NET3.5.exe"><img src="https://img.shields.io/badge/v2.0.5-NET%203.5%20Setup-365579?style=for-the-badge&amp;logo=github&amp;logoColor=white" alt="Download Nexora v2.0.5 .NET 3.5 installer"></a>
-  <a href="https://github.com/harshaloza/Nexora-AutoCAD-Plugin/releases/download/v2.0.5/Nexora-Setup-v2.0.5-NET4.0.exe"><img src="https://img.shields.io/badge/v2.0.5-NET%204.0%20Setup-365579?style=for-the-badge&amp;logo=github&amp;logoColor=white" alt="Download Nexora v2.0.5 .NET 4.0 installer"></a>
+  <a href="https://github.com/harshaloza/Nexora-AutoCAD-Plugin/releases/download/v2.0.6/Nexora-Universal-Setup-v2.0.6.exe"><img src="https://img.shields.io/badge/v2.0.6-Universal%20Setup-00796B?style=for-the-badge&amp;logo=github&amp;logoColor=white" alt="Download Nexora v2.0.6 Windows installers"></a>
+  <a href="https://github.com/harshaloza/Nexora-AutoCAD-Plugin/releases/download/v2.0.6/Nexora-Setup-v2.0.6-NET3.5.exe"><img src="https://img.shields.io/badge/v2.0.6-NET%203.5%20Setup-365579?style=for-the-badge&amp;logo=github&amp;logoColor=white" alt="Download Nexora v2.0.6 .NET 3.5 installer"></a>
+  <a href="https://github.com/harshaloza/Nexora-AutoCAD-Plugin/releases/download/v2.0.6/Nexora-Setup-v2.0.6-NET4.0.exe"><img src="https://img.shields.io/badge/v2.0.6-NET%204.0%20Setup-365579?style=for-the-badge&amp;logo=github&amp;logoColor=white" alt="Download Nexora v2.0.6 .NET 4.0 installer"></a>
 </p>
 
 <p align="center">
   <a href="#installation">Installation</a> ·
   <a href="#toolbar">18 tools</a> ·
   <a href="Docs/UserGuide.md">User guide</a> ·
-  <a href="https://github.com/harshaloza/Nexora-AutoCAD-Plugin/releases/tag/v2.0.5">Release notes</a> · <a href="LICENSE">MIT License</a>
+  <a href="https://github.com/harshaloza/Nexora-AutoCAD-Plugin/releases/tag/v2.0.6">Release notes</a> · <a href="LICENSE">MIT License</a>
 </p>
 
 Prepare imported curves, add lead-ins, check synchronized wire travel and export annotated DXF files from one AutoCAD toolbar.
 
-## Nexora 2.0.5 · Windows installers
+## Nexora 2.0.6 · Windows installers
 
 [Setup and compatibility guide](Docs/UniversalSetup.md) · **HARSHAL OZA**
 
-**V** now centers the selected window on portrait A4 at 1:1. You can zoom between picks. Running object snaps are temporarily disabled while selecting corners. If the window exceeds the printable area, select a smaller window. Nexora reuses existing toolbar buttons, icons and docking settings and skips repeated toolbar setup when you open another drawing in the same session. Each build retains the **S** and **P** fixes for AutoCAD 2004–2005 and the **D** export folder fix for Windows XP. For AutoCAD 2007, open a drawing before clicking **Install or repair**.
+**Q** draws a square or rectangle from its center. Enter the full length and width using **Tab** to switch between fields. The live preview shows only the outline. Older hosts without the preview module prompt for the sizes separately.
 
-The v2 installer targets full AutoCAD 2004–2026 on Windows. The development branch includes 18 tools on the classic toolbar and, from 2009, a Nexora ribbon tab. AutoCAD 2007 is the live-tested release. Other versions need validation on their respective hosts.
+**V** centers the selected window on portrait A4 at 1:1. You can zoom between picks. Running object snaps are temporarily disabled while selecting corners. If the window exceeds the printable area, select a smaller window. Nexora reuses existing toolbar buttons, icons and docking settings and skips repeated toolbar setup when you open another drawing in the same session. Each build retains the **S** and **P** fixes for AutoCAD 2004–2005 and the **D** export folder fix for Windows XP. For AutoCAD 2007, open a drawing before clicking **Install or repair**.
+
+The v2 installer targets full AutoCAD 2004–2026 on Windows. This release includes 18 tools on the classic toolbar and, from 2009, a Nexora ribbon tab. AutoCAD 2007 is the live-tested release. Other versions need validation on their respective hosts.
 
 **V** requires AutoCAD 2007 or later with DWG To PDF.pc3.
 
@@ -40,15 +42,15 @@ The v2 installer targets full AutoCAD 2004–2026 on Windows. The development br
 
 | Windows on the target PC | Installer |
 | --- | --- |
-| Windows 7, Windows XP SP3 with .NET 3.5 SP1, or the error "you first must install .NET Framework v4.0.30319" | [.NET 3.5 setup](https://github.com/harshaloza/Nexora-AutoCAD-Plugin/releases/download/v2.0.5/Nexora-Setup-v2.0.5-NET3.5.exe) |
-| .NET Framework 4.0 installed, but not 4.5 or later | [.NET 4.0 setup](https://github.com/harshaloza/Nexora-AutoCAD-Plugin/releases/download/v2.0.5/Nexora-Setup-v2.0.5-NET4.0.exe) |
-| Windows with .NET Framework 4.5 or later | [Universal setup](https://github.com/harshaloza/Nexora-AutoCAD-Plugin/releases/download/v2.0.5/Nexora-Universal-Setup-v2.0.5.exe) |
+| Windows 7, Windows XP SP3 with .NET 3.5 SP1, or the error "you first must install .NET Framework v4.0.30319" | [.NET 3.5 setup](https://github.com/harshaloza/Nexora-AutoCAD-Plugin/releases/download/v2.0.6/Nexora-Setup-v2.0.6-NET3.5.exe) |
+| .NET Framework 4.0 installed, but not 4.5 or later | [.NET 4.0 setup](https://github.com/harshaloza/Nexora-AutoCAD-Plugin/releases/download/v2.0.6/Nexora-Setup-v2.0.6-NET4.0.exe) |
+| Windows with .NET Framework 4.5 or later | [Universal setup](https://github.com/harshaloza/Nexora-AutoCAD-Plugin/releases/download/v2.0.6/Nexora-Universal-Setup-v2.0.6.exe) |
 
 1. Download one installer from the table above. Run it under your usual Windows account.
 2. Select a detected AutoCAD release. For first installation on 2004–2012, open a drawing in that release. For 2013–2026, close AutoCAD before setup.
 3. Choose **Install or repair** and restart the selected release. Repeat for any additional versions.
 
-The installers are unsigned. Windows may display a publisher warning. The [release page](https://github.com/harshaloza/Nexora-AutoCAD-Plugin/releases/tag/v2.0.5) includes SHA-256 checksums.
+The installers are unsigned. Windows may display a publisher warning. The [release page](https://github.com/harshaloza/Nexora-AutoCAD-Plugin/releases/tag/v2.0.6) includes SHA-256 checksums.
 
 ## Toolbar
 
@@ -73,7 +75,7 @@ The buttons appear in toolbar order. Select a tool name for detailed instruction
 | <img src="Docs/Buttons/R.png" width="36" height="36" alt="R"> | **R** · [Resize](Docs/UserGuide.md#r---resize) | Resize multiple circles, squares and rectangles while keeping their centers and rotation. Set rectangle width and height independently. |
 | <img src="Docs/Buttons/C.png" width="36" height="36" alt="C"> | **C** · [Profile Check](Docs/UserGuide.md#c---profile-check) | Find gaps, open ends, branches, duplicate curves and tiny segments. Step through each problem. The drawing is not changed. |
 | <img src="Docs/Buttons/V.png" width="36" height="36" alt="V"> | **V** · [PDF 1:1](Docs/UserGuide.md#v---pdf-11) | Pick two corners in model space to save a full-scale portrait A4 PDF. |
-| <img src="Docs/Buttons/Q.png" width="36" height="36" alt="Q"> | **Q** · [Center Square](Docs/UserGuide.md#q---center-square) | Enter full length and width for a centered square or rectangle with four separate lines. Available in source builds after v2.0.5. |
+| <img src="Docs/Buttons/Q.png" width="36" height="36" alt="Q"> | **Q** · [Center Square](Docs/UserGuide.md#q---center-square) | Enter full length and width for a centered square or rectangle with four separate lines. |
 
 > **Before converting a drawing**, save a copy. S and P scan model space, layouts and eligible named blocks. Both replace original geometry after checking the fitted arcs. Editing a block affects all its instances.
 

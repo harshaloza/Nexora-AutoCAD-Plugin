@@ -4,6 +4,10 @@ Created by **HARSHAL OZA** · [MIT license](LICENSE)
 
 ## Current state
 
+[v2.0.6](https://github.com/harshaloza/Nexora-AutoCAD-Plugin/releases/tag/v2.0.6) adds Q (Center Square) as tool 18. AutoCAD 2007 and 2008 use Commands/NexoraSquare.dll. Newer ribbon assemblies include Ribbon/Square.cs. Test native Dynamic Input, centered preview, settings restoration and four independent lines when changing Q.
+
+## v2.0.5
+
 [v2.0.5](https://github.com/harshaloza/Nexora-AutoCAD-Plugin/releases/tag/v2.0.5) centers V exports on portrait A4 at 1:1. Zoomed picks in both directions were tested on AutoCAD 2007. The origin adjustment is specific to the 2007 expanded A4 driver. Other versions use native plot centering.
 
 ## v2.0.4
@@ -40,4 +44,4 @@ powershell.exe -NoProfile -File Installer/TestPackages.ps1
 powershell.exe -NoProfile -File Installer/TestLegacy.ps1
 ~~~
 
-Before publishing a new universal release, verify the actual setup EXE on a fresh profile, check startup after restart, exercise all 17 tools on disposable drawings and confirm the downloaded asset hash. Update the README download button only after the corresponding asset is available.
+Before publishing a new universal release, verify the actual setup EXE on a fresh profile, check startup after restart, exercise all 18 tools on disposable drawings and confirm the downloaded asset hash. Update the README download button only after the corresponding asset is available.
