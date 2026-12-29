@@ -180,8 +180,8 @@ The default tip is flat. Round creates an outward semicircle with radius equal t
 
 ## Q - Center Square
 
-Click **Q** and pick the center. In the two Dynamic Input fields beside the cursor, type the full length, press **Tab**, type the full width and press **Enter**. For example, **10 Tab 20 Enter** creates a 10 x 20 rectangle. Choose **Square** after picking the center to enter one side length.
+Click **Q**, pick the center and move the mouse. The outline stays centered while the two Dynamic Input fields show the full sizes.
 
-The native sizing rectangle starts at the picked point. Q centers the finished outline on that point and restores the Dynamic Input settings. For a centered live outline and temporary guide instead, choose **Preview** before picking the center. Enter the length and width separately, or press Enter at the width prompt for a square. This mode is also used on versions without Dynamic Input.
+Type **10**, press **Tab**, type **20** and press **Enter** for a 10 x 20 rectangle. Enter the same value in both fields for a square. The preview shows only the outline. The result is four separate lines without centerlines or dimension labels.
 
-Sizes are in drawing units. Q creates four separate lines without dimension labels. To try it separately, load `Commands/NXSQUARE.lsp` with APPLOAD and enter `NXSQUARE`.
+The combined preview requires the Nexora module. For standalone testing in AutoCAD 2007, NETLOAD `Commands/NexoraSquare.dll`, APPLOAD `Commands/NXSQUARE.lsp` and run `NXSQUARE`. From 2009 the matching ribbon assembly supplies the preview. Without the module Q prompts for each size separately.

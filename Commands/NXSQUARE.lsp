@@ -45,11 +45,9 @@
            (nsq:pixel (+ pos (caddr stroke)) (+ 6 (cadddr stroke))) -1))
   (setq pos (+ pos 12))))
 
-(defun nsq:display (cen state / cursor)
- (setq cursor (cadr state))
+(defun nsq:display (state)
  (if (car state) (nsq:frame (car state)))
- (if (not (equal cen cursor 1e-10)) (grdraw cen cursor -1))
- (nsq:box cursor (caddr state)))
+ (nsq:box (cadr state) (caddr state)))
 
 (defun nsq:read (cen len / label buf event typ key mouse value result done frame next cursor textval)
  (setq label (if len (strcat "\nFull width (Y) <square: " (rtos len) ">: ")
@@ -57,7 +55,7 @@
        buf "" mouse len cursor (if lastCursor lastCursor cen))
  (prompt label)
  (setq frame (list (if len (nsq:points cen len len)) cursor (if len "Y |" "X |")))
- (nsq:display cen frame)
+ (nsq:display frame)
  (while (not done)
   (setq event (grread T 15 0) typ (car event) key (cadr event))
   (cond
@@ -88,8 +86,8 @@
                      cursor (strcat (if len "Y " "X ") textval))))
   (if (not (equal frame next))
    (progn
-    (if frame (nsq:display cen frame))
-    (if next (nsq:display cen next))
+    (if frame (nsq:display frame))
+    (if next (nsq:display next))
     (setq frame next))))
  (redraw)
  result)
@@ -98,40 +96,39 @@
 (defun nsq:restore (settings / pair)
  (foreach pair settings (setvar (car pair) (cdr pair))))
 
-(defun c:NXSQUARE (/ *error* center len wid pts lastCursor settings mode var pick)
+(defun nsq:ready (/ dll)
+ ; Modern builds register NXQINPUT from the matching ribbon assembly.
+ (if (and (not (member "NXQINPUT" (atoms-family 1)))
+          (member (substr (getvar "ACADVER") 1 4) '("17.0" "17.1"))
+          (setq dll (cond ((and nx:root (findfile (strcat nx:root "/Commands/NexoraSquare.dll"))) (findfile (strcat nx:root "/Commands/NexoraSquare.dll")))
+                        (T (findfile "NexoraSquare.dll")))))
+  (command "_.NETLOAD" dll))
+ (member "NXQINPUT" (atoms-family 1)))
+
+(defun c:NXSQUARE (/ *error* center len wid pts lastCursor settings var pick)
  (defun *error* (msg)
   (nsq:restore settings)
   (redraw)
   (if (not (member (strcase msg) '("FUNCTION CANCELLED" "QUIT / EXIT ABORT" "CONSOLE BREAK")))
    (princ (strcat "\nCenter Square: " msg)))
   (princ))
- (initget "Preview")
- (setq center (getpoint "\nSquare or rectangle center [Preview]: "))
- (if (eq center "Preview")
-  (setq mode T center (getpoint "\nCenter: ")))
- (if center
+ (if (setq center (getpoint "\nSquare or rectangle center: "))
   (progn
-   (if (or mode (not (getvar "DYNMODE")))
-    (if (setq len (nsq:read center nil)) (setq wid (nsq:read center len)))
+   (if (nsq:ready)
     (progn
      (foreach var '(("DYNMODE" . 3) ("DYNPROMPT" . 1) ("DYNPIFORMAT" . 1)
-                    ("DYNPICOORDS" . 0) ("DYNPIVIS" . 2))
+                    ("DYNPICOORDS" . 0) ("DYNPIVIS" . 2) ("ORTHOMODE" . 0))
       (if (getvar (car var))
        (progn
         (setq settings (cons (cons (car var) (getvar (car var))) settings))
         (setvar (car var) (cdr var)))))
      (setvar "LASTPOINT" center)
-     (initget "Square")
-     (setq pick (getcorner center "\nSpecify length and width or [Square]: "))
-     (cond
-      ((eq pick "Square")
-       (initget 6)
-       (setq len (getdist center "\nFull side length: ") wid len))
-      (pick
-       (setq len (abs (- (car pick) (car center)))
-             wid (abs (- (cadr pick) (cadr center))))))
+     (setq pick (nxqinput center))
      (nsq:restore settings)
-     (setq settings nil)))
+     (setq settings nil len (car pick) wid (cadr pick)))
+    (progn
+     (prompt "\nUsing sequential input. Load the Nexora square module for two live fields.")
+     (if (setq len (nsq:read center nil)) (setq wid (nsq:read center len)))))
    (if (and len wid)
     (if (or (< len 1e-9) (< wid 1e-9))
      (prompt "\nBoth sizes must be positive.")

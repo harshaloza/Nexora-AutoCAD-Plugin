@@ -4,7 +4,7 @@ $ErrorActionPreference='Stop'
 $cache=Join-Path $env:LOCALAPPDATA 'NexoraBuild/refs'
 foreach($year in $Years){
     $refs=Get-ChildItem "$cache/$year" -Filter *.dll -Recurse | ForEach-Object {"/r:$($_.FullName)"}
-    $argsList=@('/nologo','/target:library','/optimize+',"/out:$Output\NexoraRibbon$year.dll","$PSScriptRoot\..\Ribbon\Ribbon.cs")+$refs
+    $argsList=@('/nologo','/target:library','/optimize+',"/out:$Output\NexoraRibbon$year.dll","$PSScriptRoot\..\Ribbon\Ribbon.cs","$PSScriptRoot\..\Ribbon\Square.cs")+$refs
     if($year -eq 2009){$argsList+="/define:ACAD2009"}
     if($year -le 2024){
         $legacy=$year -le 2012

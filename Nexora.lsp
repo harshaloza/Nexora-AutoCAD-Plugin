@@ -43,7 +43,7 @@
                 ("Q - Center Square" "NXSQUARE" "Q" "NXSQUARE" "Pick center, full length and width for a square or rectangle" "Square from center"))
   (setq label (if (and (= (caddr row) "D") (< (atoi (getvar "ACADVER")) 17)) "D - Export DXF 2004" (car row))
         macro (if (nth 3 row)
-                (strcat "(progn " (if (member (cadr row) '("NXTAPER" "NXWIRE" "NXKTAB" "NXLEAD" "NXAUTOLEAD" "NXRESIZE")) (strcat "(setq nx:root \"" root "\") ") "") "(load \"" root "/Commands/" (nth 3 row) ".lsp\") (c:" (cadr row) "))" (chr 13))
+                (strcat "(progn " (if (member (cadr row) '("NXTAPER" "NXWIRE" "NXKTAB" "NXLEAD" "NXAUTOLEAD" "NXRESIZE" "NXSQUARE")) (strcat "(setq nx:root \"" root "\") ") "") "(load \"" root "/Commands/" (nth 3 row) ".lsp\") (c:" (cadr row) "))" (chr 13))
                 (strcat "_." (cadr row) (chr 13)))
         icon (vl-string-translate "/" "\\" (strcat root "/Icons/" (caddr row) ".bmp"))
         small (vl-string-translate "/" "\\" (strcat root "/Icons/Small/" (caddr row) ".bmp"))
